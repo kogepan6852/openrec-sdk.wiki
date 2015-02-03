@@ -4,6 +4,6 @@ Welcome to the openrec-sdk wiki!
 導入マニュアルは以下の４つを作成予定です。
 iOS_Unity
 iOS_cocos2d-x
-And_Unity
-And_cocos2d-x
+Android_Unity
+Android_cocos2d-x
 最初にiOS_Unityを作成します。
