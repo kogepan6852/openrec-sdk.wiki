@@ -1,4 +1,4 @@
-### メモ
+### メモ（作成途中、社外へは非公開中）
 
 Welcome to the openrec-sdk wiki!
 
