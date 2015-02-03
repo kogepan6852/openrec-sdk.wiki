@@ -1,3 +1,5 @@
+### メモ
+
 Welcome to the openrec-sdk wiki!
 ここにはSDKの顧客マニュアルを置きます。
 顧客マニュアルは導入マニュアルと同一の物です。
