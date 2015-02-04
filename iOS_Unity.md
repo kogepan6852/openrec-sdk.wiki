@@ -172,6 +172,9 @@ public class OpenRecTest : MonoBehaviour {
 }
 ```
 
+ios0020
+![ios0020](https://github.com/openrec/openrec-sdk/wiki/images/ios0020.png)
+
 ios0001
 ![ios0001](https://github.com/openrec/openrec-sdk/wiki/images/ios0001.png)
 
