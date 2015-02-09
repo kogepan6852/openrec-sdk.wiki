@@ -20,7 +20,7 @@ OPENREC導入検討ありがとうございます。
 * Android_cocos2d-x
 
 * [iOS_Unity](https://github.com/openrec/openrec-sdk/wiki/iOS_Unity)
-* [iOS_Unity](https://github.com/openrec/openrec-sdk/wiki/iOS_Unity)
-* [iOS_Unity](https://github.com/openrec/openrec-sdk/wiki/iOS_Unity)
-* [iOS_Unity](https://github.com/openrec/openrec-sdk/wiki/iOS_Unity)
+* [iOS_cocos2d-x](https://github.com/openrec/openrec-sdk/wiki/iOS_cocos2d-x)
+* [Android_Unity](https://github.com/openrec/openrec-sdk/wiki/Android_Unity)
+* [Android_cocos2d-x](https://github.com/openrec/openrec-sdk/wiki/Android_cocos2d-x)
 
