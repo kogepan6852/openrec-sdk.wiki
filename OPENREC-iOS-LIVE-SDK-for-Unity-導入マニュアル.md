@@ -43,7 +43,7 @@ OPENRECフレームワークは以下のファイルで構成されています�
 ### 1. SDKのUnityパッケージのインストール
 メニューの`Assets->Import Package->Custom Package...`から`OPENRECLiveSDK.unitypackage`を選択し、インポートしてください。
 
-![パッケージファイル](https://raw.githubusercontent.com/wiki/openrec/openrec-sdk/images/iOS_Unity_Live001.png)
+![パッケージファイル](https://github.com/openrec/openrec-sdk/wiki/images/iOS_Unity_Live001.png)
 
 <a name="2.2"></a>
 
@@ -51,7 +51,7 @@ OPENRECフレームワークは以下のファイルで構成されています�
 
 Projectファイルの`Assets->Scripts->OpenRec`にあるRecordControllerという名称のprefabをシーンに追加してください。
 
-![RecordController の prefab をシーンに追加する](https://raw.githubusercontent.com/wiki/openrec/openrec-sdk/images/iOS_Unity_Live002.png)
+![RecordController の prefab をシーンに追加する](https://github.com/openrec/openrec-sdk/wiki/images/iOS_Unity_Live002.png)
 
 <a name="2.3"></a>
 
@@ -213,4 +213,4 @@ OPENREC SDKはUnity上で実行時の動作をサポートしておりません�
 **2. iOS5系を含むiOSをターゲットにする場合**  
 iOS5系を含むiOSをターゲットにする場合は、以下のようにOPENREC.frameworkとUIKit.frameworkのStatusをrequiredからoptionalに設定してください。  
 
-![iOS5系を含むiOSをターゲットにする場合](https://raw.githubusercontent.com/wiki/openrec/openrec-sdk/images/iOS_Unity_Live003.png)
+![iOS5系を含むiOSをターゲットにする場合](https://github.com/openrec/openrec-sdk/wiki/images/iOS_Unity_Live003.png)
