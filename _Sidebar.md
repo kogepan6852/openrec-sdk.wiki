@@ -1,7 +1,7 @@
 - SDKの組み込み
  - [はじめに]()
  - Unity(iOS + Android)
-   - [クイックスタートガイド](./Unity-QuickStartGuideline)  
+   - [クイックスタートガイド](./Unity-QuickStart-Guideline)  
     - [機能と設定]()
      - [サンプルプロジェクト]()
  - Cocos2d-x(iOS)
