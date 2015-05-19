@@ -1,21 +1,16 @@
 ### 作成途中、社外へは非公開中
 
-# OPNEREC
+# はじめに
 
-## はじめに
+ゲームアプリにOPENREC SDKを導入すると、ユーザーはゲーム画面を簡単に録画でき、動画のシェアが可能となります。このマニュアルはOPENREC SDKをゲームに導入するための手順となります。
 
-OPENREC導入検討ありがとうございます。
-このGitHubのwikiにはOPENRECのSDKの導入マニュアルを置いています。
-ゲームアプリにOPENRECのSDKを導入すると、ゲーム画面を録画機で動画の投稿が可能となります。
+## 導入フロー
+以下のステップに従い、OPENRECをゲームに導入してください。
 
-## 導入マニュアル
+1. [OPENRECデベロッパーサイト](http://openrec.jp/developer/top)にてデベロッパー登録を行ってください。2. OPENRECデベロッパーサイトにログインし、左メニューの「アプリの登録と編集」から新規アプリを登録し、SDK Keyを取得してください。3. ご自身のプラットフォームに合ったSDK導入マニュアルに従い、SDKを導入してください。
 
-顧客マニュアルは導入マニュアルと同一の物です。
+## 対応プラットフォーム
 
-導入マニュアルは以下の４つがあります。
-
-* [iOS_Unity](https://github.com/openrec/openrec-sdk/wiki/iOS_Unity)
-* [iOS_cocos2d-x](https://github.com/openrec/openrec-sdk/wiki/iOS_cocos2d-x)
-* [Android_Unity](https://github.com/openrec/openrec-sdk/wiki/Android_Unity)
-* [Android_cocos2d-x](https://github.com/openrec/openrec-sdk/wiki/Android_cocos2d-x)
-
+OPENRECは以下のプラットフォームに対応したSDKを用意しております。以下からプラットフォームを選択し、導入マニュアルにお進みください。
+* [Unity(iOS + Android)]()
+* [Cocos2d-x(iOS)]()* [Cocos2d-x(Android)]()* [Native(iOS)]()* [Native(Android)]()
