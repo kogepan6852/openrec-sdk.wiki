@@ -2,7 +2,7 @@
  - [はじめに](./)
  - Unity(iOS + Android)
    - [クイックスタートガイド](./Unity-QuickStart-Guideline)  
-    - [機能と設定]()
+    - [機能と設定](./Unity-Settings)
      - [サンプルプロジェクト]()
  - Cocos2d-x(iOS)
    - [クイックスタートガイド]()  
