@@ -7,10 +7,16 @@
 ## 導入フロー
 以下のステップに従い、OPENRECをゲームに導入してください。
 
-1. [OPENRECデベロッパーサイト](http://openrec.jp/developer/top)にてデベロッパー登録を行ってください。2. OPENRECデベロッパーサイトにログインし、左メニューの「アプリの登録と編集」から新規アプリを登録し、SDK Keyを取得してください。3. ご自身のプラットフォームに合ったSDK導入マニュアルに従い、SDKを導入してください。
+1. [OPENRECデベロッパーサイト](http://openrec.jp/developer/top)にてデベロッパー登録を行ってください。
+2. OPENRECデベロッパーサイトにログインし、左メニューの「アプリの登録と編集」から新規アプリを登録し、SDK Keyを取得してください。
+3. ご自身のプラットフォームに合ったSDK導入マニュアルに従い、SDKを導入してください。
 
 ## 対応プラットフォーム
 
 OPENRECは以下のプラットフォームに対応したSDKを用意しております。以下からプラットフォームを選択し、導入マニュアルにお進みください。
-* [Unity(iOS + Android)]()
-* [Cocos2d-x(iOS)]()* [Cocos2d-x(Android)]()* [Native(iOS)]()* [Native(Android)]()
+
+* [Unity(iOS + Android)](Unity-QuickStart-Guideline)
+* [Cocos2d-x(iOS)]()
+* [Cocos2d-x(Android)]()
+* [Native(iOS)]()
+* [Native(Android)]()
