@@ -20,8 +20,8 @@ controller.isSupportTheDevice();
 ##動画の録画とアップロードの基本	###動画の録画
 ###録画中かどうかの判断###動画のプレビューとシェア
 
-
-
+![](https://github.com/openrec/openrec-sdk/wiki/images/man005.png)
+![](https://github.com/openrec/openrec-sdk/wiki/images/man006.png)
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|

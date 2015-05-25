@@ -31,7 +31,7 @@
 ダウンロードしたZipファイルを解凍すると、展開したフォルダの中にOpenRecSDK.unitypackageがあります。このパッケージファイルをUnity上部のメニューから、[Assets] -> [Import Package] -> [Custom Package...]で指定し、Unityプロジェクトへインポートしてください。  
 インポートするパッケージファイルを選択する際に、以下のようなダイアログが表示されますので、すべての項目をチェックし、[Import]ボタンを押してください。
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/001.png)
+![](https://github.com/openrec/openrec-sdk/wiki/images/man001.png)
 
 <a name="4"></a>
 
@@ -39,7 +39,7 @@
 
 パッケージファイルのインポートが完了しましたら、Scripts/OpenRec/RecordControllerプレハブを、ゲームの一番最初のシーンのHierarchyビューに追加してください。
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/002.png)
+![](https://github.com/openrec/openrec-sdk/wiki/images/man002.png)
 
 <a name="5"></a>
 
@@ -47,7 +47,7 @@
 
 Scripts/OpenRec/TestCaptureプレハブを、先ほどRecordControllerプレハブを追加したシーンのHierarchyビューに追加することで、録画と動画のアップロードの動作確認を簡単に行うことができます。  
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/003.png)
+![](https://github.com/openrec/openrec-sdk/wiki/images/man003.png)
 
 TestCaptureプレハブを追加すると、そのシーンに、録画の開始・停止、ならびに動画をシェアするためのボタンが配置されます。  
 次に、Scripts/OpenRec/OpenRecTest.csの中の以下のメソッドの引数と、開発者アカウントの作成(リンク)で取得したSDK Keyに書き換えてください。  
@@ -59,7 +59,7 @@ controller.setDeveloperKey("xxxxxxxxxxxxxxxxx");
 
 実機で動作させると、以下のように録画の開始・停止、ならびに動画をシェアするためのボタンが表示されます。  
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/004.png)
+![](https://github.com/openrec/openrec-sdk/wiki/images/man004.png)
 
 以上がOPENREC SDKの動作確認を行う簡単な方法となります。TestCaptureプレハブはOPENREC SDKの動作確認を簡単に行うためのものとなりますので、実際にはゲームに合わせて実装を行っていく必要があります。OPENREC SDKを最大限活用するため、以下のリンクをご覧ください。  
 
