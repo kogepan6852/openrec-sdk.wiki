@@ -14,20 +14,23 @@ OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
 ##サポートチェック	
 アプリが動作している端末・OSが、OPENREC SDKの動作をサポートしている環境かを確認することができます。  
   
-以下のメソッドを実行することで、端末・OSのサポート範囲を記載してある管理ファイルをダウンロードします。なお、このメソッドを実行しなくても、OPENREC SDK内に予め保持してある管理ファイルを使用いたしますが、このメソッドを実行することで管理ファイルを最新の状態に更新することができますので、実行することを推奨致します。  
+以下のメソッドを実行することで、端末・OSのサポート範囲を記載してある管理ファイルをダウンロードします。  
 ```c#
 controller.getSupportedDevicesList();
 ```  
+なお、このメソッドを実行しなくても、OPENREC SDK内に予め保持してある管理ファイルを使用いたしますが、このメソッドを実行することで管理ファイルを最新の状態に更新することができますので、実行することを推奨致します。  
+
 以下のメソッドの戻り値に応じて、OPENREC SDKを動作させるかを判断することができます。  
-戻り値の型はRECXSDKSupportedStatusであり、以下の3種類に分けられます。
-
-* RECXSDKSupportedStatusNotSupported : OPENREC SDKが動作しない環境となりますので、OPENREC SDKの機能を無効にしていただくようお願い致します。
-* RECXSDKSupportedStatusSupported : OPENREC SDKが動作することが弊社で確認済みの環境となります。
-* RECXSDKSupportedStatusUnknown : OPENREC SDKが動作するかの検証が弊社で未確認の端末・OSとなります。OPENREC SDKの機能の動作を保証しない旨のアラートメッセージを画面に表示頂くか、OPENREC SDKの機能を無効にしていただくようお願い致します。  
-
 ```c#
 controller.isSupportTheDevice();
 ```
+戻り値の型はRECXSDKSupportedStatusであり、以下の3種類に分けられます。
+
+|RECXSDKSupportedStatus|内容|
+|---|---|
+|RECXSDKSupportedStatusNotSupported|OPENREC SDKが動作しない環境となりますので、OPENREC SDKの機能を無効にしていただくようお願い致します。|
+|RECXSDKSupportedStatusSupported|OPENREC SDKが動作することが弊社で確認済みの環境となります。|
+|RECXSDKSupportedStatusUnknown|OPENREC SDKが動作するかの検証が弊社で未確認の端末・OSとなります。OPENREC SDKの機能の動作を保証しない旨のアラートメッセージを画面に表示頂くか、OPENREC SDKの機能を無効にしていただくようお願い致します。|
 
 ##動画の録画とアップロードの基本	
 
@@ -144,6 +147,5 @@ Youtube
 |setMetaInfo(string)|動画投稿画面のタイトル部分にデフォルト文言として表示されます。|string - 動画タイトル文字列|なし|
 |setMetaTags(string)|動画のタグ情報を設定します。動画検索際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|string - タグ情報文字列|なし|
 |setNickname(string)|ユーザー投稿のニックネームを設定します。|string - ニックネーム文字列|なし|
-
 
 
