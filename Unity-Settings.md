@@ -47,7 +47,7 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 
 ![自画撮りスクショ](https://github.com/openrec/openrec-sdk/wiki/images/man014.png)
 
-StartRecordingメソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
+`StartRecording`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
 2番目の引数を```true```にすることで自画撮り機能を有効にします。  
 3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（ワイプを称します）をゲーム画面上のどこに表示するかを設定します。以下の4種類の位置を設定できます。
 
@@ -58,7 +58,7 @@ StartRecordingメソッドの2番目と3番目の引数がこの自画撮り機�
 |RECXCaptureViewPosition.RECXCaptureViewPositionLeftBottom|左下|
 |RECXCaptureViewPosition.RECXCaptureViewPositionRightBottom|右下|
 
-StartRecordingメソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
+`StartRecording`メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
 の赤く点滅するアイコンを制御するものとなります。4番目の引数を```true```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXCaptureViewPosition```となります。  
   
 録画の停止は```StopRecording()```メソッドにより行います。
@@ -69,7 +69,7 @@ StartRecordingメソッドの4番目と5番目の引数は、ゲームプレイ�
 
 ###動画のプレビューとシェア
 
-ShowVideoView()メソッドにより、直近に録画した動画をプレビューしシェアするためのUIを表示します。  
+`ShowVideoView()`メソッドにより、直近に録画した動画をプレビューしシェアするためのUIを表示します。  
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man005.png)
 
