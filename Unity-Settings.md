@@ -91,7 +91,7 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 
 `ShowVideoView()`メソッドにより、直近に録画した動画をプレビューしシェアするためのUIを表示します。  
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man005.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
 
 動画をシェアする前にこの画面で動画のタイトルやコメントをユーザーが編集することができます。  
 Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それぞれの認証画面が表示されます。
@@ -99,7 +99,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 以下の画面では、録画した動画をシェアする前にユーザーがプレビューすることができます。上記の画面のサムネイル部分をタップすることでこの画面に遷移することができます。この画面では動画のトリムや、自画撮り録画を撮り直すことが可能です。
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man006.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man006.png" width="600">
 
 なお、```ShowVideoView()```メソッドと後述の```ShowMyPage()```メソッドを実行する前に、```IsRecording()```メソッドにより録画中ではないことを確認してください。
 
@@ -113,19 +113,19 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 * Facebook
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man010.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man010.png" width="600">
 
 * Twitter
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man011.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man011.png" width="600">
 
 * Youtube
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man012.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man012.png" width="600">
 
 * ニコニコ動画
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man013.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man013.png" width="600">
 
 <a name="2.3"></a>
 
@@ -139,11 +139,11 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 * コミュニティUI マイページ
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man008.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man008.png" width="300">
 
 * コミュニティUI プレイ動画
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man009.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man009.png" width="300">
 
 <a name="3"></a>
 
@@ -229,4 +229,3 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
 |setMetaTags(string)|動画のタグ情報を設定します。動画検索の際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|string - タグ情報文字列|なし|
-
