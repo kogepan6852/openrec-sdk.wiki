@@ -8,7 +8,7 @@ OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|GetInstance()|OpenRecCaptureControllerのシングルトンなインスタンスを取得する。|なし|OpenRecCaptureControllerのインスタンス|
+|GetInstance()|OpenRecCaptureControllerのシングルトンなインスタンスを取得する。|なし|OpenRecCaptureControllerのシングルトンなインスタンス|
 
 
 ##サポートチェック	
