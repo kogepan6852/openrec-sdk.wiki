@@ -31,7 +31,18 @@ controller.isSupportTheDevice();
 |ShowFaceCameraSetting()|ゲームプレイ中に自画撮りワイプ付き録画を行うかどうかを選択できるダイアログを表示する。|なし|なし|
 |ShowVideoView()|直近に録画したゲーム動画のプレビューおよび編集を行い、動画のシェアを行うためのUIをモーダル表示する。|なし|なし|
 |ShowMyPage()|他のユーザーがシェアしたプレイ動画を閲覧することができるUIをモーダル表示する。|なし|なし|
+
+
+![](https://github.com/openrec/openrec-sdk/wiki/images/man010.png)
+![](https://github.com/openrec/openrec-sdk/wiki/images/man011.png)
+![](https://github.com/openrec/openrec-sdk/wiki/images/man012.png)
+![](https://github.com/openrec/openrec-sdk/wiki/images/man013.png)
+
+
 ###ウォッチビュー
+
+![](https://github.com/openrec/openrec-sdk/wiki/images/man008.png)
+![](https://github.com/openrec/openrec-sdk/wiki/images/man009.png)
 ##シェア先の設定	
 ###ニコニコ動画
 
