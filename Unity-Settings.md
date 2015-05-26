@@ -28,7 +28,11 @@ controller.getSupportedDevicesList();
 ```c#
 controller.isSupportTheDevice();
 ```
-##動画の録画とアップロードの基本	###動画の録画
+
+##動画の録画とアップロードの基本	
+
+
+###動画の録画
 
 ゲームプレイの録画は```StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition)```によって開始します。  
 
@@ -37,9 +41,10 @@ controller.isSupportTheDevice();
 |StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition)|ゲームの録画処理を開始する。|bool - true: ゲーム画面とゲーム音声を録画する。 false: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>bool - true: ゲームプレイ中に自画撮り録画を行う。 false: 自画撮り録画を行わない。<br/>RECXCaptureViewPosition - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>bool - true: 録画中を示すアイコンをゲーム画面に表示する。<br/>RECXCaptureViewPosition - 録画中を示すアイコンの表示位置を設定する。|なし|
 
 OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
+
 ![自画撮りスクショ](https://github.com/openrec/openrec-sdk/wiki/images/man014.png)
 
-```StartRecording```メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
+StartRecordingメソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
 2番目の引数を```true```にすることで自画撮り機能を有効にします。  
 3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（ワイプを称します）をゲーム画面上のどこに表示するかを設定します。以下の4種類の位置を設定できます。
 
@@ -50,7 +55,7 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 |RECXCaptureViewPosition.RECXCaptureViewPositionLeftBottom|左下|
 |RECXCaptureViewPosition.RECXCaptureViewPositionRightBottom|右下|
 
-```StartRecording```メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
+StartRecordingメソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
 の赤く点滅するアイコンを制御するものとなります。4番目の引数を```true```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXCaptureViewPosition```となります。  
   
 録画の停止は```StopRecording()```メソッドにより行います。
@@ -58,15 +63,16 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
 |StopRecording()|ゲームの録画処理を停止する。|なし|なし|
-###動画のプレビューとシェア
 
-```ShowVideoView()```メソッドにより、直近に録画した動画をプレビューしシェアするためのUIを表示します。  
+###動画のプレビューとシェア
+
+ShowVideoView()メソッドにより、直近に録画した動画をプレビューしシェアするためのUIを表示します。  
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man005.png)
 
-以下の画面がシェアするためのUIとなります。動画をシェアする前にこの画面で動画のタイトルやコメントをユーザーが編集することができます。  
+動画をシェアする前にこの画面で動画のタイトルやコメントをユーザーが編集することができます。  
 Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それぞれの認証画面が表示されます。
-右下の「動画を投稿する」ボタンを押すことで動画がOPENRECサーバーにアップロードされます。FacebookとTwitterの場合は、アップロード完了後にシェアされます。Youtubeとニコニコ動画の場合は、アップロード完了後に順番にアップロードが開始されます。
+画面右下の「動画を投稿する」ボタンを押すことで動画がOPENRECサーバーにアップロードされます。FacebookとTwitterの場合は、アップロード完了後にシェアされます。Youtubeとニコニコ動画の場合は、アップロード完了後に順番にアップロードが開始されます。
 
 以下の画面では、録画した動画をシェアする前にユーザーがプレビューすることができます。上記の画面のサムネイル部分をタップすることでこの画面に遷移することができます。この画面では動画のトリムや、自画撮り録画を撮り直すことが可能です。
 
@@ -99,26 +105,39 @@ Youtube
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man013.png)
 
-###ウォッチビュー
+
+###ウォッチビュー
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man008.png)
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man009.png)
-##シェア先の設定	
-###ニコニコ動画
+
+##シェア先の設定	
+
+###ニコニコ動画
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
 |setNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|string - ニコニコのクライアントIDを設定します。<br/>string - ニコニコのクライアントシークレットを設定します。<br/>string - ニコニコのコールバックURLを設定します。|なし|
-##コールバック	
+
+##コールバック	
 
 |Event|要求されるデリゲート|内容|
 |---|---|---|
-|OnStartedEvent|OnStartedEvent(object sender, EventArgs args)|||OnStoppedEvent|OnStoppedEvent(object sender, EventArgs args)|||OnRecxUIShown|OnRecxUIShown(object sender, EventArgs args)|||OnRecxUIHidden|OnRecxUIHidden(object sender, EventArgs args)|||OnRecxFaceCameraSettingShown|OnRecxFaceCameraSettingShown(object sender, EventArgs args)|||OnRecxFaceCameraSettingHidden|OnRecxFaceCameraSettingHidden(object sender, EventArgs args)||
+|OnStartedEvent|OnStartedEvent(object sender, EventArgs args)||
+|OnStoppedEvent|OnStoppedEvent(object sender, EventArgs args)||
+|OnRecxUIShown|OnRecxUIShown(object sender, EventArgs args)||
+|OnRecxUIHidden|OnRecxUIHidden(object sender, EventArgs args)||
+|OnRecxFaceCameraSettingShown|OnRecxFaceCameraSettingShown(object sender, EventArgs args)||
+|OnRecxFaceCameraSettingHidden|OnRecxFaceCameraSettingHidden(object sender, EventArgs args)||
 
-##メタデータの設定
-###動画タイトルの設定
-###メタタグの設定
-###ニックネームの設定
+
+##メタデータの設定
+
+###動画タイトルの設定
+
+###メタタグの設定
+
+###ニックネームの設定
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
