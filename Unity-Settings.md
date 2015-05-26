@@ -1,5 +1,19 @@
 #Unity(iOS + Android) 機能と設定
 
+- [サポートチェック](#1)
+- [動画の録画とアップロードの基本](#2)
+  - [動画の録画](#2.1)
+  - [動画のプレビューとシェア](#2.2)
+  - [コミュニティUI](#2.3)
+- [シェア先の設定](#3)
+  - [Youtube](#3.1)
+  - [ニコニコ動画](#3.2)
+- [イベント](#4)
+- [メタデータの設定](#5)
+  - [動画タイトルの設定](#5.1)
+  - [ニックネームの設定](#5.2)
+  - [メタタグの設定](#5.3)
+
 このドキュメントでは、OPENREC SDKの導入に必要な作業について説明しています。  
 OPENREC SDKに用意されたメソッドを実行するために、```OpenRecCaptureController```クラスのスタティックメソッド```GetInstance()```でOpenRecCaptureControllerのシングルトンなインスタンスを取得してください。以降の説明ではこのシングルトンなインスタンスを```controller```というインスタンス変数に格納したものとして説明しています。  
 ```c#
@@ -10,6 +24,7 @@ OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
 |---|---|---|---|
 |GetInstance()|OpenRecCaptureControllerのシングルトンなインスタンスを取得する。|なし|OpenRecCaptureControllerのシングルトンなインスタンス|
 
+<a name="1"></a>
 
 ##サポートチェック	
 アプリが動作している端末・OSが、OPENREC SDKの動作をサポートしている環境かを確認することができます。  
@@ -32,8 +47,11 @@ controller.isSupportTheDevice();
 |RECXSDKSupportedStatusSupported|OPENREC SDKが動作することが弊社で確認済みの環境となります。|
 |RECXSDKSupportedStatusUnknown|OPENREC SDKが動作するかの検証が弊社で未確認の端末・OSとなります。OPENREC SDKの機能の動作を保証しない旨のアラートメッセージを画面に表示頂くか、OPENREC SDKの機能を無効にしてください。|
 
+<a name="2"></a>
+
 ##動画の録画とアップロードの基本	
 
+<a name="2.1"></a>
 
 ###動画の録画
 
@@ -66,6 +84,8 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
 |StopRecording()|ゲームの録画処理を停止する。|なし|なし|
+
+<a name="2.2"></a>
 
 ###動画のプレビューとシェア
 
@@ -107,6 +127,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man013.png)
 
+<a name="2.3"></a>
 
 ###コミュニティUI
 
@@ -124,9 +145,13 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man009.png)
 
+<a name="3"></a>
+
 ##シェア先の設定	
 
 OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。Facebook、Twitter、Youtube、ニコニコ動画へのシェアに対応しています。一部のSNSについてはシェアの機能を有効にするために、以下に記す設定が必要となります。
+
+<a name="3.1"></a>
 
 ###Youtube
 
@@ -148,6 +173,8 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 5. 「新しいクライアントIDを作成」ボタンを選択します。
 6. 事前準備1,2を元に、項目を埋めます。
 
+<a name="3.2"></a>
+
 ###ニコニコ動画
 
 ニコニコ動画にシェアするためには「ニコニコOAuthシステムのクライアントID」が必要となります。株式会社ドワンゴ様がご提供している[ニコニコスマホSDKのご案内ページ](http://info.nicovideo.jp/sdk/)の「3.ニコニコOAuthシステム クライアントIDの作成」より発行手続きをお願い致します。その際、登録フォーム中の「利用するSDKサービス」に「他社SDK」を、「利用SDK」に「OPENREC SDK」をご選択ください。発行されたクライアントIDとクライアントシークレットを```setNiconicoInfo(string, string, string)```メソッドに設定してください。  
@@ -155,6 +182,8 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
 |setNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|string - ニコニコのクライアントIDを設定します。<br/>string - ニコニコのクライアントシークレットを設定します。<br/>string - ニコニコのコールバックURLを設定します。任意のURL文字列を設定してください。|なし|
+
+<a name="4"></a>
 
 ##イベント
 OPENREC SDKでは以下のイベントを提供しています。
@@ -168,10 +197,13 @@ OPENREC SDKでは以下のイベントを提供しています。
 |OnRecxFaceCameraSettingShown|OnRecxFaceCameraSettingShown(object sender, EventArgs args)||
 |OnRecxFaceCameraSettingHidden|OnRecxFaceCameraSettingHidden(object sender, EventArgs args)||
 
+<a name="5"></a>
 
 ##メタデータの設定
 
 OPENREC SDKでは録画した動画に様々なメタデータを付与することができます。
+
+<a name="5.1"></a>
 
 ###動画タイトルの設定
 録画した動画にタイトルを設定します。このメソッドは```ShowVideoView()```メソッドを実行するまでに設定してください。動画タイトルには、録画時のステージ名や難易度、スコアなどの情報を付与することを推奨しています。なお、この動画タイトルは動画のシェア前にユーザーが編集することが可能です。
@@ -180,12 +212,16 @@ OPENREC SDKでは録画した動画に様々なメタデータを付与するこ
 |---|---|---|---|
 |setMetaInfo(string)|動画投稿画面のタイトル部分にデフォルト文言として表示されます。|string - 動画タイトル文字列|なし|
 
+<a name="5.2"></a>
+
 ###ニックネームの設定
 OPENREC SDK内のコミュニティで使用するニックネームを設定します。設定したニックネームはシェアした動画の投稿者に表示されたり、動画にコメントした時などに表示されます。ゲーム内のユーザーのニックネームを設定することを推奨しています。OPENRECサーバーへのニックネームの更新APIのリクエストは、```ShowVideoView()```メソッドまたは```ShowMyPage()```メソッドの実行時に送信されますので、これらのメソッドの実行前に以下のメソッドでニックネームを設定してください。
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
 |setNickname(string)|ユーザー投稿のニックネームを設定します。|string - ニックネーム文字列|なし|
+
+<a name="5.3"></a>
 
 ###メタタグの設定
 OPENRECのコミュニティUIの動画一覧には、動画を検索する機能があります。ユーザーが入力した検索キーワードが、以下のメソッドによって設定されたタグ情報に一致する動画を検索し、画面に表示します。
