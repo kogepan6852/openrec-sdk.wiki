@@ -1,5 +1,16 @@
 #Unity(iOS + Android) 機能と設定
 
+このドキュメントでは、OPENREC SDKの導入に必要な作業について説明しています。  
+OPENREC SDKに用意されたメソッドを実行するために、```OpenRecCaptureController```クラスのスタティックメソッド```GetInstance()```でOpenRecCaptureControllerのシングルトンなインスタンスを取得してください。以降の説明ではこのシングルトンなインスタンスを```controller```というインスタンス変数に格納したものとして説明していきます。  
+```c#
+OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
+```
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|GetInstance()|OpenRecCaptureControllerのシングルトンなインスタンスを取得する。|なし|OpenRecCaptureControllerのインスタンス|
+
+
 ##サポートチェック	
 アプリが動作している端末・OSが、OPENREC SDKの動作をサポートしている環境かを確認することができます。  
   
@@ -18,26 +29,75 @@ controller.getSupportedDevicesList();
 controller.isSupportTheDevice();
 ```
 ##動画の録画とアップロードの基本	###動画の録画
-###録画中かどうかの判断###動画のプレビューとシェア
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man005.png)
-![](https://github.com/openrec/openrec-sdk/wiki/images/man006.png)
+ゲームプレイの録画は```StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition)```によって開始します。  
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
 |StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition)|ゲームの録画処理を開始する。|bool - true: ゲーム画面とゲーム音声を録画する。 false: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>bool - true: ゲームプレイ中に自画撮り録画を行う。 false: 自画撮り録画を行わない。<br/>RECXCaptureViewPosition - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>bool - true: 録画中を示すアイコンをゲーム画面に表示する。<br/>RECXCaptureViewPosition - 録画中を示すアイコンの表示位置を設定する。|なし|
+
+OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
+![自画撮りスクショ](https://github.com/openrec/openrec-sdk/wiki/images/man014.png)
+
+```StartRecording```メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
+2番目の引数を```true```にすることで自画撮り機能を有効にします。  
+3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（ワイプを称します）をゲーム画面上のどこに表示するかを設定します。以下の4種類の位置を設定できます。
+
+|RECXCaptureViewPosition|内容|
+|---|---|
+|RECXCaptureViewPosition.RECXCaptureViewPositionLeftTop|左上|
+|RECXCaptureViewPosition.RECXCaptureViewPositionRightTop|右上|
+|RECXCaptureViewPosition.RECXCaptureViewPositionLeftBottom|左下|
+|RECXCaptureViewPosition.RECXCaptureViewPositionRightBottom|右下|
+
+```StartRecording```メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
+の赤く点滅するアイコンを制御するものとなります。4番目の引数を```true```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXCaptureViewPosition```となります。  
+  
+録画の停止は```StopRecording()```メソッドにより行います。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
 |StopRecording()|ゲームの録画処理を停止する。|なし|なし|
-|IsRecording()|OPENRECが録画処理中か確認する。|なし|bool - true: 現在録画処理中である。 false: 録画処理中ではない。|
+###動画のプレビューとシェア
+
+```ShowVideoView()```メソッドにより、直近に録画した動画をプレビューしシェアするためのUIを表示します。  
+
+![](https://github.com/openrec/openrec-sdk/wiki/images/man005.png)
+
+以下の画面がシェアするためのUIとなります。動画をシェアする前にこの画面で動画のタイトルやコメントをユーザーが編集することができます。  
+Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それぞれの認証画面が表示されます。
+右下の「動画を投稿する」ボタンを押すことで動画がOPENRECサーバーにアップロードされます。FacebookとTwitterの場合は、アップロード完了後にシェアされます。Youtubeとニコニコ動画の場合は、アップロード完了後に順番にアップロードが開始されます。
+
+以下の画面では、録画した動画をシェアする前にユーザーがプレビューすることができます。上記の画面のサムネイル部分をタップすることでこの画面に遷移することができます。この画面では動画のトリムや、自画撮り録画を撮り直すことが可能です。
+
+![](https://github.com/openrec/openrec-sdk/wiki/images/man006.png)
+
+なお、```ShowVideoView()```メソッドと後述の```ShowMyPage()```メソッドを実行する前に、```IsRecording()```メソッドにより録画中ではないことを確認してください。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|IsRecording()|OPENRECが録画処理中かどうか確認する。|なし|bool - true: 現在録画処理中である。 false: 録画処理中ではない。|
 |ShowFaceCameraSetting()|ゲームプレイ中に自画撮りワイプ付き録画を行うかどうかを選択できるダイアログを表示する。|なし|なし|
 |ShowVideoView()|直近に録画したゲーム動画のプレビューおよび編集を行い、動画のシェアを行うためのUIをモーダル表示する。|なし|なし|
 |ShowMyPage()|他のユーザーがシェアしたプレイ動画を閲覧することができるUIをモーダル表示する。|なし|なし|
 
+以下はFacebbok、Twitter、Youtube、ニコニコ動画にシェアした時の例となります。  
+
+Facebook
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man010.png)
-![](https://github.com/openrec/openrec-sdk/wiki/images/man011.png)
-![](https://github.com/openrec/openrec-sdk/wiki/images/man012.png)
-![](https://github.com/openrec/openrec-sdk/wiki/images/man013.png)
 
+Twitter
+
+![](https://github.com/openrec/openrec-sdk/wiki/images/man011.png)
+
+Youtube
+
+![](https://github.com/openrec/openrec-sdk/wiki/images/man012.png)
+
+ニコニコ動画
+
+![](https://github.com/openrec/openrec-sdk/wiki/images/man013.png)
 
 ###ウォッチビュー
 
