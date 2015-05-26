@@ -63,7 +63,7 @@ controller.isSupportTheDevice();
 
 OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
 
-![自画撮りスクショ](https://github.com/openrec/openrec-sdk/wiki/images/man014.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man014.png" width="600">
 
 `StartRecording`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
 2番目の引数を```true```にすることで自画撮り機能を有効にします。  
