@@ -1,7 +1,7 @@
 #Unity(iOS + Android) 機能と設定
 
 このドキュメントでは、OPENREC SDKの導入に必要な作業について説明しています。  
-OPENREC SDKに用意されたメソッドを実行するために、```OpenRecCaptureController```クラスのスタティックメソッド```GetInstance()```でOpenRecCaptureControllerのシングルトンなインスタンスを取得してください。以降の説明ではこのシングルトンなインスタンスを```controller```というインスタンス変数に格納したものとして説明していきます。  
+OPENREC SDKに用意されたメソッドを実行するために、```OpenRecCaptureController```クラスのスタティックメソッド```GetInstance()```でOpenRecCaptureControllerのシングルトンなインスタンスを取得してください。以降の説明ではこのシングルトンなインスタンスを```controller```というインスタンス変数に格納したものとして説明しています。  
 ```c#
 OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
 ```
