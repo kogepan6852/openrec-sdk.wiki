@@ -91,19 +91,19 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 以下はFacebbok、Twitter、Youtube、ニコニコ動画にシェアした時の例となります。  
 
-Facebook
+* Facebook
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man010.png)
 
-Twitter
+* Twitter
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man011.png)
 
-Youtube
+* Youtube
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man012.png)
 
-ニコニコ動画
+* ニコニコ動画
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man013.png)
 
@@ -116,11 +116,11 @@ Youtube
 |---|---|---|---|
 |ShowMyPage()|他のユーザーがシェアしたプレイ動画を閲覧することができるUIをモーダル表示する。|なし|なし|
 
-コミュニティUI マイページ
+* コミュニティUI マイページ
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man008.png)
 
-コミュニティUI プレイ動画
+* コミュニティUI プレイ動画
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man009.png)
 
@@ -193,5 +193,4 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
 |setMetaTags(string)|動画のタグ情報を設定します。動画検索の際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|string - タグ情報文字列|なし|
-
 
