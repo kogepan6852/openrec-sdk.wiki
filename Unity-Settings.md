@@ -63,18 +63,22 @@ controller.isSupportTheDevice();
 
 OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
 
-![自画撮りスクショ](https://github.com/openrec/openrec-sdk/wiki/images/man014.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man014.png" width="600">
 
 `StartRecording`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
 2番目の引数を```true```にすることで自画撮り機能を有効にします。  
-3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（ワイプを称します）をゲーム画面上のどこに表示するかを設定します。以下の4種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
+3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。以下の4種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
 
 |RECXCaptureViewPosition|内容|
 |---|---|
-|RECXCaptureViewPosition.RECXCaptureViewPositionLeftTop|左上|
-|RECXCaptureViewPosition.RECXCaptureViewPositionRightTop|右上|
-|RECXCaptureViewPosition.RECXCaptureViewPositionLeftBottom|左下|
-|RECXCaptureViewPosition.RECXCaptureViewPositionRightBottom|右下|
+|RECXCaptureViewPositionLeftTop|左上|
+|RECXCaptureViewPositionRightTop|右上|
+|RECXCaptureViewPositionLeftBottom|左下|
+|RECXCaptureViewPositionRightBottom|右下|
+|RECXCaptureViewPositionTopCenter|中央上|
+|RECXCaptureViewPositionBottomCenter|中央下|
+|RECXCaptureViewPositionLeftCenter|左中央|
+|RECXCaptureViewPositionRightCenter|右中央|
 
 `StartRecording`メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
 の赤く点滅するアイコンを制御するものとなります。4番目の引数を```true```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXCaptureViewPosition```となります。  
@@ -91,7 +95,7 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 
 `ShowVideoView()`メソッドにより、直近に録画した動画をプレビューしシェアするためのUIを表示します。  
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man005.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
 
 動画をシェアする前にこの画面で動画のタイトルやコメントをユーザーが編集することができます。  
 Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それぞれの認証画面が表示されます。
@@ -99,7 +103,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 以下の画面では、録画した動画をシェアする前にユーザーがプレビューすることができます。上記の画面のサムネイル部分をタップすることでこの画面に遷移することができます。この画面では動画のトリムや、自画撮り録画を撮り直すことが可能です。
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man006.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man006.png" width="600">
 
 なお、```ShowVideoView()```メソッドと後述の```ShowMyPage()```メソッドを実行する前に、```IsRecording()```メソッドにより録画中ではないことを確認してください。
 
@@ -113,19 +117,19 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 * Facebook
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man010.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man010.png" width="600">
 
 * Twitter
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man011.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man011.png" width="600">
 
 * Youtube
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man012.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man012.png" width="600">
 
 * ニコニコ動画
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man013.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man013.png" width="600">
 
 <a name="2.3"></a>
 
@@ -139,11 +143,11 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 * コミュニティUI マイページ
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man008.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man008.png" width="300">
 
 * コミュニティUI プレイ動画
 
-![](https://github.com/openrec/openrec-sdk/wiki/images/man009.png)
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man009.png" width="300">
 
 <a name="3"></a>
 
@@ -229,4 +233,3 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
 |setMetaTags(string)|動画のタグ情報を設定します。動画検索の際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|string - タグ情報文字列|なし|
-
