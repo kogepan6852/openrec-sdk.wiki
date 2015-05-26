@@ -71,10 +71,14 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 
 |RECXCaptureViewPosition|内容|
 |---|---|
-|RECXCaptureViewPosition.RECXCaptureViewPositionLeftTop|左上|
-|RECXCaptureViewPosition.RECXCaptureViewPositionRightTop|右上|
-|RECXCaptureViewPosition.RECXCaptureViewPositionLeftBottom|左下|
-|RECXCaptureViewPosition.RECXCaptureViewPositionRightBottom|右下|
+|RECXCaptureViewPositionLeftTop|左上|
+|RECXCaptureViewPositionRightTop|右上|
+|RECXCaptureViewPositionLeftBottom|左下|
+|RECXCaptureViewPositionRightBottom|右下|
+|RECXCaptureViewPositionTopCenter|中央上|
+|RECXCaptureViewPositionBottomCenter|中央下|
+|RECXCaptureViewPositionLeftCenter|左中央|
+|RECXCaptureViewPositionRightCenter|右中央|
 
 `StartRecording`メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
 の赤く点滅するアイコンを制御するものとなります。4番目の引数を```true```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXCaptureViewPosition```となります。  
