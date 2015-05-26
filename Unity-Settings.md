@@ -49,7 +49,7 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 
 `StartRecording`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
 2番目の引数を```true```にすることで自画撮り機能を有効にします。  
-3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（ワイプを称します）をゲーム画面上のどこに表示するかを設定します。以下の4種類の位置を設定できます。
+3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（ワイプを称します）をゲーム画面上のどこに表示するかを設定します。以下の4種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
 
 |RECXCaptureViewPosition|内容|
 |---|---|
@@ -88,7 +88,6 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 |IsRecording()|OPENRECが録画処理中かどうか確認する。|なし|bool - true: 現在録画処理中である。 false: 録画処理中ではない。|
 |ShowFaceCameraSetting()|ゲームプレイ中に自画撮りワイプ付き録画を行うかどうかを選択できるダイアログを表示する。|なし|なし|
 |ShowVideoView()|直近に録画したゲーム動画のプレビューおよび編集を行い、動画のシェアを行うためのUIをモーダル表示する。|なし|なし|
-|ShowMyPage()|他のユーザーがシェアしたプレイ動画を閲覧することができるUIをモーダル表示する。|なし|なし|
 
 以下はFacebbok、Twitter、Youtube、ニコニコ動画にシェアした時の例となります。  
 
@@ -109,43 +108,90 @@ Youtube
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man013.png)
 
 
-###ウォッチビュー
+###コミュニティUI
+
+上述の「動画を投稿する」ボタンを押すと表示されるポップアップ内の「動画を見る」ボタンを押すか、```ShowMyPage()```メソッドを実行すると、コミュニティUI画面に遷移します。コミュニティUIでは、ユーザーがこれまでに投稿した動画を管理できたり、他のユーザーがシェアした動画を閲覧したりすることができます。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|ShowMyPage()|他のユーザーがシェアしたプレイ動画を閲覧することができるUIをモーダル表示する。|なし|なし|
+
+コミュニティUI マイページ
 
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man008.png)
+
+コミュニティUI プレイ動画
+
 ![](https://github.com/openrec/openrec-sdk/wiki/images/man009.png)
 
 ##シェア先の設定	
 
+OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。Facebook、Twitter、Youtube、ニコニコ動画へのシェアに対応しています。一部のSNSについてはシェアの機能を有効にするために、以下に記す設定が必要となります。
+
+###Youtube
+
+Androidアプリで録画した動画をYoutubeにシェアする場合、以下の設定が必要となります。
+
+**事前準備**
+
+1. ゲームのapkファイルを作成する際に使用したkeystoreファイルから生成したsha1  
+こちらはコマンドにより生成します。
+2. ゲームのパッケージ名  
+こちらはAndroidManifest.xml内のpackageに指定した項目になります。
+
+**GoogleDeveloperConsoleでの登録内容**
+
+1. [Google Developer Console](https://console.developers.google.com)にアクセスし、任意のプロジェクトを作成します。
+2. 「APIと認証」セクション内の「API」を選択します。
+3. 「YouTube Data API v3」を有効にします。
+4. 「APIと認証」セクション内の「認証情報」を選択します。
+5. 「新しいクライアントIDを作成」ボタンを選択します。
+6. 事前準備1,2を元に、項目を埋めます。
+
 ###ニコニコ動画
+
+ニコニコ動画にシェアするためには「ニコニコOAuthシステムのクライアントID」が必要となります。株式会社ドワンゴ様がご提供している[ニコニコスマホSDKのご案内ページ](http://info.nicovideo.jp/sdk/)の「3.ニコニコOAuthシステム クライアントIDの作成」より発行手続きをお願い致します。その際、登録フォーム中の「利用するSDKサービス」に「他社SDK」を、「利用SDK」に「OPENREC SDK」をご選択ください。発行されたクライアントIDとクライアントシークレットを```setNiconicoInfo(string, string, string)```メソッドに設定してください。  
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|setNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|string - ニコニコのクライアントIDを設定します。<br/>string - ニコニコのクライアントシークレットを設定します。<br/>string - ニコニコのコールバックURLを設定します。|なし|
+|setNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|string - ニコニコのクライアントIDを設定します。<br/>string - ニコニコのクライアントシークレットを設定します。<br/>string - ニコニコのコールバックURLを設定します。任意のURL文字列を設定してください。|なし|
 
-##コールバック	
+##イベント
+OPENREC SDKでは以下のイベントを提供しています。
 
 |Event|要求されるデリゲート|内容|
 |---|---|---|
-|OnStartedEvent|OnStartedEvent(object sender, EventArgs args)||
-|OnStoppedEvent|OnStoppedEvent(object sender, EventArgs args)||
-|OnRecxUIShown|OnRecxUIShown(object sender, EventArgs args)||
-|OnRecxUIHidden|OnRecxUIHidden(object sender, EventArgs args)||
+|OnStartedEvent|OnStartedEvent(object sender, EventArgs args)|録画開始時に通知されます。|
+|OnStoppedEvent|OnStoppedEvent(object sender, EventArgs args)|録画終了時に通知されます。|
+|OnRecxUIShown|OnRecxUIShown(object sender, EventArgs args)|```ShowVideoView()```メソッドまたは```ShowMyPage()```メソッドによりOPENREC UIを開いた時に通知されます。|
+|OnRecxUIHidden|OnRecxUIHidden(object sender, EventArgs args)|OPENREC UIを閉じた時に通知されます。|
 |OnRecxFaceCameraSettingShown|OnRecxFaceCameraSettingShown(object sender, EventArgs args)||
 |OnRecxFaceCameraSettingHidden|OnRecxFaceCameraSettingHidden(object sender, EventArgs args)||
 
 
 ##メタデータの設定
 
+OPENREC SDKでは録画した動画に様々なメタデータを付与することができます。
+
 ###動画タイトルの設定
-
-###メタタグの設定
-
-###ニックネームの設定
+録画した動画にタイトルを設定します。このメソッドは```ShowVideoView()```メソッドを実行するまでに設定してください。動画タイトルには、録画時のステージ名や難易度、スコアなどの情報を付与することを推奨しています。なお、この動画タイトルは動画のシェア前にユーザーが編集することが可能です。
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
 |setMetaInfo(string)|動画投稿画面のタイトル部分にデフォルト文言として表示されます。|string - 動画タイトル文字列|なし|
-|setMetaTags(string)|動画のタグ情報を設定します。動画検索際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|string - タグ情報文字列|なし|
+
+###ニックネームの設定
+OPENREC SDK内のコミュニティで使用するニックネームを設定します。設定したニックネームはシェアした動画の投稿者に表示されたり、動画にコメントした時などに表示されます。ゲーム内のユーザーのニックネームを設定することを推奨しています。OPENRECサーバーへのニックネームの更新APIのリクエストは、```ShowVideoView()```メソッドまたは```ShowMyPage()```メソッドの実行時に送信されますので、これらのメソッドの実行前に以下のメソッドでニックネームを設定してください。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
 |setNickname(string)|ユーザー投稿のニックネームを設定します。|string - ニックネーム文字列|なし|
+
+###メタタグの設定
+OPENRECのコミュニティUIの動画一覧には、動画を検索する機能があります。ユーザーが入力した検索キーワードが、以下のメソッドによって設定されたタグ情報に一致する動画を検索し、画面に表示します。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|setMetaTags(string)|動画のタグ情報を設定します。動画検索の際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|string - タグ情報文字列|なし|
 
 
