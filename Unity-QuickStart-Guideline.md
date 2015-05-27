@@ -5,6 +5,9 @@
 - [SDKのインストール](#3)
 - [Prefabの追加](#4)
 - [動画の録画とアップロード](#5)
+- [ビルド](#6)
+  - [iOS](#6.1)
+  - [Android](#6.2)
 
 ----
 
@@ -56,10 +59,95 @@ TestCaptureプレハブを追加すると、そのシーンに、録画の開始
 controller.setDeveloperKey("xxxxxxxxxxxxxxxxx");
 ```
 
-
 実機で動作させると、以下のように録画の開始・停止、ならびに動画をシェアするためのボタンが表示されます。  
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man004.png" width="600">
+
+<a name="6"></a>
+
+## ビルド
+
+ビルドしたいプラットフォーム毎([iOS](#6.1), [Android](#6.2))に以下の手順を実行してください。  
+
+<a name="6.1"></a>
+
+### iOS
+
+<a name="6.1.1"></a>
+
+#### 1. ターミナルでコマンドを実行
+```c#
+$ sudo -E gem install xcodeproj -v 0.4.0
+```  
+
+※上記のコマンド実行時に「ERROR: Failed to build gem native extension」というエラーが出る場合はXcodeのコマンドラインツールがインストールされていない可能性があるので下記を実施して、インストールを行ってください。
+
+```c#
+$ xcode-select --install
+```  
+<a name="6.1.2"></a>
+
+#### 2. iOSプロジェクトのエクスポート
+
+通常のUnityプロジェクトと同様にiOSのXcodeプロジェクトを生成してください。  
+
+<a name="6.2"></a>
+
+### Android
+
+<a name="6.2.1"></a>
+
+#### 1. OPENREC SDKの依存ライブラリ
+
+OPENREC SDKは以下の外部ライブラリに依存しています。ゲーム側のプロジェクトにて既にリスト内のjarファイルを使用していた場合、両者のバージョンを比較し、より新しい方を使用して下さい。以下の外部ライブラリの中でゲーム側のプロジェクトの方を使用する場合は、UnityのProjectファイルのAssets->Plugins->Android->OPENRECLibrary->libsの中にあるライブラリから該当するものを削除してください。
+
+- インストール必須外部ライブラリ
+    - android-support-v4.jar
+    - apache-mime4j-core-0.7.2.jar
+    - aspectjrt-1.8.2.jar
+    - google-api-client-1.19.0.jar
+    - google-api-client-android-1.19.0.jar
+    - google-api-services-youtube-v3-rev125-1.19.0.jar
+    - google-http-client-1.19.0.jar
+    - google-http-client-android-1.19.0.jar
+    - google-http-client-gson-1.19.0.jar
+    - google-oauth-client-1.19.0.jar
+    - gson-2.3.1.jar
+    - httpcore-4.4.jar
+    - httpmime-4.3.6.jar
+    - isoparser-1.0.4.2.jar
+    - library-1.0.9.jar(volleyで使用)
+
+
+<a name="6.2.2"></a>
+
+#### 2. Androidプロジェクトのエクスポート
+Unityのエクスポート画面のPlatformでAndroidを選択した上、Exportボタンを押下してください。
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man021.png" width="600">
+
+<a name="6.2.3"></a>
+
+#### 3. EclipseでOPENREC-UI-Libraryプロジェクトのインポート
+
+Eclipseで上記の5-2で生成したプロジェクトを開いて、File->Import->Android->Existing Android Code Into Workspaceから、生成したAndoridプロジェクト・OPENREC-UI-Libraryプロジェクトをそれぞれインポートします。
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man022.png" width="600">  
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man023.png" width="600">
+
+インポート後は以下になります。
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man024.png" width="600">
+
+<a name="6.2.4"></a>
+
+#### 4. AndroidManifest.xmlの設定
+
+OPENRECを組み込むゲームのapplicationに、『android:hardwareAccelerated="true"』のフラグ設定を行って下さい。   
+<br/>
+<br/>
+<br/>
 
 以上がOPENREC SDKの動作確認を行う簡単な方法となります。TestCaptureプレハブはOPENREC SDKの動作確認を簡単に行うためのものとなりますので、実際にはゲームに合わせて実装を行っていく必要があります。OPENREC SDKを最大限活用するため、以下のリンクをご覧ください。  
 
