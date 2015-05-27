@@ -217,9 +217,8 @@ public class OpenRecTest : MonoBehaviour {
   }
 
   void OnDestroy() {
-      controller.OnRecxUIShown -= OnRecxShown;
-      controller.OnRecxUIHidden -= OnRecxHidden;
-    }
+    controller.OnRecxUIShown -= OnRecxShown;
+    controller.OnRecxUIHidden -= OnRecxHidden;
   }
 
   public void OnRecxShown(object sender, EventArgs args) {
