@@ -61,12 +61,6 @@ controller.setDeveloperKey("xxxxxxxxxxxxxxxxx");
 
 **[注意]** SDK Keyには**公開用**と**非公開用**の2種類があります。動作テスト時には非公開用のSDK Keyを使用してください。市場にリリースする際には公開用のSDK Keyを使用してください。非公開用のSDK Keyを使用してOPENRECサーバーにアップロードされた動画は、公開用のSDK Keyを使用したアプリ上に表示されることはありません。
 
-<br/>
-
-実機で動作させると、以下のように録画の開始・停止、ならびに動画をシェアするためのボタンが表示されます。  
-
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man004.png" width="600">
-
 <a name="6"></a>
 
 ## ビルド
@@ -151,8 +145,13 @@ Eclipseで上記の5-2で生成したプロジェクトを開いて、File->Impo
 #### 4. AndroidManifest.xmlの設定
 
 OPENRECを組み込むゲームのapplicationに、『android:hardwareAccelerated="true"』のフラグ設定を行って下さい。   
+
 <br/>
-<br/>
+
+実機で動作させると、以下のように録画の開始・停止、ならびに動画をシェアするためのボタンが表示されます。  
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man004.png" width="600">
+
 <br/>
 
 以上がOPENREC SDKの動作確認を行う簡単な方法となります。TestCaptureプレハブはOPENREC SDKの動作確認を簡単に行うためのものとなりますので、実際にはゲームに合わせて実装を行っていく必要があります。OPENREC SDKを最大限活用するため、以下のリンクをご覧ください。  
