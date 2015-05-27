@@ -15,18 +15,27 @@
 - [サポートチェック](#1)
 
 このドキュメントでは、OPENREC SDKの導入に必要な作業について説明しています。  
-OPENREC SDKに用意されたメソッドを実行するために、```OpenRecCaptureController```クラスのスタティックメソッド```GetInstance()```でOpenRecCaptureControllerのシングルトンなインスタンスを取得してください。以降の説明ではこのシングルトンなインスタンスを```controller```というインスタンス変数に格納したものとして説明しています。  
-```c#
-OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
-```
-
-|メソッド|内容|パラメータ|戻り値|
-|---|---|---|---|
-|GetInstance()|OpenRecCaptureControllerのシングルトンなインスタンスを取得する。|なし|OpenRecCaptureControllerのシングルトンなインスタンス|
 
 <a name="2"></a>
 
 ##動画の録画とアップロードの基本	
+
+以下のメソッドで録画処理の開始と終了を制御することができます。  
+
+```C#
+void StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition);
+void StopRecording();
+```
+
+録画した動画は、以下のメソッドで表示したUIからシェアすることができます。
+
+```C#
+void ShowVideoView();
+```
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
+
+以上が、動画を録画してシェアするために最低限必要なメソッドになります。以下、それぞれのメソッドの使い方について説明していきます。  
 
 <a name="2.1"></a>
 
