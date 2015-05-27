@@ -214,12 +214,12 @@ public class OpenRecTest : MonoBehaviour {
       controller = OpenRecCaptureController.GetInstance();
       controller.OnRecxUIShown += OnRecxShown;
       controller.OnRecxUIHidden += OnRecxHidden;
+    }
   }
 
   void OnDestroy() {
-      controller.OnRecxUIShown -= OnRecxShown;
-      controller.OnRecxUIHidden -= OnRecxHidden;
-    }
+    controller.OnRecxUIShown -= OnRecxShown;
+    controller.OnRecxUIHidden -= OnRecxHidden;
   }
 
   public void OnRecxShown(object sender, EventArgs args) {
