@@ -54,7 +54,7 @@ OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition)|ゲームの録画処理を開始する。|**bool** - `true`: ゲーム画面とゲーム音声を録画する。 `false`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>**bool** - `true`: ゲームプレイ中に自画撮り録画を行う。 `false`: 自画撮り録画を行わない。<br/>**RECXCaptureViewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>**bool** - `true`: 録画中を示すアイコンをゲーム画面に表示する。<br/>**RECXCaptureViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
+|StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition)|ゲームの録画処理を開始する。|1. **bool** - `true`: ゲーム画面とゲーム音声を録画する。 `false`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **bool** - `true`: ゲームプレイ中に自画撮り録画を行う。 `false`: 自画撮り録画を行わない。<br/>3. **RECXCaptureViewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **bool** - `true`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **RECXCaptureViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
 
 OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
 
@@ -263,7 +263,7 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|setNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|**string** - ニコニコのクライアントIDを設定します。<br/>**string** - ニコニコのクライアントシークレットを設定します。<br/>**string** - ニコニコのコールバックURLを設定します。任意のURL文字列を設定してください。|なし|
+|setNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|1. **string** - ニコニコのクライアントIDを設定します。<br/>2. **string** - ニコニコのクライアントシークレットを設定します。<br/>3. **string** - ニコニコのコールバックURLを設定します。任意のURL文字列を設定してください。|なし|
 
 <a name="1"></a>
 
