@@ -95,6 +95,8 @@ $ xcode-select --install
 
 通常のUnityプロジェクトと同様にiOSのXcodeプロジェクトを生成してください。  
 
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man025.png" width="600">
+
 <a name="6.2"></a>
 
 ### Android
