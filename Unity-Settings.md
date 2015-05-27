@@ -105,11 +105,12 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man006.png" width="600">
 
-なお、```ShowVideoView()```メソッドと後述の```ShowMyPage()```メソッドを実行する前に、```IsRecording()```メソッドにより録画中ではないことを確認してください。
+なお、```ShowVideoView()```メソッドと[後述](#2.3)の```ShowMyPage()```メソッドを実行する前に、録画中ではないことを確認してください。録画中ではないことの確認は、```IsRecording()```メソッドの戻り値が```false```であるかを確認することで行うことができます。  
+なお、OPENRECのUIの中で動画を再生する事があるため、OPENRECのUIを表示する際には、ゲーム側のサウンドを停止するように実装頂くことを推奨しています。ゲーム側のサウンドを停止・再開するために、[後述](#4)のEventの```OnRecxUIShown```と```OnRecxUIHidden```をご活用ください。
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|IsRecording()|OPENRECが録画処理中かどうか確認する。|なし|bool - true: 現在録画処理中である。 false: 録画処理中ではない。|
+|IsRecording()|OPENRECが録画中かどうか確認する。|なし|bool - true: 現在録画中である。 false: 録画処理中ではない。|
 |ShowFaceCameraSetting()|ゲームプレイ中に自画撮りワイプ付き録画を行うかどうかを選択できるダイアログを表示する。|なし|なし|
 |ShowVideoView()|直近に録画したゲーム動画のプレビューおよび編集を行い、動画のシェアを行うためのUIをモーダル表示する。|なし|なし|
 
@@ -202,6 +203,41 @@ OPENREC SDKでは以下のイベントを提供しています。
 |OnRecxFaceCameraSettingShown|OnRecxFaceCameraSettingShown(object sender, EventArgs args)||
 |OnRecxFaceCameraSettingHidden|OnRecxFaceCameraSettingHidden(object sender, EventArgs args)||
 
+イベントの活用方法の一つとして、OPENRECのUIを開いた際にゲームのサウンドを停止する処理を```OnRecxUIShown```イベント内で行い、OPENRECのUIを閉じた時にゲームのサウンドを再開する処理を```OnRecxUIHidden```イベント内で行うとよいでしょう。以下が実装例となります。   
+
+```C#
+public class OpenRecTest : MonoBehaviour {
+  OpenRecCaptureController controller;
+
+  void Awake() {
+    if (OpenRecCaptureController.GetInstance () != null) {
+      controller = OpenRecCaptureController.GetInstance();
+      controller.OnRecxUIShown += OnRecxShown;
+      controller.OnRecxUIHidden += OnRecxHidden;
+  }
+
+  void OnDestroy() {
+      controller.OnRecxUIShown -= OnRecxShown;
+      controller.OnRecxUIHidden -= OnRecxHidden;
+    }
+  }
+
+  public void OnRecxShown(object sender, EventArgs args) {
+    Debug.Log("OPENREC UI shown");
+    // ゲームのサウンドを停止
+    MyGameEngine.StopBGM();
+  }
+
+  public void OnRecxHidden(object sender, EventArgs args) {
+    Debug.Log("OPENREC UI hidden");
+    // ゲームのサウンドを再生
+    MyGameEngine.PlayBGM();
+  }
+}
+
+```
+
+
 <a name="5"></a>
 
 ##メタデータの設定
@@ -220,7 +256,7 @@ OPENREC SDKでは録画した動画に様々なメタデータを付与するこ
 <a name="5.2"></a>
 
 ###ニックネームの設定
-OPENREC SDK内のコミュニティで使用するニックネームを設定します。設定したニックネームはシェアした動画の投稿者に表示されたり、動画にコメントした時などに表示されます。ゲーム内のユーザーのニックネームを設定することを推奨しています。OPENRECサーバーへのニックネームの更新APIのリクエストは、```ShowVideoView()```メソッドまたは```ShowMyPage()```メソッドの実行時に送信されますので、これらのメソッドの実行前に以下のメソッドでニックネームを設定してください。
+OPENREC SDK内のコミュニティで使用するニックネームを設定します。設定したニックネームはシェアした動画の投稿者に表示されたり、動画にコメントした時などに表示されます。このメソッドに設定する文字列は、ゲーム内で表示しているプレイヤーのニックネームを推奨しています。なお、OPENRECサーバーへのニックネームの更新APIのリクエストは、```ShowVideoView()```メソッドまたは```ShowMyPage()```メソッドの実行時に送信されますので、これらのメソッドの実行前に以下のメソッドでニックネームを設定してください。
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
