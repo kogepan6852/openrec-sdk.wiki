@@ -23,7 +23,7 @@
 以下のメソッドで録画処理の開始と終了を制御することができます。  
 
 ```C#
-void StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition);
+void StartRecording(bool needRecordAudio,bool needFaceCamera, RECXCaptureViewPosition cameraViewPosition,bool needRecordStatus, RECXCaptureViewPosition statusViewPosition);
 void StopRecording();
 ```
 
@@ -35,7 +35,7 @@ void ShowVideoView();
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
 
-以上が、動画を録画してシェアするために最低限必要なメソッドになります。以下、それぞれのメソッドの使い方について説明していきます。  
+以上が動画を録画してシェアするために最低限必要なメソッドになります。それぞれのメソッドの使い方について説明していきます。  
 
 <a name="2.1"></a>
 
