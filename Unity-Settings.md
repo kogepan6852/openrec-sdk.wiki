@@ -35,15 +35,16 @@ void ShowVideoView();
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
 
-以上が動画を録画してシェアするために最低限必要なメソッドになります。それぞれのメソッドの使い方について説明していきます。  
-なお、OPENREC SDKに用意された以下のメソッドを実行するために、```OpenRecCaptureController```クラスのスタティックメソッド```GetInstance()```でOpenRecCaptureControllerのシングルトンなインスタンスを取得してください。以降の説明ではこのシングルトンなインスタンスを```controller```というインスタンス変数に格納したものとして説明しています。  
+以上が動画を録画してシェアするために最低限必要なメソッドになります。次項でそれぞれのメソッドの使い方について説明していきます。  
+  
+なお、OPENREC SDKに用意された以下のメソッドを実行するために、```OpenRecCaptureController```クラスのスタティックメソッド```GetInstance()```で```OpenRecCaptureController```のシングルトンなインスタンスを取得してください。以降の説明ではこのシングルトンなインスタンスを```controller```というインスタンス変数に格納したものとして説明しています。  
 ```c#
 OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
 ```
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|GetInstance()|OpenRecCaptureControllerのシングルトンなインスタンスを取得する。|なし|OpenRecCaptureControllerのシングルトンなインスタンス|
+|GetInstance()|`OpenRecCaptureController`のシングルトンなインスタンスを取得する。|なし|`OpenRecCaptureController`のシングルトンなインスタンス|
 
 <a name="2.1"></a>
 
@@ -53,7 +54,7 @@ OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition)|ゲームの録画処理を開始する。|bool - true: ゲーム画面とゲーム音声を録画する。 false: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>bool - true: ゲームプレイ中に自画撮り録画を行う。 false: 自画撮り録画を行わない。<br/>RECXCaptureViewPosition - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>bool - true: 録画中を示すアイコンをゲーム画面に表示する。<br/>RECXCaptureViewPosition - 録画中を示すアイコンの表示位置を設定する。|なし|
+|StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition)|ゲームの録画処理を開始する。|**bool** - `true`: ゲーム画面とゲーム音声を録画する。 `false`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>**bool** - `true`: ゲームプレイ中に自画撮り録画を行う。 `false`: 自画撮り録画を行わない。<br/>**RECXCaptureViewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>**bool** - `true`: 録画中を示すアイコンをゲーム画面に表示する。<br/>**RECXCaptureViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
 
 OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
 
@@ -104,7 +105,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|IsRecording()|OPENRECが録画中かどうか確認する。|なし|bool - true: 現在録画中である。 false: 録画処理中ではない。|
+|IsRecording()|OPENRECが録画中かどうか確認する。|なし|**bool** - `true`: 現在録画中である。 `false`: 録画処理中ではない。|
 |ShowFaceCameraSetting()|ゲームプレイ中に自画撮りワイプ付き録画を行うかどうかを選択できるダイアログを表示する。|なし|なし|
 |ShowVideoView()|直近に録画したゲーム動画のプレビューおよび編集を行い、動画のシェアを行うためのUIをモーダル表示する。|なし|なし|
 
@@ -159,7 +160,7 @@ OPENREC SDKでは録画した動画に様々なメタデータを付与するこ
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|setMetaInfo(string)|動画投稿画面のタイトル部分にデフォルト文言として表示されます。|string - 動画タイトル文字列|なし|
+|setMetaInfo(string)|動画投稿画面のタイトル部分にデフォルト文言として表示されます。|**string** - 動画タイトル文字列|なし|
 
 <a name="5.2"></a>
 
@@ -168,7 +169,7 @@ OPENREC SDK内のコミュニティで使用するニックネームを設定し
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|setNickname(string)|ユーザー投稿のニックネームを設定します。|string - ニックネーム文字列|なし|
+|setNickname(string)|ユーザー投稿のニックネームを設定します。|**string** - ニックネーム文字列|なし|
 
 <a name="5.3"></a>
 
@@ -177,7 +178,7 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|setMetaTags(string)|動画のタグ情報を設定します。動画検索の際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|string - タグ情報文字列|なし|
+|setMetaTags(string)|動画のタグ情報を設定します。動画検索の際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|**string** - タグ情報文字列|なし|
 
 <a name="4"></a>
 
@@ -262,7 +263,7 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|setNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|string - ニコニコのクライアントIDを設定します。<br/>string - ニコニコのクライアントシークレットを設定します。<br/>string - ニコニコのコールバックURLを設定します。任意のURL文字列を設定してください。|なし|
+|setNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|**string** - ニコニコのクライアントIDを設定します。<br/>**string** - ニコニコのクライアントシークレットを設定します。<br/>**string** - ニコニコのコールバックURLを設定します。任意のURL文字列を設定してください。|なし|
 
 <a name="1"></a>
 
@@ -270,15 +271,19 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 実行中のデバイス・OSのバージョンが、OPENREC SDKの動作をサポートしている環境かどうかを確認することができます。  
   
 まず、以下のメソッドを実行することで、デバイス・OSのバージョンのサポート範囲を記載してある管理ファイルをダウンロードします。  
+
 ```c#
 controller.getSupportedDevicesList();
 ```  
+
 なお、このメソッドを実行しなくても、OPENREC SDK内に予め保持してある管理ファイルを参照しますが、このメソッドを実行することで管理ファイルを最新の状態に更新することができますので、実行することを推奨致します。  
 
 以下のメソッドにより、実行中のデバイスとOSのバージョンがOPENREC SDKをサポートしているかを確認できます。戻り値に応じて、OPENREC SDKの機能を有効にするかを判断してください。
+
 ```c#
 controller.isSupportTheDevice();
 ```
+
 戻り値の型はRECXSDKSupportedStatusであり、以下の3種類に分けられます。
 
 |RECXSDKSupportedStatus|内容|
