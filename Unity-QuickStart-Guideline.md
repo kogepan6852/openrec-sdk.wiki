@@ -53,11 +53,15 @@ Scripts/OpenRec/TestCaptureプレハブを、先ほどRecordControllerプレハ�
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man003.png" width="600">
 
 TestCaptureプレハブを追加すると、そのシーンに、録画の開始・停止、ならびに動画をシェアするためのボタンが配置されます。  
-次に、Scripts/OpenRec/OpenRecTest.csの中の以下のメソッドの引数と、開発者アカウントの作成(リンク)で取得したSDK Keyに書き換えてください。  
+次に、Scripts/OpenRec/OpenRecTest.csの中の以下のメソッドの引数と、[開発者用アカウントの作成](#1)で取得したSDK Keyに書き換えてください。  
 
 ```c#
 controller.setDeveloperKey("xxxxxxxxxxxxxxxxx");
 ```
+
+**[注意]** SDK Keyには**公開用**と**非公開用**の2種類があります。動作テスト時には非公開用のSDK Keyを使用してください。市場にリリースする際には公開用のSDK Keyを使用してください。非公開用のSDK Keyを使用してOPENRECサーバーにアップロードされた動画は、公開用のSDK Keyを使用したアプリ上に表示されることはありません。
+
+<br/>
 
 実機で動作させると、以下のように録画の開始・停止、ならびに動画をシェアするためのボタンが表示されます。  
 
