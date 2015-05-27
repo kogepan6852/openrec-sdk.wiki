@@ -35,7 +35,7 @@ controller.getSupportedDevicesList();
 ```  
 なお、このメソッドを実行しなくても、OPENREC SDK内に予め保持してある管理ファイルを使用いたしますが、このメソッドを実行することで管理ファイルを最新の状態に更新することができますので、実行することを推奨致します。  
 
-以下のメソッドの戻り値に応じて、OPENREC SDKを動作させるかを判断することができます。  
+以下のメソッドにより、実行中のデバイスとOSのバージョンがOPENREC SDKをサポートしているかを確認できます。
 ```c#
 controller.isSupportTheDevice();
 ```
