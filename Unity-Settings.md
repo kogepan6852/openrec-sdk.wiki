@@ -36,6 +36,14 @@ void ShowVideoView();
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
 
 以上が動画を録画してシェアするために最低限必要なメソッドになります。それぞれのメソッドの使い方について説明していきます。  
+なお、OPENREC SDKに用意された以下のメソッドを実行するために、```OpenRecCaptureController```クラスのスタティックメソッド```GetInstance()```でOpenRecCaptureControllerのシングルトンなインスタンスを取得してください。以降の説明ではこのシングルトンなインスタンスを```controller```というインスタンス変数に格納したものとして説明しています。  
+```c#
+OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
+```
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|GetInstance()|OpenRecCaptureControllerのシングルトンなインスタンスを取得する。|なし|OpenRecCaptureControllerのシングルトンなインスタンス|
 
 <a name="2.1"></a>
 
