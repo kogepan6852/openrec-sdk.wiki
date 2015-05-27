@@ -105,7 +105,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man006.png" width="600">
 
-```ShowVideoView()```メソッドと[後述](#2.3)の```ShowMyPage()```メソッドを実行する際、録画中ではないことを確認してからこれらのメソッドを実行するようにしてください。録画中ではないことの確認は、```IsRecording()```メソッドの戻り値が```false```であるかを確認することで行うことができます。  
+`ShowVideoView()`メソッドと[後述](#2.3)の```ShowMyPage()```メソッドを実行する際、録画中ではないことを確認してからこれらのメソッドを実行するようにしてください。録画中ではないことの確認は、```IsRecording()```メソッドの戻り値が```false```であるかを確認することで行うことができます。  
 なお、OPENRECのUIの中で動画を再生する事があるため、OPENRECのUIを表示する際には、ゲーム側のサウンドを停止するように実装頂くことを推奨しています。ゲーム側のサウンドを停止・再開するために、[後述](#4)のEventの```OnRecxUIShown```と```OnRecxUIHidden```をご活用ください。
 
 |メソッド|内容|パラメータ|戻り値|
