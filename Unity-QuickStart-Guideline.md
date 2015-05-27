@@ -138,7 +138,7 @@ Eclipseで上記の5-2で生成したプロジェクトを開いて、File->Impo
 
 インポート後は以下になります。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man024.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man024.png" width="300">
 
 <a name="6.2.4"></a>
 
