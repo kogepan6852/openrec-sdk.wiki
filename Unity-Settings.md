@@ -27,7 +27,7 @@ void StartRecording(bool needRecordAudio,bool needFaceCamera, RECXCaptureViewPos
 void StopRecording();
 ```
 
-録画した動画は、以下のメソッドで表示したUIからシェアすることができます。
+以下のメソッドで、直近に録画した動画をプレビューしシェアするためのUIを表示します。「動画を投稿する」ボタンを押すと動画のアップロードが開始します。
 
 ```C#
 void ShowVideoView();

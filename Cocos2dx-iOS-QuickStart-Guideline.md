@@ -40,7 +40,7 @@
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man028.png" width="600">
 
-プロジェクトのTARGETの設定->「General」の「Linked Frameworks and Libraries」 より、以下のライブラリを Xcode に追加してください。
+Xcodeプロジェクトの`TARGETSの設定->General->Linked Frameworks and Libraries`より、以下のライブラリをXcodeに追加してください。
 
 * AssetsLibrary.framework
 * AVFoundation.framework
