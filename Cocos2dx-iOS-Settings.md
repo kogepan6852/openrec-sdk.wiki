@@ -1,4 +1,4 @@
-#Unity(iOS + Android) 機能と設定
+#Cocos2d-x iOS 機能と設定
 
 - [動画の録画とアップロードの基本](#2)
   - [動画の録画](#2.1)
@@ -22,73 +22,66 @@
 
 以下のメソッドで録画処理の開始と終了を制御することができます。  
 
-```C#
-void StartRecording(bool needRecordAudio,bool needFaceCamera, RECXCaptureViewPosition cameraViewPosition,bool needRecordStatus, RECXCaptureViewPosition statusViewPosition);
-void StopRecording();
+```Objective-C
++ (void)startCapturing:(BOOL)needRecordAudio withRecordFaceCamera:(BOOL)needFaceCamera viewPos:(RECXViewPosition)viewPosition withRecordStatus:(BOOL)needRecordStatus statusViewPos:(RECXViewPosition)statusViewPosition;
++ (void)endCapturing;
 ```
 
 録画した動画は、以下のメソッドで表示したUIからシェアすることができます。
 
-```C#
-void ShowVideoView();
+```Objective-C
++ (void)showVideoView;
 ```
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
 
 以上が動画を録画してシェアするために最低限必要なメソッドになります。次項でそれぞれのメソッドの使い方について説明していきます。  
-  
-なお、OPENREC SDKに用意された以下のメソッドを実行するために、```OpenRecCaptureController```クラスのスタティックメソッド```GetInstance()```で```OpenRecCaptureController```のシングルトンなインスタンスを取得してください。以降の説明ではこのシングルトンなインスタンスを```controller```というインスタンス変数に格納したものとして説明しています。  
-```c#
-OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
-```
 
-|メソッド|内容|パラメータ|戻り値|
-|---|---|---|---|
-|GetInstance()|`OpenRecCaptureController`のシングルトンなインスタンスを取得する。|なし|`OpenRecCaptureController`のシングルトンなインスタンス|
+以降のマニュアルで説明しているOPENREC SDKのメソッドは`OpenrecRecorder.h`のスタティックメソッドとして定義しています。これらのメソッドを使用するには、`<OPENREC/OpenrecRecorder.h>`をインポートしてください。
 
 <a name="2.1"></a>
 
 ###動画の録画
 
-ゲームプレイの録画は```StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition)```によって開始します。  
+ゲームプレイの録画は```[OpenrecRecorder startCapturing:withRecordFaceCamera:viewPos:withRecordStatus:statusViewPos:]```によって開始します。  
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|StartRecording(bool, bool, RECXCaptureViewPosition, bool, RECXCaptureViewPosition)|ゲームの録画処理を開始する。|1. **bool** - `true`: ゲーム画面とゲーム音声を録画する。 `false`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **bool** - `true`: ゲームプレイ中に自画撮り録画を行う。 `false`: 自画撮り録画を行わない。<br/>3. **RECXCaptureViewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **bool** - `true`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **RECXCaptureViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
+|+ (void)startCapturing:(BOOL)needRecordAudio withRecordFaceCamera:(BOOL)needFaceCamera viewPos:(RECXViewPosition)viewPosition withRecordStatus:(BOOL)needRecordStatus statusViewPos:(RECXViewPosition)statusViewPosition|ゲームの録画処理を開始する。|1. **needRecordAudio** - `true`: ゲーム画面とゲーム音声を録画する。 `false`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **needFaceCamera** - `true`: ゲームプレイ中に自画撮り録画を行う。 `false`: 自画撮り録画を行わない。<br/>3. **viewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **needRecordStatus** - `true`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **statusViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
 
 OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man014.png" width="600">
 
-`StartRecording`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
+`startCapturing`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
 2番目の引数を```true```にすることで自画撮り機能を有効にします。  
 3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。以下の4種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
 
-|RECXCaptureViewPosition|内容|
+|RECXViewPosition|内容|
 |---|---|
-|RECXCaptureViewPositionLeftTop|左上|
-|RECXCaptureViewPositionRightTop|右上|
-|RECXCaptureViewPositionLeftBottom|左下|
-|RECXCaptureViewPositionRightBottom|右下|
-|RECXCaptureViewPositionTopCenter|中央上|
-|RECXCaptureViewPositionBottomCenter|中央下|
-|RECXCaptureViewPositionLeftCenter|左中央|
-|RECXCaptureViewPositionRightCenter|右中央|
+|RECXViewPositionLeftTop|左上|
+|RECXViewPositionRightTop|右上|
+|RECXViewPositionLeftBottom|左下|
+|RECXViewPositionRightBottom|右下|
+|RECXViewPositionTopCenter|中央上|
+|RECXViewPositionBottomCenter|中央下|
+|RECXViewPositionLeftCenter|左中央|
+|RECXViewPositionRightCenter|右中央|
 
-`StartRecording`メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
-の赤く点滅するアイコンを制御するものとなります。4番目の引数を```true```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXCaptureViewPosition```となります。  
+`startCapturing`メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
+の赤く点滅するアイコンを制御するものとなります。4番目の引数を```true```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXViewPosition```となります。  
   
-録画の停止は```StopRecording()```メソッドにより行います。
+録画の停止は```[OpenrecRecorder endCapturing]```メソッドにより行います。
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|StopRecording()|ゲームの録画処理を停止する。|なし|なし|
+|+ (void)endCapturing|ゲームの録画処理を停止する。|なし|なし|
 
 <a name="2.2"></a>
 
 ###動画のプレビューとシェア
 
-`ShowVideoView()`メソッドにより、直近に録画した動画をプレビューしシェアするためのUIを表示します。  
+`[OpenrecRecorder showVideoView]`メソッドにより、直近に録画した動画をプレビューしシェアするためのUIを表示します。  
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
 
@@ -100,17 +93,16 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man006.png" width="600">
 
-`ShowVideoView()`メソッドと[後述](#2.3)の```ShowMyPage()```メソッドを実行する際、録画中ではないことを確認してからこれらのメソッドを実行するようにしてください。録画中ではないことの確認は、```IsRecording()```メソッドの戻り値が```false```であるかを確認することで行うことができます。  
-なお、OPENRECのUIの中で動画を再生する事があるため、OPENRECのUIを表示する際には、ゲーム側のサウンドを停止するように実装頂くことを推奨しています。ゲーム側のサウンドを停止・再開するために、[後述](#4)のEventの```OnRecxUIShown```と```OnRecxUIHidden```をご活用ください。
+`[OpenrecRecorder showVideoView]`メソッドと[後述](#2.3)の```[OpenrecRecorder showMyPage]```メソッドを実行する際、録画中ではないことを確認してからこれらのメソッドを実行するようにしてください。録画中ではないことの確認は、```[OpenrecRecorder isRecording]```メソッドの戻り値が```false```であるかを確認することで行うことができます。  
+なお、OPENRECのUIの中で動画を再生する事があるため、OPENRECのUIを表示する際には、ゲーム側のサウンドを停止するように実装頂くことを推奨しています。ゲーム側のサウンドを停止・再開するために、[後述](#4)のコールバックの```recxShown```と```recxHidden```をご活用ください。
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|IsRecording()|OPENRECが録画中かどうか確認する。|なし|**bool** - `true`: 現在録画中である。 `false`: 録画処理中ではない。|
-|ShowFaceCameraSetting()|ゲームプレイ中に自画撮りワイプ付き録画を行うかどうかを選択できるダイアログを表示する。|なし|なし|
-|ShowVideoView()|直近に録画したゲーム動画のプレビューおよび編集を行い、動画のシェアを行うためのUIをモーダル表示する。|なし|なし|
+|+ (BOOL)isRecording|OPENRECが録画中かどうか確認する。|なし|`YES`: 現在録画中である。 `NO`: 録画処理中ではない。|
+|+ (void)showVideoView|直近に録画したゲーム動画のプレビューおよび編集を行い、動画のシェアを行うためのUIをモーダル表示する。|なし|なし|
 
 以下はFacebbok、Twitter、Youtube、ニコニコ動画にシェアした時の例となります。  
-下記スクリーンショット中の「動画コメント」には、ユーザーが動画をシェアする際に入力したコメントが設定されます。「動画タイトル」には、[後述](#5.1)の```setMetaInfo(string)```で設定した動画タイトルが設定されます。「ゲームタイトル」には、[OPENREC Developerサイト](http://openrec.jp/developer/top)で登録したゲームタイトル名が設定されます。
+下記スクリーンショット中の「動画コメント」には、ユーザーが動画をシェアする際に入力したコメントが設定されます。「動画タイトル」には、[後述](#5.1)の```[OpenrecRecorder setMetaInfo:]```で設定した動画タイトルが設定されます。「ゲームタイトル」には、[OPENREC Developerサイト](http://openrec.jp/developer/top)で登録したゲームタイトル名が設定されます。
 
 * Facebook
 
@@ -132,11 +124,11 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 ###コミュニティUI
 
-上述の「動画を投稿する」ボタンを押すと表示されるポップアップ内の「動画を見る」ボタンを押すか、```ShowMyPage()```メソッドを実行すると、コミュニティUI画面に遷移します。コミュニティUIでは、ユーザーがこれまでに投稿した動画を管理できたり、他のユーザーがシェアした動画を閲覧したりすることができます。
+上述の「動画を投稿する」ボタンを押すと表示されるポップアップ内の「動画を見る」ボタンを押すか、```[OpenrecRecorder showMyPage]```メソッドを実行すると、コミュニティUI画面に遷移します。コミュニティUIでは、ユーザーがこれまでに投稿した動画を管理できたり、他のユーザーがシェアした動画を閲覧したりすることができます。
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|ShowMyPage()|他のユーザーがシェアしたプレイ動画を閲覧することができるUIをモーダル表示する。|なし|なし|
+|+ (void)showMyPage|他のユーザーがシェアしたプレイ動画を閲覧することができるUIをモーダル表示する。|なし|なし|
 
 * コミュニティUI マイページ
 
@@ -156,20 +148,20 @@ OPENREC SDKでは録画した動画に様々なメタデータを付与するこ
 <a name="5.1"></a>
 
 ###動画タイトルの設定
-録画した動画にタイトルを設定します。このメソッドは```ShowVideoView()```メソッドを実行するまでに設定してください。動画タイトルには、録画時のステージ名や難易度、スコアなどの情報を付与することを推奨しています。なお、この動画タイトルは動画のシェア前にユーザーが編集することが可能です。
+録画した動画にタイトルを設定します。このメソッドは```[OpenrecRecorder showVideoView]```メソッドを実行するまでに設定してください。動画タイトルには、録画時のステージ名や難易度、スコアなどの情報を付与することを推奨しています。なお、この動画タイトルは動画のシェア前にユーザーが編集することが可能です。
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|setMetaInfo(string)|動画投稿画面のタイトル部分にデフォルト文言として表示されます。|**string** - 動画タイトル文字列|なし|
+|+ (void)setMetaInfo:(NSString *)_metaInfo|動画投稿画面のタイトル部分にデフォルト文言として表示されます。|**_metaInfo** - 動画タイトル文字列|なし|
 
 <a name="5.2"></a>
 
 ###ニックネームの設定
-OPENREC SDK内のコミュニティで使用するニックネームを設定します。設定したニックネームはシェアした動画の投稿者に表示されたり、動画にコメントした時などに表示されます。このメソッドに設定する文字列は、ゲーム内で表示しているプレイヤーのニックネームを推奨しています。なお、OPENRECサーバーへのニックネームの更新APIのリクエストは、```ShowVideoView()```メソッドまたは```ShowMyPage()```メソッドの実行時に送信されますので、これらのメソッドの実行前に以下のメソッドでニックネームを設定してください。
+OPENREC SDK内のコミュニティで使用するニックネームを設定します。設定したニックネームはシェアした動画の投稿者に表示されたり、動画にコメントした時などに表示されます。このメソッドに設定する文字列は、ゲーム内で表示しているプレイヤーのニックネームを推奨しています。なお、OPENRECサーバーへのニックネームの更新APIのリクエストは、```[OpenrecRecorder showVideoView]```メソッドまたは```[OpenrecRecorder showMyPage]ShowMyPage```メソッドの実行時に送信されますので、これらのメソッドの実行前に以下のメソッドでニックネームを設定してください。
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|setNickname(string)|ユーザー投稿のニックネームを設定します。|**string** - ニックネーム文字列|なし|
+|+ (void)setNickname:(NSString *)_setNickname|ユーザー投稿のニックネームを設定します。|**_setNickname** - ニックネーム文字列|なし|
 
 <a name="5.3"></a>
 
@@ -178,54 +170,27 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|setMetaTags(string)|動画のタグ情報を設定します。動画検索の際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|**string** - タグ情報文字列|なし|
+|+ (void) setMetaTags:(NSString *) _metaTags|動画のタグ情報を設定します。動画検索の際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|**_metaTags** - タグ情報文字列|なし|
 
 <a name="4"></a>
 
-##イベント
-OPENREC SDKでは以下のイベントを提供しています。
+##コールバック
+OPENREC SDKでは各種のコールバックメソッドを提供しています。これらのコールバックメソッドは`<OPENREC/OpenrecRecorder.h>`内の`RecxDelegate`プロトコルに定義されています。これらのコールバックメソッドを利用するには、`RecxDelegate`を採用したクラスで、以下のメソッドにそのクラスのインスタンスを設定します。
 
-|Event|要求されるデリゲート|内容|
-|---|---|---|
-|OnStartedEvent|OnStartedEvent(object sender, EventArgs args)|録画開始時に通知されます。|
-|OnStoppedEvent|OnStoppedEvent(object sender, EventArgs args)|録画終了時に通知されます。|
-|OnRecxUIShown|OnRecxUIShown(object sender, EventArgs args)|```ShowVideoView()```メソッドまたは```ShowMyPage()```メソッドによりOPENREC UIを開いた時に通知されます。|
-|OnRecxUIHidden|OnRecxUIHidden(object sender, EventArgs args)|OPENREC UIを閉じた時に通知されます。|
-|OnRecxFaceCameraSettingShown|OnRecxFaceCameraSettingShown(object sender, EventArgs args)||
-|OnRecxFaceCameraSettingHidden|OnRecxFaceCameraSettingHidden(object sender, EventArgs args)||
+|メソッド|パラメータ|戻り値|
+|---|---|---|---|
+|+ (void)setDelegate:(id<RecxDelegate>)delegate|`RecxDelegate`を採用したクラスのインスタンス|なし|
 
-イベントの活用方法の一つとして、OPENRECのUIを開いた際にゲームのサウンドを停止する処理を```OnRecxUIShown```イベント内で行い、OPENRECのUIを閉じた時にゲームのサウンドを再開する処理を```OnRecxUIHidden```イベント内で行うとよいでしょう。以下が実装例となります。   
+以下がコールバックメソッドの一覧となります。
 
-```C#
-public class OpenRecTest : MonoBehaviour {
-  OpenRecCaptureController controller;
+|コールバックメソッド|内容|
+|---|---|
+|- (void)recxShown|録画開始時に通知されます。|
+|- (void)recxHidden|録画終了時に通知されます。|
+|- (void)recxRecordingStarted|```[OpenrecRecorder showVideoView]```メソッドまたは```[OpenrecRecorder showMyPage]```メソッドによりOPENREC UIを開いた時に通知されます。|
+|- (void)recxRecordingStopped|OPENREC UIを閉じた時に通知されます。|
 
-  void Awake() {
-    if (OpenRecCaptureController.GetInstance () != null) {
-      controller = OpenRecCaptureController.GetInstance();
-      controller.OnRecxUIShown += OnRecxShown;
-      controller.OnRecxUIHidden += OnRecxHidden;
-    }
-  }
-
-  void OnDestroy() {
-    controller.OnRecxUIShown -= OnRecxShown;
-    controller.OnRecxUIHidden -= OnRecxHidden;
-  }
-
-  public void OnRecxShown(object sender, EventArgs args) {
-    Debug.Log("OPENREC UI shown");
-    // ゲームのサウンドを停止
-    MyGameEngine.StopBGM();
-  }
-
-  public void OnRecxHidden(object sender, EventArgs args) {
-    Debug.Log("OPENREC UI hidden");
-    // ゲームのサウンドを再生
-    MyGameEngine.PlayBGM();
-  }
-}
-```
+コールバックの活用方法の一つとして、OPENRECのUIを開いた際にゲームのサウンドを停止する処理を```recxShown```コールバックメソッド内で行い、OPENRECのUIを閉じた時にゲームのサウンドを再開する処理を```recxHidden```コールバックメソッド内で行うとよいでしょう。以下が実装例となります。   
 
 <a name="3"></a>
 
@@ -259,11 +224,11 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 
 ###ニコニコ動画
 
-ニコニコ動画にシェアするためには「ニコニコOAuthシステムのクライアントID」が必要となります。株式会社ドワンゴ様がご提供している[ニコニコスマホSDKのご案内ページ](http://info.nicovideo.jp/sdk/)の「3.ニコニコOAuthシステム クライアントIDの作成」より発行手続きをお願い致します。その際、登録フォーム中の「利用するSDKサービス」に「他社SDK」を、「利用SDK」に「OPENREC SDK」をご選択ください。発行されたクライアントIDとクライアントシークレットを```setNiconicoInfo(string, string, string)```メソッドに設定してください。  
+ニコニコ動画にシェアするためには「ニコニコOAuthシステムのクライアントID」が必要となります。株式会社ドワンゴ様がご提供している[ニコニコスマホSDKのご案内ページ](http://info.nicovideo.jp/sdk/)の「3.ニコニコOAuthシステム クライアントIDの作成」より発行手続きをお願い致します。その際、登録フォーム中の「利用するSDKサービス」に「他社SDK」を、「利用SDK」に「OPENREC SDK」をご選択ください。発行されたクライアントIDとクライアントシークレットを```[OpenrecRecorder setNiconicoInfo:userName:niconicoRedirectUrl:]```メソッドに設定してください。  
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|setNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|1. **string** - ニコニコのクライアントIDを設定します。<br/>2. **string** - ニコニコのクライアントシークレットを設定します。<br/>3. **string** - ニコニコのコールバックURLを設定します。任意のURL文字列を設定してください。|なし|
+|+ (void)setNiconicoInfo:(NSString *) _clientId userName:(NSString*)_clientSecret niconicoRedirectUrl:(NSString *)_redirectUrl;|ニコニコ動画投稿のための情報を設定します。|1. **_clientId** - ニコニコのクライアントIDを設定します。<br/>2. **string** - ニコニコのクライアントシークレットを設定します。<br/>3. **_redirectUrl** - ニコニコのコールバックURLを設定します。任意のURL文字列を設定してください。|なし|
 
 <a name="1"></a>
 
@@ -272,25 +237,25 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
   
 まず、以下のメソッドを実行することで、デバイス・OSのバージョンのサポート範囲を記載してある管理ファイルをダウンロードします。  
 
-```c#
-controller.getSupportedDevicesList();
+```Objective-C
+[OpenrecRecorder getSupportedDevicesList];
 ```  
 
 なお、このメソッドを実行しなくても、OPENREC SDK内に予め保持してある管理ファイルを参照しますが、このメソッドを実行することで管理ファイルを最新の状態に更新することができますので、実行することを推奨致します。  
 
 以下のメソッドにより、実行中のデバイスとOSのバージョンがOPENREC SDKをサポートしているかを確認できます。戻り値に応じて、OPENREC SDKの機能を有効にするかを判断してください。
 
-```c#
-controller.isSupportTheDevice();
-```
+```Objective-C
+[OpenrecRecorder isSupportTheDevice];
+```  
 
-戻り値の型はRECXSDKSupportedStatusであり、以下の3種類に分けられます。
+戻り値の型はRECXSupportedStatusであり、以下の3種類に分けられます。
 
-|RECXSDKSupportedStatus|内容|
+|RECXSupportedStatus|内容|
 |---|---|
-|RECXSDKSupportedStatusNotSupported|OPENREC SDKが動作しない環境となりますので、OPENREC SDKの機能を無効にしてください。|
-|RECXSDKSupportedStatusSupported|OPENREC SDKが動作することが弊社で確認済みの環境となります。|
-|RECXSDKSupportedStatusUnknown|OPENREC SDKが動作するかの検証が弊社で未確認の端末・OSとなります。OPENREC SDKの機能の動作を保証しない旨のアラートメッセージを画面に表示頂くか、OPENREC SDKの機能を無効にしてください。|
+|RECXSupportedStatusNotSupported|OPENREC SDKが動作しない環境となりますので、OPENREC SDKの機能を無効にしてください。|
+|RECXSupportedStatusSupported|OPENREC SDKが動作することが弊社で確認済みの環境となります。|
+|RECXSupportedStatusUnknown|OPENREC SDKが動作するかの検証が弊社で未確認の端末・OSとなります。OPENREC SDKの機能の動作を保証しない旨のアラートメッセージを画面に表示頂くか、OPENREC SDKの機能を無効にしてください。|
 
 
 

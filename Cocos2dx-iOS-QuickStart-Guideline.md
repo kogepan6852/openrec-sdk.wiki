@@ -72,8 +72,7 @@ iOS5系を含むiOSをターゲットにする場合は、以下のフレーム�
 1. 以下のヘッダーファイルをインポートしてください。
 
 ```Objective-C
-#import <OPENREC/OpenrecRecorder.h> 
-#import <OPENREC/Openrec-C-Interface.h>
+#import <OPENREC/OpenrecRecorder.h>
 ```
 
 2. OpenGL Viewの設定
