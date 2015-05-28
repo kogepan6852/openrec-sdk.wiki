@@ -70,7 +70,7 @@ controller.setDeveloperKey("xxxxxxxxxxxxxxxxx");
 
 <a name="6.1"></a>
 
-### iOS
+### iOSのビルド
 
 <a name="6.1.1"></a>
 
@@ -98,7 +98,7 @@ $ xcode-select --install
 
 <a name="6.2"></a>
 
-### Android
+### Androidのビルド
 
 <a name="6.2.1"></a>
 
