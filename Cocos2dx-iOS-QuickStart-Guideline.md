@@ -38,11 +38,11 @@ OPENRECデベロッパーサイトにログイン後、左メニューの「対�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man027.png" width="600">
 
-以下の画面で対象プロジェクトを選択し、「Finish」ボタンをクリックしてください。
+以下の画面で対象プロジェクトを選択し、`[Finish]`ボタンをクリックしてください。
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man028.png" width="600">
 
-Xcodeプロジェクトの`TARGETSの設定->General->Linked Frameworks and Libraries`より、以下のライブラリをXcodeに追加してください。
+Xcodeプロジェクトの`TARGETSの設定 -> General -> Linked Frameworks and Libraries`より、以下のライブラリをXcodeに追加してください。
 
 * AssetsLibrary.framework
 * AVFoundation.framework
@@ -59,7 +59,7 @@ Xcodeプロジェクトの`TARGETSの設定->General->Linked Frameworks and Libr
 
 * OpenAL.framework
 
-iOS5系を含むiOSをターゲットにする場合は、以下のフレームワークのStatusをrequiredからoptionalに設定してください。
+iOS5系を含むiOSをターゲットにする場合は、以下のフレームワークのStatusを`Required`から`Optional`に設定してください。
 
 * OPENREC.framework
 * UIKit.framework
@@ -69,7 +69,7 @@ iOS5系を含むiOSをターゲットにする場合は、以下のフレーム�
 
 <a name="4"></a>
 
-## 設定
+## 初期化処理の実装
 
 * 以下のヘッダーファイルをインポートしてください。
 
@@ -103,7 +103,7 @@ UIWindowに設定されるviewControllerを設定してください。
 
 <a name="5"></a>
 
-## 動画の録画とアップロード
+## 録画処理の実装
 
 以下のコードを実装することで、ゲームの録画と動画のアップロードの動作確認を簡単に行うことができます。以下のコードはアプリ起動後に10秒間ゲーム画面の録画を行い、録画終了後に動画のプレビューとアップロードを行うことができるOPENREC UIを表示します。
 

@@ -17,23 +17,23 @@
 
 ## 開発者用アカウントの作成
 
-もし、デベロッパー登録を行っていないのであれば、OPENRECデベロッパーサイトでデベロッパー登録を行ってください
+もし、デベロッパー登録を行っていないのであれば、OPENRECデベロッパーサイトでデベロッパー登録をしてください。
 
-* [OPENRECデベロッパーサイト](http://openrec.jp/developer/top)でデベロッパー登録を行ってください。
+* [OPENRECデベロッパーサイト](http://openrec.jp/developer/top)でデベロッパー登録をしてください。
 * OPENRECデベロッパーサイトにログインし、左メニューの「アプリの登録と編集」から新規アプリを登録し、SDK Keyを取得してください。
 
 <a name="2"></a>
 
 ## SDKのダウンロード
 
-OPENRECデベロッパーサイトにログイン後、左メニューの「対応SDK」に遷移後、「SDKのお申込み」フォームでご希望のSDKをご選択頂き、送信をお願いします。フォームにご入力頂いたE-mailアドレス宛に、SDKのダウンロードURLをご連絡させて頂きます。
+OPENRECデベロッパーサイトにログイン後、左メニューの「対応SDK」に遷移後、「SDKのお申込み」フォームでご希望のSDKをご選択頂き、送信してください。フォームにご入力頂いたE-mailアドレス宛に、SDKのダウンロードURLをご連絡致します。
 
 <a name="3"></a>
 
 ## SDKのインストール
 
-ダウンロードしたZipファイルを解凍すると、展開したフォルダの中に`OpenRecSDK.unitypackage`があります。このパッケージファイルをUnity IDE上部のメニューから、`[Assets] -> [Import Package] -> [Custom Package...]`で指定し、Unityプロジェクトへインポートしてください。  
-インポートするパッケージファイルを選択する際に、以下のようなダイアログが表示されますので、すべての項目をチェックし、[Import]ボタンを押してください。
+ダウンロードしたZipファイルを解凍すると、展開したフォルダの中に`OpenRecSDK.unitypackage`があります。このパッケージファイルをUnity IDE上部のメニューから、`Assets -> Import Package -> Custom Package...`で指定し、Unityプロジェクトへインポートしてください。  
+インポートするパッケージファイルを選択する際に、以下のようなダイアログが表示されますので、すべての項目をチェックし、`[Import]`ボタンを押してください。
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man001.png" width="600">
 
@@ -41,7 +41,7 @@ OPENRECデベロッパーサイトにログイン後、左メニューの「対�
 
 ## Prefabの追加
 
-パッケージファイルのインポートが完了しましたら、`Scripts/OpenRec/RecordController`プレハブを、ゲームの一番最初のシーンのHierarchyビューに追加してください。
+パッケージファイルのインポートが完了後、`Scripts/OpenRec/RecordController`プレハブを、ゲームの一番最初のシーンのHierarchyビューに追加してください。
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man002.png" width="600">
 
@@ -82,7 +82,7 @@ controller.setDeveloperKey("xxxxxxxxxxxxxxxxx");
 $ sudo -E gem install xcodeproj -v 0.4.0
 ```  
 
-上記のコマンド実行時に`「ERROR: Failed to build gem native extension」`というエラーが出る場合はXcodeのコマンドラインツールがインストールされていない可能性があるので下記のコマンドを実行して、インストールを行ってください。
+上記のコマンド実行時に`「ERROR: Failed to build gem native extension」`というエラーが出る場合はXcodeのコマンドラインツールがインストールされていない可能性があるので下記のコマンドを実行して、インストールをしてください。
 
 ```Bash
 $ xcode-select --install
@@ -92,7 +92,7 @@ $ xcode-select --install
 
 #### 2. iOSプロジェクトのエクスポート
 
-通常のUnityプロジェクトと同様にiOSのXcodeプロジェクトを生成してください。  
+Unity IDE上部のメニューから、`File -> Build Settings...`で`Build Settings`画面を開き、PlatformにiOSを選択し、`[Build]`ボタンを押下してください。
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man025.png" width="600">
 
@@ -104,7 +104,7 @@ $ xcode-select --install
 
 #### 1. OPENREC SDKの依存ライブラリ
 
-OPENREC SDKは以下の外部ライブラリに依存しています。ゲーム側のプロジェクトにて既にリスト内のjarファイルを使用していた場合、両者のバージョンを比較し、より新しい方を使用して下さい。
+OPENREC SDKは以下の外部ライブラリに依存しています。ゲーム側のEclipseプロジェクトにて既にリスト内のjarファイルを使用していた場合、両者のバージョンを比較し、より新しい方を使用して下さい。
 
 - インストール必須外部ライブラリ
     - android-support-v4.jar
@@ -123,7 +123,7 @@ OPENREC SDKは以下の外部ライブラリに依存しています。ゲーム
     - isoparser-1.0.4.2.jar
     - library-1.0.9.jar(volleyで使用)
 
-上記の外部ライブラリの中でゲーム側のプロジェクトの方を使用する場合は、UnityのProjectファイルの`Assets->Plugins->Android->OPENRECLibrary->libs`の中にあるライブラリから該当するものを削除してください。
+上記の外部ライブラリの中でゲーム側のEclipseプロジェクトのlibsにある方を使用する場合は、Unityプロジェクトの`Assets -> Plugins -> Android -> OPENRECLibrary -> libs`の中にあるライブラリから該当するものを削除してください。
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man030.png" width="600">
 
@@ -131,7 +131,7 @@ OPENREC SDKは以下の外部ライブラリに依存しています。ゲーム
 
 #### 2. Androidプロジェクトのエクスポート
 
-Unityのエクスポート画面のPlatformでAndroidを選択した上、Exportボタンを押下してください。
+Unity IDE上部のメニューから、`File -> Build Settings...`で`Build Settings`画面を開き、PlatformにAndroidを選択し、`[Export]`ボタンを押下してください。
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man021.png" width="600">
 
@@ -139,7 +139,7 @@ Unityのエクスポート画面のPlatformでAndroidを選択した上、Export
 
 #### 3. EclipseでOPENREC-UI-Libraryプロジェクトのインポート
 
-Eclipseで上記の5-2で生成したプロジェクトを開き、`File->Import->Android->Existing Android Code Into Workspace`から、生成したAndoridプロジェクトとOPENREC-UI-Libraryプロジェクトをそれぞれインポートしてください。
+エクスポートしたプロジェクトをEclipseで開き、`File -> Import -> Android -> Existing Android Code Into Workspace`から、エクスポートしたAndoridプロジェクトとOPENREC-UI-Libraryプロジェクトをそれぞれインポートしてください。
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man022.png" width="600">  
 
