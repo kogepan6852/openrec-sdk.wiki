@@ -69,21 +69,30 @@ iOS5系を含むiOSをターゲットにする場合は、以下のフレーム�
 
 ## 設定
 
-1. 以下のヘッダーファイルをインポートしてください。
+* 以下のヘッダーファイルをインポートしてください。
+
 ```Objective-C
 #import <OPENREC/OpenrecRecorder.h>
 ```
-2. OpenGL Viewの設定
+
+* OpenGL Viewの設定
+
 ```Objective-C
 [OpenrecRecorder initWithView:__glView eaglContext:__glView.context layer:(CAEAGLLayer*)__glView.layer];
 ```
-3. ViewControllerの設定
+
+* ViewControllerの設定
+
 UIWindowに設定されるviewControllerを設定してください。
+
 ```Objective-C
 [OpenrecRecorder setParentViewController:viewController];
 ```
-4. SDK Keyの設定
+
+* SDK Keyの設定
+
 [開発者用アカウントの作成](#1)で取得したSDK Keyを設定してください。
+
 ```Objective-C
 [OpenrecRecorder setDeveloperKey:@"************************"];
 ```
