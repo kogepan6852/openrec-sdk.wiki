@@ -1,2 +1,3 @@
-# Cocos2d-x iOS Cインターフェイス
+# Cocos2d-x iOS Cインターフェース
+
 
