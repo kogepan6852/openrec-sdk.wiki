@@ -106,7 +106,7 @@ UIWindowに設定されるviewControllerを設定してください。
 
 ```Objective-C
 // 録画の開始
-[OpenrecRecorder startCapturing:true withRecordFaceCamera:true viewPos:RECXViewPositionLeftTop withRecordStatus:true statusViewPos:RECXViewPositionRightTop];
+[OpenrecRecorder startCapturing:YES withRecordFaceCamera:YES viewPos:RECXViewPositionLeftTop withRecordStatus:YES statusViewPos:RECXViewPositionRightTop];
 
 // 録画開始して10秒経過後に、録画を停止し、OPENREC UIを表示する。
 dispatch_time_t stopTime = dispatch_time(DISPATCH_TIME_NOW, 10 * NSEC_PER_SEC);

@@ -47,14 +47,14 @@
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|+ (void)startCapturing:(BOOL)needRecordAudio withRecordFaceCamera:(BOOL)needFaceCamera viewPos:(RECXViewPosition)viewPosition withRecordStatus:(BOOL)needRecordStatus statusViewPos:(RECXViewPosition)statusViewPosition|ゲームの録画処理を開始する。|1. **needRecordAudio** - `true`: ゲーム画面とゲーム音声を録画する。 `false`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **needFaceCamera** - `true`: ゲームプレイ中に自画撮り録画を行う。 `false`: 自画撮り録画を行わない。<br/>3. **viewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **needRecordStatus** - `true`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **statusViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
+|+ (void)startCapturing:(BOOL)needRecordAudio withRecordFaceCamera:(BOOL)needFaceCamera viewPos:(RECXViewPosition)viewPosition withRecordStatus:(BOOL)needRecordStatus statusViewPos:(RECXViewPosition)statusViewPosition|ゲームの録画処理を開始する。|1. **needRecordAudio** - `YES`: ゲーム画面とゲーム音声を録画する。 `NO`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **needFaceCamera** - `YES`: ゲームプレイ中に自画撮り録画を行う。 `NO`: 自画撮り録画を行わない。<br/>3. **viewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **needRecordStatus** - `YES`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **statusViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
 
 OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man014.png" width="600">
 
 `startCapturing`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
-2番目の引数を```true```にすることで自画撮り機能を有効にします。  
+2番目の引数を```YES```にすることで自画撮り機能を有効にします。  
 3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。以下の4種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
 
 |RECXViewPosition|内容|
@@ -69,7 +69,7 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 |RECXViewPositionRightCenter|右中央|
 
 `startCapturing`メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
-の赤く点滅するアイコンを制御するものとなります。4番目の引数を```true```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXViewPosition```となります。  
+の赤く点滅するアイコンを制御するものとなります。4番目の引数を```YES```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXViewPosition```となります。  
   
 録画の停止は```[OpenrecRecorder endCapturing]```メソッドにより行います。
 
@@ -93,7 +93,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man006.png" width="600">
 
-`[OpenrecRecorder showVideoView]`メソッドと[後述](#2.3)の```[OpenrecRecorder showMyPage]```メソッドを実行する際、録画中ではないことを確認してからこれらのメソッドを実行するようにしてください。録画中ではないことの確認は、```[OpenrecRecorder isRecording]```メソッドの戻り値が```false```であるかを確認することで行うことができます。  
+`[OpenrecRecorder showVideoView]`メソッドと[後述](#2.3)の```[OpenrecRecorder showMyPage]```メソッドを実行する際、録画中ではないことを確認してからこれらのメソッドを実行するようにしてください。録画中ではないことの確認は、```[OpenrecRecorder isRecording]```メソッドの戻り値が```NO```であるかを確認することで行うことができます。  
 なお、OPENRECのUIの中で動画を再生する事があるため、OPENRECのUIを表示する際には、ゲーム側のサウンドを停止するように実装頂くことを推奨しています。ゲーム側のサウンドを停止・再開するために、[後述](#4)のコールバックの```recxShown```と```recxHidden```をご活用ください。
 
 |メソッド|内容|パラメータ|戻り値|
