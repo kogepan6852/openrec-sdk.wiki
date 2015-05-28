@@ -69,31 +69,59 @@ iOS5系を含むiOSをターゲットにする場合は、以下のフレーム�
 
 ## 設定
 
-パッケージファイルのインポートが完了しましたら、Scripts/OpenRec/RecordControllerプレハブを、ゲームの一番最初のシーンのHierarchyビューに追加してください。
+1. 以下のヘッダーファイルをインポートしてください。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man002.png" width="600">
+```Objective-C
+#import <OPENREC/OpenrecRecorder.h> 
+#import <OPENREC/Openrec-C-Interface.h>
+```
+
+2. OpenGL Viewの設定
+
+```Objective-C
+[OpenrecRecorder initWithView:__glView eaglContext:__glView.context layer:(CAEAGLLayer*)__glView.layer];
+```
+
+3. ViewControllerの設定
+
+UIWindowに設定されるviewControllerを設定してください。
+
+```Objective-C
+[OpenrecRecorder setParentViewController:viewController];
+```
+
+4. SDK Keyの設定
+[開発者用アカウントの作成](#1)で取得したSDK Keyを設定してください。
+
+```Objective-C
+[OpenrecRecorder setDeveloperKey:@"************************"];
+```
+
+**[注意]** SDK Keyには**公開用**と**非公開用**の2種類があります。動作テスト時には非公開用のSDK Keyを使用してください。市場にリリースする際には公開用のSDK Keyを使用してください。非公開用のSDK Keyを使用してOPENRECサーバーにアップロードされた動画は、公開用のSDK Keyを使用したアプリ上に表示されることはありません。
 
 <a name="5"></a>
 
 ## 動画の録画とアップロード
 
-Scripts/OpenRec/TestCaptureプレハブを、先ほどRecordControllerプレハブを追加したシーンのHierarchyビューに追加することで、録画と動画のアップロードの動作確認を簡単に行うことができます。  
+以下のコードを実装することで、ゲームの録画と動画のアップロードの動作確認を簡単に行うことができます。以下のコードはアプリ起動後に10秒間ゲーム画面の録画を行い、録画終了後に動画のプレビューとアップロードを行うことができるOPENREC UIを表示します。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man003.png" width="600">
+```Objective-C
+// 録画の開始
+[OpenrecRecorder startCapturing:true withRecordFaceCamera:true viewPos:RECXViewPositionLeftTop withRecordStatus:true statusViewPos:RECXViewPositionRightTop];
 
-TestCaptureプレハブを追加すると、そのシーンに、録画の開始・停止、ならびに動画をシェアするためのボタンが配置されます。  
-次に、Scripts/OpenRec/OpenRecTest.csの中の以下のメソッドの引数と、[開発者用アカウントの作成](#1)で取得したSDK Keyに書き換えてください。  
-
-```c#
-controller.setDeveloperKey("xxxxxxxxxxxxxxxxx");
+// 録画開始して10秒経過後に、録画を停止し、OPENREC UIを表示する。
+dispatch_time_t stopTime = dispatch_time(DISPATCH_TIME_NOW, 10 * NSEC_PER_SEC);
+dispatch_after(stopTime, dispatch_get_main_queue(), ^(void) {
+    [OpenrecRecorder endCapturing];
+    [OpenrecRecorder showVideoView];
+});
 ```
 
-**[注意]** SDK Keyには**公開用**と**非公開用**の2種類があります。動作テスト時には非公開用のSDK Keyを使用してください。市場にリリースする際には公開用のSDK Keyを使用してください。非公開用のSDK Keyを使用してOPENRECサーバーにアップロードされた動画は、公開用のSDK Keyを使用したアプリ上に表示されることはありません。
+<br/>
 
+以上がOPENREC SDKの動作確認を行う簡単な方法となります。[動画の録画とアップロード](#5)のコードはOPENREC SDKの動作確認を簡単に行うためのものとなりますので、実際にはゲームに合わせて実装を行っていく必要があります。OPENREC SDKを最大限活用するため、以下のリンクをご覧ください。  
 
-以上がOPENREC SDKの動作確認を行う簡単な方法となります。TestCaptureプレハブはOPENREC SDKの動作確認を簡単に行うためのものとなりますので、実際にはゲームに合わせて実装を行っていく必要があります。OPENREC SDKを最大限活用するため、以下のリンクをご覧ください。  
-
-* [機能と設定](Unity-Settings): OPENREC SDKに用意された各機能の説明と実装方法について解説しています。
+* [機能と設定](Cocos2dx-iOS-Settings): OPENREC SDKに用意された各機能の説明と実装方法について解説しています。
 
 * [組み込みデザインガイド](): ゲーム内でユーザーに録画を行いシェアをしてもらうためのベストプラクティスについて解説しています。
 
