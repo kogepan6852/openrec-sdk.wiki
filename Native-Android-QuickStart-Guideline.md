@@ -36,6 +36,7 @@ OPENRECデベロッパーサイトにログイン後、左メニューの「対�
 
 ## SDKのインストール
 
+
 ### Eclipseにプロジェクトを追加
 
 ダウンロードしたZipファイルを解凍すると、以下の２つのフォルダーがあります。
@@ -48,104 +49,45 @@ File->New->Project-Android Project from Existing Code より openrec-android-sdk
 
 openrec-android-sdk-releaseの追加
 
-<img src="https://raw.githubusercontent.com/openrec/openrec-android-sdk/master/images/cocos2dx/004.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/pc002.png" width="600">
+
+
+
+### サンプルアプリ準備
+
+以下のフォルダーにあるBasicGLSurfaceViewをEclipseに入れて実行します。
+以降BasicGLSurfaceViewをOpenGLアプリと呼ぶ事にします。
+
+android-sdk-macosx/samples/android-18/legacy/BasicGLSurfaceView
+
+android-sdk-macosxやandroid-18はインストール状況によって変わる可能性があります。
+
+File->New->Project-Android Project from Existing Code より BasicGLSurfaceViewを選択します
+
+
+BasicGLSurfaceViewの追加
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/pc004.png" width="600">
 
 インポート後は以下になります。
 earthwarr-openrecはゲームアプリのプロジェクト、libcocos2dx34はcocos2d-xのプロジェクトになります。
 
-<img src="https://raw.githubusercontent.com/openrec/openrec-android-sdk/master/images/cocos2dx/005.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/pc003.png" width="600">
 
 
-## cocos2d-xのプロジェクトの変更
+## OpenGLアプリのプロジェクトの変更
 
-OPENRECをcocos2d-xに組み込むための変更内容を説明します。
-
-
-<a name="3.1"></a>
-
-### ライブラリプロジェクトを追加
-
-cocos2d-xのプロジェクトのProject->Properties->Android->Addで表示される画面から、OPENREC-UI-Libraryプロジェクトを選定し、OKボタンを押してください。
-
-
-<img src="https://raw.githubusercontent.com/openrec/openrec-android-sdk/master/images/cocos2dx/002.png" width="600">
-
-
-javaのソースコードを変更します。
-
-変更するファイルは cocos2d-xのプロジェクトの src/org.cocos2dx.lib 以下に格納されています。
-
-以下の３つのファイルの一部を修正します。
-
-Cocos2dxRenderer.java, Cocos2dxMusic.java, Cocos2dxSound.javaの３つ。
-
-* Cocos2dxRenderer.javaの変更
-
-onDrawFrame()の最初に　Openrec.startDraw(); 　を追加します。
-
-onDrawFrame()の最後に　Openrec.stopDraw(); 　を追加します。
-
-```
-    public void onDrawFrame(final GL10 gl) {
-    	Openrec.startDraw(); //Openrec追加
-        /*
-         * No need to use algorithm in default(60 FPS) situation,
-         * since onDrawFrame() was called by system 60 times per second by default.
-         */
-        if (sAnimationInterval <= 1.0 / 60 * Cocos2dxRenderer.NANOSECONDSPERSECOND) {
-            Cocos2dxRenderer.nativeRender();
-        } else {
-            final long now = System.nanoTime();
-            final long interval = now - this.mLastTickInNanoSeconds;
-        
-            if (interval < Cocos2dxRenderer.sAnimationInterval) {
-                try {
-                    Thread.sleep((Cocos2dxRenderer.sAnimationInterval - interval) / Cocos2dxRenderer.NANOSECONDSPERMICROSECOND);
-                } catch (final Exception e) {
-                }
-            }
-            /*
-             * Render time MUST be counted in, or the FPS will slower than appointed.
-            */
-            this.mLastTickInNanoSeconds = System.nanoTime();
-            Cocos2dxRenderer.nativeRender();
-        }
-        Openrec.stopDraw(); //Openrec追加
-    }
-```
-
-
-* MediaPlayerをopenrecのものに差し替えます。
-
-```
-//import android.media.MediaPlayer;
-import jp.co.cyberz.openrec.MediaPlayer; //openrec差し替え
-```
-
-* Cocos2dxSound.javaの変更
-
-SoundPoolをopenrecのものに差し替えます。
-
-```
-//import android.media.SoundPool;
-import jp.co.cyberz.openrec.SoundPool; //openrec差し替え
-```
-
-<a name="4"></a>
-
-## ゲームアプリのプロジェクトの変更
-
-OPENRECをゲームアプリのプロジェクトに組み込むための変更内容を説明します。
+OPENRECをOpenGLアプリのプロジェクトに組み込むための変更内容を説明します。
 
 
 <a name="5.1"></a>
 
 ### ライブラリプロジェクトを追加
 
-ゲームアプリプロジェクトのProject->Properties->Android->Addで表示される画面から、OPENREC-UI-Libraryプロジェクトを選定し、OKボタンを押してください。
+OpenGLアプリのProject->Properties->Android->Addで表示される画面から、OPENREC-UI-Libraryプロジェクトを選定し、OKボタンを押してください。
 
 
-<img src="https://raw.githubusercontent.com/openrec/openrec-android-sdk/master/images/cocos2dx/006.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/pc002.png" width="600">
 
 <a name="5.2"></a>
 
@@ -153,7 +95,7 @@ OPENRECをゲームアプリのプロジェクトに組み込むための変更�
 
 OPENRECのSDKの動作には以下のjarファイルが必要です。
 
-ゲームアプリのプロジェクトのlibsに以下のjarファイルをコピーしてください。
+OpenGLアプリのプロジェクトのlibsに以下のjarファイルをコピーしてください。
 
 - コピーするライブラリ
     - android-support-v4.jar
@@ -179,7 +121,7 @@ OPENRECのSDKの動作には以下のjarファイルが必要です。
 
 Activity、uses-permission、uses-feature、meta-data、service項目を追加してください。  
 
-ゲームアプリのプロジェクトのActivityに、『android:hardwareAccelerated="true"』のフラグ設定を行ってください。
+OpenGLアプリのプロジェクトのActivityに、『android:hardwareAccelerated="true"』のフラグ設定を行ってください。
 
 追加の内容は以下となります。
 
@@ -304,6 +246,23 @@ Openrec.initKeyのパラメータには[開発者用アカウントの作成](#1
 		Openrec.initKey("取得したSDK Key");	//取得したSDK Keyを設定します
 		
 ```
+*Openrec.startDraw()の追加
+
+*Openrec.stopDraw()の追加
+
+GLES20TriangleRenderer.javaのonDrawFrameの最初と最後に追加します。
+
+```
+    public void onDrawFrame(GL10 glUnused) {
+        	Openrec.startDraw(); //Openrec追加
+        	
+        	・・・
+        	描画処理
+        	・・・
+        	
+        	Openrec.stopDraw(); //Openrec追加
+    }
+```
 
 **[注意]** SDK Keyには**公開用**と**非公開用**の2種類があります。動作テスト時には非公開用のSDK Keyを使用してください。市場にリリースする際には公開用のSDK Keyを使用してください。非公開用のSDK Keyを使用してOPENRECサーバーにアップロードされた動画は、公開用のSDK Keyを使用したアプリ上に表示されることはありません。
 
@@ -333,11 +292,11 @@ dispatch_after(stopTime, dispatch_get_main_queue(), ^(void) {
 
 実機で動作させると、アプリ起動後に自動的に録画が開始します。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man031.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss001.png" width="600">
 
 10秒後に録画が終了し、自動的にOPENREC UIが表示されます。この画面からユーザーは動画をアップロードすることができます。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man032.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss002.png" width="600">
 
 <br/>
 
