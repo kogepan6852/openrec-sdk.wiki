@@ -119,6 +119,15 @@ dispatch_after(stopTime, dispatch_get_main_queue(), ^(void) {
 });
 ```
 
+
+実機で動作させると、アプリ起動後に自動的に録画が開始します。
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man031.png" width="600">
+
+10秒後に録画が終了し、自動的にOPENREC UIが表示されます。この画面からユーザーは動画をアップロードすることができます。
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man032.png" width="600">
+
 <br/>
 
 以上がOPENREC SDKの動作確認を行う簡単な方法となります。[動画の録画とアップロード](#5)のコードはOPENREC SDKの動作確認を簡単に行うためのものとなりますので、実際にはゲームに合わせて実装を行っていく必要があります。OPENREC SDKを最大限活用するため、以下のリンクをご覧ください。  
