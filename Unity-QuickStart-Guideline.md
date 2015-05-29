@@ -127,17 +127,29 @@ OPENREC SDKは以下の外部ライブラリに依存しています。ゲーム
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man030.png" width="600">
 
+
 <a name="6.2.2"></a>
 
-#### 2. Androidプロジェクトのエクスポート
+#### 2. OPENREC-UI-Library内のAndroidManifest.xmlの設定
+
+ゲーム側のAndroidManifest.xmlの中に以下の記述がある場合、Assets->Plugins->Android->OPENREC-UI-Library->AndroidManifest.xmlの中の以下の記述を削除してください。
+```
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+```
+
+<a name="6.2.3"></a>
+
+#### 3. Androidプロジェクトのエクスポート
 
 Unity IDE上部のメニューから、`File -> Build Settings...`で`Build Settings`画面を開き、PlatformにAndroidを選択し、`[Export]`ボタンを押下してください。
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man021.png" width="600">
 
-<a name="6.2.3"></a>
+<a name="6.2.4"></a>
 
-#### 3. EclipseでOPENREC-UI-Libraryプロジェクトのインポート
+#### 4. EclipseでOPENREC-UI-Libraryプロジェクトのインポート
 
 エクスポートしたプロジェクトをEclipseで開き、`File -> Import -> Android -> Existing Android Code Into Workspace`から、エクスポートしたAndoridプロジェクトとOPENREC-UI-Libraryプロジェクトをそれぞれインポートしてください。
 
@@ -149,9 +161,9 @@ Unity IDE上部のメニューから、`File -> Build Settings...`で`Build Sett
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man024.png" width="300">
 
-<a name="6.2.4"></a>
+<a name="6.2.5"></a>
 
-#### 4. AndroidManifest.xmlの設定
+#### 5. AndroidManifest.xmlの設定
 
 OPENRECを組み込むゲームのapplicationに、`『android:hardwareAccelerated="true"』`のフラグ設定を行って下さい。   
 
