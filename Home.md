@@ -17,6 +17,6 @@ OPENRECは以下のプラットフォームに対応したSDKを用意してお�
 
 * [Unity(iOS + Android)](Unity-QuickStart-Guideline)
 * [Cocos2d-x(iOS)](Cocos2dx-iOS-QuickStart-Guideline)
-* [Cocos2d-x(Android)]()
+* [Cocos2d-x(Android)](Cocos2dx-Android-QuickStart-Guideline)
 * [Native(iOS)](Native-iOS-QuickStart-Guideline)
-* [Native(Android)]()
+* [Native(Android)](Native-Android-QuickStart-Guideline)
