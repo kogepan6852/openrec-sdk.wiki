@@ -1,5 +1,9 @@
 # Native Android クイックスタートガイド
 
+** cocos2d-xをコピーして違う部分を修正する **
+
+** サンプルアプリはAndroid 4.3.1 API18で実装する **
+
 - [開発者用アカウントの作成](#1)
 - [SDKのダウンロード](#2)
 - [SDKのインストール](#3)
@@ -83,7 +87,8 @@ OPENRECをOpenGLアプリのプロジェクトに組み込むための変更内�
 OpenGLアプリのProject->Properties->Android->Addで表示される画面から、OPENREC-UI-Libraryプロジェクトを選定し、OKボタンを押してください。
 
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/pc002.png" width="600">
+<img src="https://raw.githubusercontent.com/openrec/openrec-android-sdk/master/images/cocos2dx/002.png" width="600">
+
 
 <a name="5.2"></a>
 
