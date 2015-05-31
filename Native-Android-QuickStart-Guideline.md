@@ -126,7 +126,7 @@ OpenGLアプリのプロジェクトのActivityに、『android:hardwareAccelera
 
 追加の内容は以下となります。
 
-```
+```xml
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
@@ -221,13 +221,13 @@ AppActivity.javaを変更します。
 
 * implements OnClickListener を追加します。
 
-```
+```Java
 public class AppActivity extends Cocos2dxActivity implements OnClickListener {
 ```
 
 * importの追加
 
-```
+```Java
 import jp.co.cyberz.openrec.Openrec;
 ```
 
@@ -236,7 +236,7 @@ import jp.co.cyberz.openrec.Openrec;
 Openrec.initKeyのパラメータには[開発者用アカウントの作成](#1)で取得したSDK Keyを設定してください。
 
 
-```
+```Java
     protected void onCreate(Bundle savedInstanceState){
 		super.onCreate(savedInstanceState);	
 		
@@ -253,7 +253,7 @@ Openrec.initKeyのパラメータには[開発者用アカウントの作成](#1
 
 GLES20TriangleRenderer.javaのonDrawFrameの最初と最後に追加します。
 
-```
+```Java
     public void onDrawFrame(GL10 glUnused) {
         	Openrec.startDraw(); //Openrec追加
         	
@@ -293,11 +293,11 @@ dispatch_after(stopTime, dispatch_get_main_queue(), ^(void) {
 
 実機で動作させると、アプリ起動後に自動的に録画が開始します。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss001.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss001.png" width="300">
 
 10秒後に録画が終了し、自動的にOPENREC UIが表示されます。この画面からユーザーは動画をアップロードすることができます。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss002.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss002.png" width="300">
 
 <br/>
 
