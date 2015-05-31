@@ -81,7 +81,7 @@ onDrawFrame()の最初に　Openrec.startDraw(); 　を追加します。
 
 onDrawFrame()の最後に　Openrec.stopDraw(); 　を追加します。
 
-```
+```Java
     public void onDrawFrame(final GL10 gl) {
     	Openrec.startDraw(); //Openrec追加
         /*
@@ -113,7 +113,7 @@ onDrawFrame()の最後に　Openrec.stopDraw(); 　を追加します。
 
 * MediaPlayerをopenrecのものに差し替えます。
 
-```
+```Java
 //import android.media.MediaPlayer;
 import jp.co.cyberz.openrec.MediaPlayer; //openrec差し替え
 ```
@@ -122,7 +122,7 @@ import jp.co.cyberz.openrec.MediaPlayer; //openrec差し替え
 
 SoundPoolをopenrecのものに差し替えます。
 
-```
+```Java
 //import android.media.SoundPool;
 import jp.co.cyberz.openrec.SoundPool; //openrec差し替え
 ```
@@ -179,7 +179,7 @@ Activity、uses-permission、uses-feature、meta-data、service項目を追加�
 
 追加の内容は以下となります。
 
-```
+```xml
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
@@ -274,13 +274,13 @@ AppActivity.javaを変更します。
 
 * implements OnClickListener を追加します。
 
-```
+```Java
 public class AppActivity extends Cocos2dxActivity implements OnClickListener {
 ```
 
 * importの追加
 
-```
+```Java
 import jp.co.cyberz.openrec.Openrec;
 ```
 
@@ -289,7 +289,7 @@ import jp.co.cyberz.openrec.Openrec;
 Openrec.initKeyのパラメータには[開発者用アカウントの作成](#1)で取得したSDK Keyを設定してください。
 
 
-```
+```Java
     protected void onCreate(Bundle savedInstanceState){
 		super.onCreate(savedInstanceState);	
 		
