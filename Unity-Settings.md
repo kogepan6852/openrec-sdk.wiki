@@ -109,7 +109,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 |ShowFaceCameraSetting()|ゲームプレイ中に自画撮りワイプ付き録画を行うかどうかを選択できるダイアログを表示する。|なし|なし|
 |ShowVideoView()|直近に録画したゲーム動画のプレビューおよび編集を行い、動画のシェアを行うためのUIをモーダル表示する。|なし|なし|
 
-以下はFacebbok、Twitter、Youtube、ニコニコ動画にシェアした時の例となります。  
+以下はFacebook、Twitter、Youtube、ニコニコ動画にシェアした時の例となります。  
 下記スクリーンショット中の「動画コメント」には、ユーザーが動画をシェアする際に入力したコメントが設定されます。「動画タイトル」には、[後述](#5.1)の```setMetaInfo(string)```で設定した動画タイトルが設定されます。「ゲームタイトル」には、[OPENREC Developerサイト](http://openrec.jp/developer/top)で登録したゲームタイトル名が設定されます。
 
 * Facebook

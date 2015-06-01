@@ -16,7 +16,7 @@
 <a name="1"></a>
 
 ## Q. OPENRECはサウンドミドルウェアCRI ADX™2をサポートしていますか？
-**A:** はい。サポートしています。[OPENRECお問い合わせ窓口](http://www.openrec.jp/developer/contact)よりお問い合わせください。組み込みの手順をご連絡致します。
+**A:** はい。サポートしております。[OPENRECお問い合わせ窓口](http://www.openrec.jp/developer/contact)より、お気軽にお問い合わせください。後ほど当社担当者より折り返しご連絡させていただきます。
 
 <a name="2"></a>
 
