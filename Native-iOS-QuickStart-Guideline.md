@@ -23,16 +23,19 @@
 
 ## SDKのダウンロード
 
+OPENRECデベロッパーサイトにログイン後、左メニューの「対応SDK」に遷移後、「SDKのお申込み」フォームでご希望のSDKをご選択頂き、送信をお願いします。フォームにご
+入力頂いたE-mailアドレス宛に、SDKのダウンロードURLをご連絡させて頂きます。
 
 <a name="3"></a>
 
 ## SDKのインストール
 
-ダウンロードしたZipファイルを解凍すると、展開したフォルダの中にCocos2d-xのバージョン毎にフォルダがあります。フォルダ名の形式は```OPENREC_cocos2d-x-[Cocos2d-xのバージョン番号]_iOS_sdk_[OPENREC SDKのバージョン番号]```となっていますので、OPENREC SDKを導入したいゲームが使用しているCocos2d-xと同じバージョンのフォルダを選択してください。
+ダウンロードしたZipファイルを解凍すると、以下の2ファイルがあります。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man026.png" width="600">
+* OPENREC.framework
+* OPENRECResource.bundle
 
-選択したフォルダ内の`OPENREC.framework`と`OPENRECResource.bundle`を、下記の図のようにファイルシステムからドラッグして、Xcodeのプロジェクトにドロップしてください。
+この2ファイルを、下記の図のようにファイルシステムからドラッグして、Xcodeのプロジェクトにドロップしてください。
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man027.png" width="600">
 
@@ -67,7 +70,7 @@ iOS5系を含むiOSをターゲットにする場合は、以下のフレーム�
 
 <a name="4"></a>
 
-## 設定
+## 初期化処理の実装
 
 * 以下のヘッダーファイルをインポートしてください。
 
@@ -103,19 +106,54 @@ UIWindowに設定されるviewControllerを設定してください。
 
 ## 動画の録画とアップロード
 
-以下のコードを実装することで、ゲームの録画と動画のアップロードの動作確認を簡単に行うことができます。以下のコードはアプリ起動後に10秒間ゲーム画面の録画を行い、録画終了後に動画のプレビューとアップロードを行うことができるOPENREC UIを表示します。
+以下のコードを実装することで、ゲームの録画と動画のアップロードの動作確認を簡単に行うことができます。以下のコードはアプリ起動して5秒経過後に録画を開始し、10秒間ゲーム画面の録画を行い、録画終了後に動画のプレビューとアップロードを行うことができるOPENREC UIを表示します。
+
+まず、以下のインスタンス変数を、録画処理を実装するクラスに定義してください。
+```Objective-C
+GLint framebuffer;
+```
+
+次に以下の処理を実装してください。
 
 ```Objective-C
-// 録画の開始
-[OpenrecRecorder startCapturing:YES withRecordFaceCamera:YES viewPos:RECXViewPositionLeftTop withRecordStatus:YES statusViewPos:RECXViewPositionRightTop];
-
-// 録画開始して10秒経過後に、録画を停止し、OPENREC UIを表示する。
-dispatch_time_t stopTime = dispatch_time(DISPATCH_TIME_NOW, 10 * NSEC_PER_SEC);
-dispatch_after(stopTime, dispatch_get_main_queue(), ^(void) {
-    [OpenrecRecorder endCapturing];
-    [OpenrecRecorder showVideoView];
+// アプリ起動して5秒経過後に録画を開始
+dispatch_time_t startTime = dispatch_time(DISPATCH_TIME_NOW, 5 * NSEC_PER_SEC);
+dispatch_after(startTime, dispatch_get_main_queue(), ^(void) {
+    framebuffer=0;
+    glGetIntegerv(GL_FRAMEBUFFER_BINDING, &framebuffer);
+    [OpenrecRecorder createFramebuffer:framebuffer];
+    [OpenrecRecorder startCapturing:YES withRecordFaceCamera:YES viewPos:RECXViewPositionLeftTop withRecordStatus:YES statusViewPos:RECXViewPositionLeftTop];
+        
+    // 録画開始して10秒経過後に、録画を停止し、OPENREC UIを表示する。
+    dispatch_time_t stopTime = dispatch_time(DISPATCH_TIME_NOW, 10 * NSEC_PER_SEC);
+    dispatch_after(stopTime, dispatch_get_main_queue(), ^(void) {
+        [OpenrecRecorder endCapturing];
+        [OpenrecRecorder showVideoView];
+    });
 });
 ```
+
+また、描画処理フレームバッファーを入れ換えるため、描画処理を行う`drawInRect`関数の最初に以下のコードを追加してください。
+
+```Objective-C
+[OpenrecRecorder afterPresentRenderbuffer];
+```
+
+さらに、drawInRect関数の最後に以下のコードを実装してください。 引数には1. 録画処理の開始を設定してください。
+
+```Objective-C
+[OpenrecRecorder beforePresentRenderbuffer:framebuffer];
+```
+
+
+
+実機で動作させると、アプリ起動して5秒後に自動的に録画が開始します。
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man047.png" width="300">
+
+10秒後に録画が終了し、自動的にOPENREC UIが表示されます。この画面からユーザーは動画をアップロードすることができます。
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man048.png" width="300">
 
 <br/>
 
