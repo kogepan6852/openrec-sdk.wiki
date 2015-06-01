@@ -76,13 +76,13 @@ void OPENREC_setNiconicoInfo(char * _clientId, char * _clientSecret, char * _red
 
 以下のメソッドを実行することで、デバイス・OSのバージョンのサポート範囲を記載してある管理ファイルをダウンロードします。
 
-```C+++
+```C++
 void OPENREC_getSupportedDevicesList();
 ```
 
 以下のメソッドにより、実行中のデバイスとOSのバージョンがOPENREC SDKをサポートしているかを確認できます。戻り値に応じて、OPENREC SDKの機能を有効にするかを判断してください。
 
-```C+++
+```C++
 RECXSDKSupportedStatus OPENREC_isSupportTheDevice();
 ```
 
@@ -93,5 +93,4 @@ RECXSDKSupportedStatus OPENREC_isSupportTheDevice();
 |RECXSDKSupportedStatusNotSupported|OPENREC SDKが動作しない環境となりますので、OPENREC SDKの機能を無効にしてください。|
 |RECXSDKSupportedStatusSupported|OPENREC SDKが動作することが弊社で確認済みの環境となります。|
 |RECXSDKSupportedStatusUnknown|OPENREC SDKが動作するかの検証が弊社で未確認の端末・OSとなります。OPENREC SDKの機能の動作を保証しない旨のアラートメッセージを画面に表示頂くか、OPENREC SDKの機能を無効にしてください。|
-
 
