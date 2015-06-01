@@ -34,9 +34,9 @@
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
 
-以上が動画を録画してシェアするために最低限必要なメソッドになります。次項でそれぞれのメソッドの使い方について説明していきます。  
+以降のマニュアルで説明しているOPENREC SDKのメソッドは`OpenrecRecorder.h`のスタティックメソッドとして定義しています。これらのメソッドを使用するには、`<OPENREC/OpenrecRecorder.h>`をインポートしてください。  
 
-以降のマニュアルで説明しているOPENREC SDKのメソッドは`OpenrecRecorder.h`のスタティックメソッドとして定義しています。これらのメソッドを使用するには、`<OPENREC/OpenrecRecorder.h>`をインポートしてください。
+また、このページではObjective-C版のメソッドで統一して記載していますが、C++版のインターフェースも提供しています。C++版のインターフェースの一覧は[こちら](iOS-C-Interface)をご覧ください。
 
 <a name="2.1"></a>
 

@@ -6,7 +6,7 @@
  - Cocos2d-x(iOS)
    - [クイックスタートガイド](./Cocos2dx-iOS-QuickStart-Guideline)
     - [機能と設定](./Cocos2dx-iOS-Settings)
-     - [Cインターフェース](./Cocos2dx-iOS-C-Interface)
+     - [Cインターフェース](./iOS-C-Interface)
       - [サンプルプロジェクト](./Cocos2dx-iOS-SampleProject)
  - Cocos2d-x(Android)
    - [クイックスタートガイド](./Cocos2dx-Android-QuickStart-Guideline)  
@@ -15,15 +15,14 @@
  - Native(iOS)
    - [クイックスタートガイド](./Native-iOS-QuickStart-Guideline)  
     - [機能と設定](./Native-iOS-Settings)
-     - [サンプルプロジェクト](./Native-iOS-SampleProject)
+     - [Cインターフェース](./iOS-C-Interface)
+      - [サンプルプロジェクト](./Native-iOS-SampleProject)
  - Native(Android)
    - [クイックスタートガイド](./Native-Android-QuickStart-Guideline)  
     - [機能と設定](./Native-Android-Settings)
      - [サンプルプロジェクト](./Native-Android-SampleProject)
 - マーケティング ガイドライン
  - [組み込みデザインガイド](./Integration-Design-Guideline)
- - [UIカスタマイズガイド]()
- - [OPENRECコミュニティガイド]()
 - よくあるご質問
  - [FAQ](./FAQ)
 
