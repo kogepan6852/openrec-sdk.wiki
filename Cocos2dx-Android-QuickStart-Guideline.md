@@ -1,5 +1,7 @@
 # Cocos2d-x Android クイックスタートガイド
 
+**目次以外は完了、見直し中です**
+
 - [開発者用アカウントの作成](#1)
 - [SDKのダウンロード](#2)
 - [SDKのインストール](#3)
@@ -312,28 +314,38 @@ Openrec.initKeyのパラメータには[開発者用アカウントの作成](#1
 
 以下のコードを実装することで、ゲームの録画と動画のアップロードの動作確認を簡単に行うことができます。以下のコードはアプリ起動後に10秒間ゲーム画面の録画を行い、録画終了後に動画のプレビューとアップロードを行うことができるOPENREC UIを表示します。
 
-```Objective-C
+開始処理
 
-// 録画の開始
-[OpenrecRecorder startCapturing:YES withRecordFaceCamera:YES viewPos:RECXViewPositionLeftTop withRecordStatus:YES statusViewPos:RECXViewPositionRightTop];
+```
 
-// 録画開始して10秒経過後に、録画を停止し、OPENREC UIを表示する。
-dispatch_time_t stopTime = dispatch_time(DISPATCH_TIME_NOW, 10 * NSEC_PER_SEC);
-dispatch_after(stopTime, dispatch_get_main_queue(), ^(void) {
-    [OpenrecRecorder endCapturing];
-    [OpenrecRecorder showVideoView];
+	// 録画の開始
+	Openrec.startRecording(true, false, Openrec.LEFT_TOP, true, 	Openrec.RIGHT_TOP);//録画開始
+	new Handler().postDelayed( delayFunc, 1000*10); 	//10秒後に終了処理(postDelayed)
+
 });
 ```
 
-** 作成途中です　Androidスクリーンショットに差し替え予定 **
+終了処理
+
+```
+	// 録画開始して10秒経過後に、録画を停止し、OPENREC UIを表示する。
+	private final Runnable delayFunc= new Runnable() {
+	    @Override
+	    public void run() {
+	        Log.v(TAG,"delayFunc run");
+    		Openrec.stopRecording();
+    		Openrec.showVideoView();
+	    }
+	};
+```
 
 実機で動作させると、アプリ起動後に自動的に録画が開始します。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man031.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss003.png" width="600">
 
 10秒後に録画が終了し、自動的にOPENREC UIが表示されます。この画面からユーザーは動画をアップロードすることができます。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man032.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss004.png" width="600">
 
 <br/>
 
