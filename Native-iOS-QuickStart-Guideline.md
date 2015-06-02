@@ -38,11 +38,11 @@ OPENRECデベロッパーサイトにログイン後、左メニューの「対�
 
 この2ファイルを、下記の図のようにファイルシステムからドラッグして、Xcodeのプロジェクトにドロップしてください。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man027.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man049.png" width="600">
 
 以下の画面で対象プロジェクトを選択し、「Finish」ボタンをクリックしてください。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man028.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man050.png" width="600">
 
 プロジェクトのTARGETの設定->「General」の「Linked Frameworks and Libraries」 より、以下のライブラリを Xcode に追加してください。
 
@@ -61,12 +61,12 @@ OPENRECデベロッパーサイトにログイン後、左メニューの「対�
 
 * OpenAL.framework
 
-iOS5系を含むiOSをターゲットにする場合は、以下のフレームワークのStatusをrequiredからoptionalに設定してください。
+iOS5系を含むiOSをターゲットにする場合は、以下のフレームワークのStatusをRequiredからOptionalに設定してください。
 
 * OPENREC.framework
 * UIKit.framework
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man029.png" width="600">
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man051.png" width="600">
 
 
 <a name="4"></a>
