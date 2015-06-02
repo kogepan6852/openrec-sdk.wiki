@@ -105,7 +105,7 @@ UIWindowに設定されるviewControllerを設定してください。
 
 OPENREC SDKの画面の一部は縦画面のため、ゲームが横画面のみ対応している場合、OPENREC SDKの画面を正しく表示できない場合があります。そのため、以下の実装を追加してください。
 
-** AppController.mm に以下の実装を追加 **
+**AppController.mm に以下の実装を追加**
 
 ```Objective-C
 // 縦画面と横画面にゲームを対応
@@ -114,7 +114,7 @@ OPENREC SDKの画面の一部は縦画面のため、ゲームが横画面のみ
 }
 ```
 
-** RootViewController.mm（ゲーム画面の中で横画面で表示したいController）に以下の実装を追加 **
+**RootViewController.mm（ゲーム画面の中で横画面で表示したいController）に以下の実装を追加**
 
 ```Objective-C
 - (NSUInteger) supportedInterfaceOrientations{
