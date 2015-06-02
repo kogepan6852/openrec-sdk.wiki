@@ -101,6 +101,31 @@ UIWindowに設定されるviewControllerを設定してください。
 
 **[注意]** SDK Keyには**公開用**と**非公開用**の2種類があります。動作テスト時には非公開用のSDK Keyを使用してください。市場にリリースする際には公開用のSDK Keyを使用してください。非公開用のSDK Keyを使用してOPENRECサーバーにアップロードされた動画は、公開用のSDK Keyを使用したアプリ上に表示されることはありません。
 
+* 横画面のみ対応しているゲームへの実装の追加
+
+OPENREC SDKの画面の一部は縦画面のため、ゲームが横画面のみ対応している場合、OPENREC SDKの画面を正しく表示できない場合があります。そのため、以下の実装を追加してください。
+
+** AppController.mm に以下の実装を追加 **
+
+```Objective-C
+// 縦画面と横画面にゲームを対応
+- (NSUInteger)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window {
+    return (1 << UIInterfaceOrientationPortrait) | (1 << UIInterfaceOrientationLandscapeRight) | (1 << UIInterfaceOrientationLandscapeLeft);
+}
+```
+
+** RootViewController.mm（ゲーム画面の中で横画面で表示したいController）に以下の実装を追加 **
+
+```Objective-C
+- (NSUInteger) supportedInterfaceOrientations{
+    /*
+    ゲームがLandscapeRightのみ対応している場合は、戻り値にUIInterfaceOrientationMaskLandscapeRightを指定し、
+    ゲームがLandscapeLeftのみ対応している場合は、戻り値にUIInterfaceOrientationMaskLandscapeLeftを指定。
+    */
+    return UIInterfaceOrientationMaskLandscape;
+}
+```
+
 <a name="5"></a>
 
 ## 録画処理の実装
