@@ -9,6 +9,6 @@ OPENREC SDKを組み込んだCocos2d-xのサンプルプロジェクトを下記
 なお、OPENREC SDKは実機でのみ動作いたします。iPhoneシミュレータでは動作致しませんのでご了承ください。
 
 ### サンプルプロジェクトのビルド方法
-1. XXX.xcworkspaceをXcodeで開きます。
-2. XXXXXXXXスキームを選択します。
-3. XXXXXXXXスキームのCode Signingをお手持ちのものに変更します。
+1. `cocos2d-x-2.2.5-sample/cocos2d-x-2.2.5/samples/Cpp/SimpleGame/proj.ios/SimpleGame.xcodeproj` をXcodeで開きます。
+2. SimpleGameスキームを選択します。
+3. SimpleGameスキームのCode Signingをお手持ちのものに変更します。
