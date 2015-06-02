@@ -76,6 +76,16 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 |---|---|---|---|
 |+ (void)endCapturing|ゲームの録画処理を停止する。|なし|なし|
 
+**バックグラウンド移行時や他アプリケーションの割り込み時に録画を終了する処理の設定**
+
+録画中、アプリがバックグラウンドに移行した時や電話などの割り込み時には録画を終了させる必要があります。これらのタイミングで録画を自動的に終了するために、`AppDelegate.m`の`applicationWillResignActive:`の中で以下のメソッドを実行してください。このメソッドの機能は録画を停止する```[OpenrecRecorder endCapturing]```の動作と同様ですが、アプリがバックグラウンドに移行しても録画停止処理が続行するようにバックグラウンドタスクが起動する点が異なります。
+
+```Objective-C
+- (void)applicationWillResignActive:(UIApplication *)application {
+  [OpenrecRecorder applicationWillResignActive];
+}
+```
+
 <a name="1.2"></a>
 
 ###動画のプレビューとシェア

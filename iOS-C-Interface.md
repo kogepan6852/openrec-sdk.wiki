@@ -30,6 +30,12 @@ OPENRECが録画中かどうかは以下のメソッドで確認できます。
 bool OPENREC_IsRecording();
 ```
 
+バックグラウンドタスクを起動してから録画を停止するには以下のメソッドを実行してください。アプリがバックグラウンドに移行した時や電話などの割り込み時の録画停止処理のためにこのメソッドが必要です。このメソッドは`AppController.mm`の`applicationWillResignActive:`内で実行してください。
+
+```C++
+void OPENREC_applicationWillResignActive();
+```
+
 ## OPENREC UIの表示
 
 直近に録画した動画をプレビューし、シェアするためのUIを以下のメソッドで表示します。

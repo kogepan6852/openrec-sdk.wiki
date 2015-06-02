@@ -5,7 +5,7 @@
 - [SDKのインストール](#3)
 - [設定](#4)
 - [ゲームが横画面のみ対応している場合の実装](#5)
-- [動画の録画とアップロード](#6)
+- [録画処理の実装](#6)
 
 ----
 
@@ -132,7 +132,7 @@ OPENREC SDKの画面の一部は縦画面のため、ゲームが横画面のみ
 
 <a name="6"></a>
 
-## 動画の録画とアップロード
+## 録画処理の実装
 
 以下のコードを実装することで、ゲームの録画と動画のアップロードの動作確認を簡単に行うことができます。以下のコードはアプリ起動して5秒経過後に録画を開始し、10秒間ゲーム画面の録画を行い、録画終了後に動画のプレビューとアップロードを行うことができるOPENREC UIを表示します。
 
@@ -167,7 +167,7 @@ dispatch_after(startTime, dispatch_get_main_queue(), ^(void) {
 [OpenrecRecorder afterPresentRenderbuffer];
 ```
 
-さらに、drawInRect関数の最後に以下のコードを実装してください。 引数には1. 録画処理の開始を設定してください。
+さらに、drawInRect関数の最後に以下のコードを実装してください。 引数にはインスタンス変数に定義した`framebuffer`を設定してください。
 
 ```Objective-C
 [OpenrecRecorder beforePresentRenderbuffer:framebuffer];
