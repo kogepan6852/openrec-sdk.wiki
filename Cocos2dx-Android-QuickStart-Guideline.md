@@ -143,7 +143,7 @@ OPENRECのSDKの動作には以下のjarファイルが必要です。
 ゲームアプリのプロジェクトのlibsに以下のjarファイルをコピーしてください。
 
 - コピーするライブラリ
-    - android-support-v4.jar
+    - android-support-v4.jar (revision 21.0.3)
     - apache-mime4j-core-0.7.2.jar
     - aspectjrt-1.8.2.jar
     - aws-android-sdk-2.1.10.jar
