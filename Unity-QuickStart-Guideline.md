@@ -107,7 +107,7 @@ Unity IDE上部のメニューから、`File -> Build Settings...`で`Build Sett
 OPENREC SDKは以下の外部ライブラリに依存しています。ゲーム側のEclipseプロジェクトにて既にリスト内のjarファイルを使用していた場合、両者のバージョンを比較し、より新しい方を使用して下さい。
 
 - インストール必須外部ライブラリ
-    - android-support-v4.jar
+    - android-support-v4.jar (revision 21.0.3)
     - apache-mime4j-core-0.7.2.jar
     - aspectjrt-1.8.2.jar
     - google-api-client-1.19.0.jar
