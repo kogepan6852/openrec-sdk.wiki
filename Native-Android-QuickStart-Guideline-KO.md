@@ -80,7 +80,7 @@ OPENREC의 SDK의 동작은 아래의 jar파일이 필요합니다.
 OpenGL 어플리케이션 프로젝트의 libs에 아래의 jar파일을 복사하십시오.
 
 - 복사 할 라이브러리
-    - android-support-v4.jar
+    - android-support-v4.jar (revision 21.0.3)
     - apache-mime4j-core-0.7.2.jar
     - aspectjrt-1.8.2.jar
     - aws-android-sdk-2.1.10.jar

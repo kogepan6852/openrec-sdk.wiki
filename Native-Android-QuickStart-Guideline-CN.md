@@ -81,7 +81,7 @@ class GLES20TriangleRenderer implements GLSurfaceView.Renderer
 在OpenGL APP工程的libs下copy以下jar file。
 
 - copy的library
-    - android-support-v4.jar
+    - android-support-v4.jar (revision 21.0.3)
     - apache-mime4j-core-0.7.2.jar
     - aspectjrt-1.8.2.jar
     - aws-android-sdk-2.1.10.jar
