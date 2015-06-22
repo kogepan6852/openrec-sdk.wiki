@@ -34,11 +34,13 @@ OPENRECデベロッパーサイトにログイン後、左メニューの「対�
 
 ### Eclipseにプロジェクトを追加
 
-ダウンロードしたZipファイルを解凍すると、以下の２つのフォルダーがあります。
+ダウンロードしたZipファイルを解凍すると、以下の3つのファイル・フォルダーがあります。
 
 * dependent_library　コピーするjarファイル
 
 * openrec-android-sdk-release　ライブラリープロジェクト
+
+* openrec_404.html　404ページ表示用html
 
 `File -> New -> Project... -> Android Project from Existing Code`より`openrec-android-sdk-release`を選択します。
 
@@ -74,6 +76,14 @@ OPENRECをOpenGLアプリのプロジェクトに組み込むための変更内�
 OpenGLアプリの`Project -> Properties -> Android -> Add`で表示される画面から、`OPENREC-UI-Library`プロジェクトを選択し、OKボタンを押してください。
 
 <img src="https://raw.githubusercontent.com/openrec/openrec-android-sdk/master/images/cocos2dx/002.png" width="600">
+
+### 必要なリソースファイルをコピー
+
+OPENRECのSDKの動作には以下のhtmlファイルが必要です。  
+ゲームアプリのプロジェクトのassetsに以下のhtmlファイルをコピーしてください。
+
+- コピーするリソースファイル
+    - openrec_404.html
 
 ### 必要なjarファイルをコピー
 
