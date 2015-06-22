@@ -5,7 +5,6 @@
 - [OPENREC支持哪些OS版本？](#3)
 - [OPENREC錄製的動畫的解析度是多少？](#4)
 - [OPENREC錄製的動畫的比特率是多少？](#5)
-- [導入了OPENREC SDK之後APP的size增加了多少？](#6)
 - [能夠錄製的動畫的時長和文件size是否存在限制？](#7)
 - [用作測試的動畫能否以非公開形式上傳？](#8)
 - [在上傳動畫的時候，可以運行遊戲麼？](#9)
@@ -25,7 +24,9 @@
 
 |Platform|iOS|Android|
 |---|---|---|
-|Unity|4.3以上（4.5.3除外）|4.3以上||Cocos2d-x|2.1.0以上|2.1.4以上||OpenGL|支持|支持|
+|Unity|4.3以上（4.5.3除外）|4.3以上|
+|Cocos2d-x|2.1.0以上|2.1.4以上|
+|OpenGL|支持|支持|
 
 <a name="3"></a>
 
@@ -42,15 +43,12 @@
 ## Q. OPENREC錄製的動畫的比特率是多少？
 **A:** 使用iOS的情況下，比特率約為3.2Mbps。使用Android的情況下，比特率約為2.5Mbps。
 
-<a name="6"></a>
-
-## Q. 導入了OPENREC SDK之後APP的size增加了多少？
-**A:** iOS約增加2MB，Android約增加10MB。
-
 <a name="7"></a>
 
 ## Q. 能夠錄製的動畫的時長和文件size是否存在限制？
-**A:** 雖然iOS，Android都對錄製的動畫的時長沒有限制，但能夠上傳的動畫時長上限為30分鐘。錄製的動畫時長超過30分鐘時，用戶需要對動畫進行剪輯。傳達這一要旨的message會在用戶嘗試上傳30分鐘以上的動畫，按下「投稿動畫」按鈕時，如下圖所示被顯示出來。<img src="https://github.com/openrec/openrec-sdk/wiki/images/man033.png" width="600">
+**A:** 雖然iOS，Android都對錄製的動畫的時長沒有限制，但能夠上傳的動畫時長上限為30分鐘。錄製的動畫時長超過30分鐘時，用戶需要對動畫進行剪輯。傳達這一要旨的message會在用戶嘗試上傳30分鐘以上的動畫，按下「投稿動畫」按鈕時，如下圖所示被顯示出來。
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man033.png" width="600">
 
 <a name="8"></a>
 
