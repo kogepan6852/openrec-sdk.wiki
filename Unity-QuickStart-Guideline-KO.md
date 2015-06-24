@@ -77,7 +77,7 @@ controller.setDeveloperKey("xxxxxxxxxxxxxxxxx");
 터미널에서 다음 명령을 실행하십시오.
 
 ```Bash
-$ sudo -E gem install xcodeproj -v 0.4.0
+$ sudo -E gem install xcodeproj -v 0.24.2
 ```  
 
 위 명령 실행시에`「ERROR : Failed to build gem native extension」`라는 오류 메시지가 나오는 경우는 Xcode 커맨드라인 툴이 설치되어 있지 않을 가능성이 있으므로 다음 명령을 실행하여 설치 하십시오.

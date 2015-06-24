@@ -79,7 +79,7 @@ controller.setDeveloperKey("xxxxxxxxxxxxxxxxx");
 請在terminal執行下述command。
 
 ```Bash
-$ sudo -E gem install xcodeproj -v 0.4.0
+$ sudo -E gem install xcodeproj -v 0.24.2
 ```  
 
 在執行以上command時，如果出現`「ERROR: Failed to build gem native extension」`的error，則Xcode中未安裝command line tool的可能性很高，請執行下述command以安裝command line tool。
