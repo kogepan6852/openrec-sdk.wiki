@@ -24,6 +24,8 @@
 	 - [組み込みデザインガイド](./Integration-Design-Guideline)
 	- よくあるご質問
 	 - [FAQ](./FAQ)
+- 英語
+
 - 中国語（繁体字）
 	- SDK安裝
 	 - [開始](./Home-CN)
