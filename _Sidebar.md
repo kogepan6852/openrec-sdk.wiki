@@ -24,6 +24,20 @@
 	 - [組み込みデザインガイド](./Integration-Design-Guideline)
 	- よくあるご質問
 	 - [FAQ](./FAQ)
+- English
+	- Structure of SDK
+	 - [Overview](./Home En)
+	 - Unity(iOS + Android)
+	   - [QuickStart-Guideline](./Unity(iOS---Android)-Quick-Start-Guidelines-En)  
+	    - [Settings and Function](./Unity(iOS---Android)-Setting-and-Function-En)
+	 - Cocos2d-x(iOS)
+	   - [QuickStart-Guideline](./Cocos2d-x-iOS-Quick-Start-Guidelines-En)
+	    - [Settings and Function](./Cocos2d-x-iOS-Setting-and-Function-En)
+	     - [Sample Projects](./Cocos2d-x-iOS-Sample-Project-En)
+	 - Cocos2d-x(Android)
+	   - [QuickStart-Guideline](./Cocos2d-x-Android-Quick-Start-Guidelines-En)  
+	    - [Settings and Function](./Cocos2d-x-iOS-Setting-and-Function-En)
+	     - [Sample Projects](./Cocos2d-x-Android-Sample-Project-En)
 
 - 中国語（繁体字）
 	- SDK安裝
