@@ -265,7 +265,7 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|setNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|1. **string** - ニコニコのクライアントIDを設定します。<br/>2. **string** - ニコニコのクライアントシークレットを設定します。<br/>3. **string** - ニコニコのコールバックURLを https://www.openrec.tv/api/share/nv/callback に設定してください。|なし|
+|setNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|1. **string** - ニコニコのクライアントIDを設定します。<br/>2. **string** - ニコニコのクライアントシークレットを設定します。<br/>3. **string** - ニコニコのコールバックURLを https&#58;//www.openrec.tv/api/share/nv/callback に設定してください。|なし|
 
 **[注意]**「ニコニコOAuthシステムのクライアントID」の発行手続きは**1週間**ほど要しますので、お早めにご申請ください。
 
@@ -295,5 +295,4 @@ controller.isSupportTheDevice();
 |RECXSDKSupportedStatusNotSupported|OPENREC SDKが動作しない環境となりますので、OPENREC SDKの機能を無効にしてください。|
 |RECXSDKSupportedStatusSupported|OPENREC SDKが動作することが弊社で確認済みの環境となります。|
 |RECXSDKSupportedStatusUnknown|OPENREC SDKが動作するかの検証が弊社で未確認の端末・OSとなります。OPENREC SDKの機能の動作を保証しない旨のアラートメッセージを画面に表示頂くか、OPENREC SDKの機能を無効にしてください。|
-
 
