@@ -232,7 +232,7 @@ OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだ�
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|+ (void)setNiconicoInfo:(NSString *) _clientId userName:(NSString*)_clientSecret niconicoRedirectUrl:(NSString *)_redirectUrl;|ニコニコ動画投稿のための情報を設定します。|1. **_clientId** - ニコニコのクライアントIDを設定します。<br/>2. **_clientSecret** - ニコニコのクライアントシークレットを設定します。<br/>3. **_redirectUrl** - ニコニコのコールバックURLを設定します。任意のURL文字列を設定してください。|なし|
+|+ (void)setNiconicoInfo:(NSString *) _clientId userName:(NSString*)_clientSecret niconicoRedirectUrl:(NSString *)_redirectUrl;|ニコニコ動画投稿のための情報を設定します。|1. **_clientId** - ニコニコのクライアントIDを設定します。<br/>2. **_clientSecret** - ニコニコのクライアントシークレットを設定します。<br/>3. **_redirectUrl** - ニコニコのコールバックURLを https://www.openrec.tv/api/share/nv/callback に設定してください。。|なし|
 
 **[注意]**「ニコニコOAuthシステムのクライアントID」の発行手続きは**1週間**ほど要しますので、お早めにご申請ください。
 
@@ -262,6 +262,5 @@ OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだ�
 |RECXSupportedStatusNotSupported|OPENREC SDKが動作しない環境となりますので、OPENREC SDKの機能を無効にしてください。|
 |RECXSupportedStatusSupported|OPENREC SDKが動作することが弊社で確認済みの環境となります。|
 |RECXSupportedStatusUnknown|OPENREC SDKが動作するかの検証が弊社で未確認の端末・OSとなります。OPENREC SDKの機能の動作を保証しない旨のアラートメッセージを画面に表示頂くか、OPENREC SDKの機能を無効にしてください。|
-
 
 
