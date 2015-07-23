@@ -270,7 +270,7 @@ After getting client ID and secret ID, set an ID to ```setNiconicoInfo``` method
 
 |method|value|params|return|
 |---|---|---|---|
-|setNiconicoInfo(string, string, string) |set information for uploading to niconico|1. **string** - set a client ID of niconico SDK client ID<br/>2. **string** - set a secret ID of niconico.<br/>3. **string** - set a callback url of niconico. Set a optional url. |None|
+|setNiconicoInfo(string, string, string) |set information for uploading to niconico|1. **string** - set a client ID of niconico SDK client ID<br/>2. **string** - set a secret ID of niconico.<br/>3. **string** - Please set a callback url of niconico to https://www.openrec.tv/api/share/nv/callback . |None|
 
 **[Attention]** "Niconico OAuth System Client ID" procedures will take **about 1 week**, so we recommend early apply.
 
@@ -302,6 +302,5 @@ Return value is RECXSDKSupportedStatus and, these are classified to 3 patterns.
 |RECXSDKSupportedStatusNotSupported|OPENREC SDK status is not ready. We recommend to disable OPENREC SDK.|
 |RECXSDKSupportedStatusSupported|OPENREC SDK status is ready.|
 |RECXSDKSupportedStatusUnknown|OPENREC SDK status is unverified. Alert that recording function is not supported or disable OPENREC SDK. |
-
 
 
