@@ -246,7 +246,7 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|void setNiconicoInfo(String clientId, String clientSecret, String redirectUrl)|ニコニコ動画投稿のための情報を設定します。|1. **clientId** - ニコニコのクライアントIDを設定します。<br/>2. **clientSecret** - ニコニコのクライアントシークレットを設定します。<br/>3. **redirectUrl** - ニコニコのコールバックURLを https://www.openrec.tv/api/share/nv/callback に設定してください。|なし|
+|void setNiconicoInfo(String clientId, String clientSecret, String redirectUrl)|ニコニコ動画投稿のための情報を設定します。|1. **clientId** - ニコニコのクライアントIDを設定します。<br/>2. **clientSecret** - ニコニコのクライアントシークレットを設定します。<br/>3. **redirectUrl** - ニコニコのコールバックURLを https&#58;//www.openrec.tv/api/share/nv/callback に設定してください。|なし|
 
 **[注意]**「ニコニコOAuthシステムのクライアントID」の発行手続きは**1週間**ほど要しますので、お早めにご申請ください。
 
