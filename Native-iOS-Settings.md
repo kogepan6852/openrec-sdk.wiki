@@ -232,7 +232,7 @@ OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだ�
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|+ (void)setNiconicoInfo:(NSString *) _clientId userName:(NSString*)_clientSecret niconicoRedirectUrl:(NSString *)_redirectUrl;|ニコニコ動画投稿のための情報を設定します。|1. **_clientId** - ニコニコのクライアントIDを設定します。<br/>2. **_clientSecret** - ニコニコのクライアントシークレットを設定します。<br/>3. **_redirectUrl** - ニコニコのコールバックURLを https://www.openrec.tv/api/share/nv/callback に設定してください。。|なし|
+|+ (void)setNiconicoInfo:(NSString *) _clientId userName:(NSString*)_clientSecret niconicoRedirectUrl:(NSString *)_redirectUrl;|ニコニコ動画投稿のための情報を設定します。|1. **_clientId** - ニコニコのクライアントIDを設定します。<br/>2. **_clientSecret** - ニコニコのクライアントシークレットを設定します。<br/>3. **_redirectUrl** - ニコニコのコールバックURLを https://www.openrec.tv/api/share/nv/callback に設定してください。|なし|
 
 **[注意]**「ニコニコOAuthシステムのクライアントID」の発行手続きは**1週間**ほど要しますので、お早めにご申請ください。
 
