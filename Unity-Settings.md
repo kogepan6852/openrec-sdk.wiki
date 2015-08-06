@@ -4,10 +4,13 @@
   - [動画の録画](#1.1)
   - [動画のプレビューとシェア](#1.2)
   - [コミュニティUI](#1.3)
-- [メタデータの設定](#2)
+- [メタ情報の設定](#2)
   - [動画タイトルの設定](#2.1)
   - [ニックネームの設定](#2.2)
   - [メタタグの設定](#2.3)
+  - [プレイヤーIDの設定](#2.4)
+  - [メタデータの設定](#2.5)
+  - [フィルタリングした動画一覧の表示](#2.6)
 - [イベント](#3)
 - [シェア先の設定](#4)
   - [Youtube](#4.1)
@@ -151,9 +154,9 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <a name="2"></a>
 
-##メタデータの設定
+##メタ情報の設定
 
-OPENREC SDKでは録画した動画に様々なメタデータを付与することができます。
+OPENREC SDKでは録画した動画に様々なメタ情報を付与することができます。
 
 <a name="2.1"></a>
 
@@ -182,6 +185,96 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 |---|---|---|---|
 |setMetaTags(string)|動画のタグ情報を設定します。動画検索の際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|**string** - タグ情報文字列|なし|
 
+<a name="2.4"></a>
+
+###プレイヤーIDの設定（version 2.8以降対応）
+
+ゲームのプレイヤーを識別するための一意な文字列を設定します。現状はOPENRECのシステムはこのIDを使用する機能はありませんが、今後のSDKのアップデートで追加される機能を活用するために、設定することを推奨しております。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|setPlayerId(string)|ゲームのプレイヤーを識別するための一意な文字列を設定します。|**string** - プレイヤー識別文字列|なし|
+
+<a name="2.5"></a>
+
+###メタデータの設定（version 2.8以降対応）
+
+以下のメソッドで、動画に紐づく様々なメタデータを設定することが可能です。メタデータを設定することにより、後述する[フィルタリングによる動画一覧表示](#2.6)で、ユーザーに対して適切な動画を表示することが可能となります。なお、引数に設定できるstring文字列は160文字までとなります。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|setMetaData(string, string)|メタデータを設定します。|1. **string** - メタデータのキー文字列<br/>2. **string** - メタデータのキー文字列に紐づく値|なし|
+|setMetaData(string, string, int)|範囲検索が可能なメタデータを設定します。|1. **string** - メタデータのキー文字列<br/>2. **string** - メタデータのキー文字列に紐づく値(string)<br/>3. **int** - メタデータのキー文字列に紐づく値(int)。この値は後述の[フィルタリングによる動画一覧表示](#2.6)で値の範囲検索を行う際に使用されます。|なし|
+
+実装例としては以下となります。
+
+```C#
+// controllerはOpenRecCaptureControllerのインスタンス
+
+// プレイヤーはステージ2をプレイした。
+controller.setMetData("StageLevel", "2");
+
+// プレイヤーはステージをクリアした。
+controller.setMetaData("StageCompleted", "YES");
+
+// プレイヤーはステージでスコア12345を出した。
+controller.setMetaData("StageScore", "12345", 12345);
+```
+
+####[注意]メタデータがリセットされるタイミングについて
+
+`setMetaData`メソッドで設定したメタデータと動画との紐付けは、`showVideoView`メソッドで表示した動画投稿画面でユーザーが動画の投稿ボタンを押した時に行われます。そのため、ユーザーが動画の投稿を行わずに再度動画を録画するケースを考慮し、`setMetaData`メソッドで設定したメタデータのリセットを以下の2箇所のタイミングで行っています。
+
+* `StartRecording`メソッドによる録画開始時
+* 動画のアップロード開始時
+
+従って、`setMetaData`メソッドでメタデータを設定するタイミングは、`StartRecording`メソッドの実行から`showVideoView`メソッドの実行までに行う必要があります。
+
+<a name="2.6"></a>
+
+###フィルタリングした動画一覧の表示（version 2.8以降対応）
+
+[メタデータの設定](#2.5)メソッドで動画に設定したメタデータに一致する動画を検索し、画面に表示することが可能です。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|showVideoWithFilter(Dictionary<string ,System.Object>)|動画に紐づくメタデータ情報に一致する動画の一覧画面を表示します。|**Dictionary<string ,System.Object>** - 表示したい動画のメタデータのキー文字列とそのキー文字列紐づく値のDictionary|なし|
+
+例えば、[メタデータの設定](#2.5)で動画に対して「ステージ2を攻略した」事を識別するためのメタデータを設定しておき、別のユーザーがステージ2をクリアできなかった時に、「ステージ2を攻略した」動画の一覧を表示することで、ユーザーにヒントを与える事が可能です。
+
+```C#
+// controllerはOpenRecCaptureControllerのインスタンス
+
+Dictionary<string ,System.Object> filterDic = new Dictionary<string,System.Object>();
+// ステージ2
+filterDic.Add("StageLevel", "2");
+// ステージをクリアした
+filterDic.Add("StageCompleted", "YES");
+
+// フィルタ情報を元に動画一覧を表示する。
+controller.showVideoWithFilter(filterDic);
+```
+
+また、```setMetaData(string, string, int)```の3番目の引数で設定した値に対して範囲検索で動画を抽出することが可能です。`OpenRecConstants.OPENREC_MIN`キーが範囲検索の最小値であり、`OpenRecConstants.OPENREC_MAX`キーが範囲検索の最大値となります。`OpenRecConstants.OPENREC_MIN`のみを指定した場合には、指定した値以上の動画を検索します。逆に`OpenRecConstants.OPENREC_MAX`のみを指定した場合には、指定した値以下の動画を検索します。
+
+```C#
+// controllerはOpenRecCaptureControllerのインスタンス
+
+Dictionary<string ,System.Object
+
+> filterDic = new Dictionary<string,System.Object>();
+// ステージ2
+filterDic.Add("StageLevel", "2");
+// ステージでスコア10000以上20000以下を出した動画、
+filterDic.Add("StageScore", new Dictionary<string, int>{
+							{OpenRecConstants.OPENREC_MIN, 10000},
+							{OpenRecConstants.OPENREC_MAX, 20000}
+							});
+
+// フィルタ情報を元に動画一覧を表示する。
+controller.showVideoWithFilter(filterDic);
+```
+
 <a name="3"></a>
 
 ##イベント
@@ -195,6 +288,17 @@ OPENREC SDKでは以下のイベントを提供しています。
 |OnRecxUIHidden|OnRecxUIHidden(object sender, EventArgs args)|OPENREC UIを閉じた時に通知されます。|
 |OnRecxFaceCameraSettingShown|OnRecxFaceCameraSettingShown(object sender, EventArgs args)|カメラ設定UIを開いた時に通知されます。|
 |OnRecxFaceCameraSettingHidden|OnRecxFaceCameraSettingHidden(object sender, EventArgs args)|カメラ設定UIを閉じた時に通知されます。|
+|OnVideoWillUpload|OnVideoWillUpload(object sender, EventArgs e)|**\<version2.8以降対応\>**<br/>動画のアップロード処理の開始時に通知されます。2番目の引数```e```は```VideoWillUploadEventArgs```のインスタンスであり、取得できるプロパティは以下の通りです。<br/>**videoID** - 動画毎に付与される一意なID<br/>**videoType** - どのサービスにアップロードしているかを示します。型は```RECXVideoType```enumです。|
+|OnVideoUploadProgress|OnVideoUploadProgress(object sender, EventArgs e)|**\<version2.8以降対応\>**<br/>動画のアップロード処理の進捗状況が通知されます。2番目の引数```e```は```VideoUploadProgressEventArgs```のインスタンスであり、取得できるプロパティは以下の通りです。<br/>**videoID** - 動画毎に付与される一意なID<br/>**videoType** - どのサービスにアップロードしているかを示します。型は```RECXVideoType```enumです。<br/>**progress** - 動画のアップロードの進捗率を示します。型は```float```であり、値の範囲は0〜1です。|
+|OnVideoFinishedUpload|OnVideoFinishedUpload(object sender, EventArgs e)|**\<version2.8以降対応\>**<br/>動画のアップロード処理の終了時に通知されます。2番目の引数```e```は```VideoFinishedUploadEventArgs```のインスタンスであり、取得できるプロパティは以下の通りです。<br/>**videoID** - 動画毎に付与される一意なID<br/>**videoType** - どのサービスにアップロードしているかを示します。型は```RECXVideoType```enumです。<br/>**success** - 動画のアップロード処理が成功したかどうかを示します。型は```bool```です。|
+
+* ```RECXVideoType```は動画のアップロード対象のサービスを示すenumです。各enum値の説明は以下の通りです。
+
+|RECXVideoType|内容|
+|---|---|
+|RECXVideoTypeOPENREC|OPENREC|
+|RECXVideoTypeYoutube|Youtube|
+|RECXVideoTypeNiconico|ニコニコ動画|
 
 イベントの活用方法の一つとして、OPENRECのUIを開いた際にゲームのサウンドを停止する処理を```OnRecxUIShown```イベント内で行い、OPENRECのUIを閉じた時にゲームのサウンドを再開する処理を```OnRecxUIHidden```イベント内で行うとよいでしょう。以下が実装例となります。   
 
@@ -207,12 +311,18 @@ public class OpenRecTest : MonoBehaviour {
       controller = OpenRecCaptureController.GetInstance();
       controller.OnRecxUIShown += OnRecxShown;
       controller.OnRecxUIHidden += OnRecxHidden;
+      controller.OnVideoWillUpload += OnVideoWillUpload;
+      controller.OnVideoUploadProgress += OnVideoUploadProgress;
+      controller.OnVideoFinishedUpload += OnVideoFinishedUpload;
     }
   }
 
   void OnDestroy() {
     controller.OnRecxUIShown -= OnRecxShown;
     controller.OnRecxUIHidden -= OnRecxHidden;
+    controller.OnVideoWillUpload -= OnVideoWillUpload;
+    controller.OnVideoUploadProgress -= OnVideoUploadProgress;
+    controller.OnVideoFinishedUpload -= OnVideoFinishedUpload;
   }
 
   public void OnRecxShown(object sender, EventArgs args) {
@@ -225,6 +335,29 @@ public class OpenRecTest : MonoBehaviour {
     Debug.Log("OPENREC UI hidden");
     // ゲームのサウンドを再生
     MyGameEngine.PlayBGM();
+  }
+  
+  public void OnVideoWillUpload(object sender, EventArgs e) {
+    VideoWillUploadEventArgs eventArgs = (VideoWillUploadEventArgs)e;
+    string videoID = eventArgs.videoID;
+    RECXVideoType videoType = eventArgs.videoType;
+    Debug.Log("OnVideoWillUpload videoID:" + videoID + " videoType:" + videoType);
+  }
+
+  public void OnVideoUploadProgress(object sender, EventArgs e) {
+    VideoUploadProgressEventArgs eventArgs = (VideoUploadProgressEventArgs)e;
+    string videoID = eventArgs.videoID;
+    RECXVideoType videoType = eventArgs.videoType;
+    float progress = eventArgs.progress;
+    Debug.Log("OnVideoUploadProgress videoID:" + videoID + " videoType:" + videoType + " progress:" + progress);
+  }
+
+  public void OnVideoFinishedUpload(object sender, EventArgs e) {
+    VideoFinishedUploadEventArgs eventArgs = (VideoFinishedUploadEventArgs)e;
+    string videoID = eventArgs.videoID;
+    RECXVideoType videoType = eventArgs.videoType;
+    bool success = eventArgs.success;
+    Debug.Log("OnVideoFinishedUpload videoID:" + videoID + " videoType:" + videoType + " success:" + success);
   }
 }
 ```

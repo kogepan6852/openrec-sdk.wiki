@@ -160,6 +160,8 @@ dispatch_after(stopTime, dispatch_get_main_queue(), ^(void) {
 
 * [機能と設定](Cocos2dx-iOS-Settings): OPENREC SDKに用意された各機能の説明と実装方法について解説しています。
 
+* [Cインターフェース](iOS-C-Interface): OPENREC SDKはC用のインターフェースも用意しています。これらC用のインターフェースについて解説しています。
+
 * [組み込みデザインガイド](Integration-Design-Guideline): ゲーム内でユーザーに録画を行いシェアをしてもらうためのベストプラクティスについて解説しています。
 
 * [Cocos2d-x iOS サンプルプロジェクト](Cocos2dx-iOS-SampleProject):OPENREC SDKを既に組み込んであるCocos2d-xのサンプルゲームのプロジェクトをダウンロードできます。ゲームにOPENREC SDKを組み込む際にご参考ください。

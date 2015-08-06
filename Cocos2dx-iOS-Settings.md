@@ -4,10 +4,13 @@
   - [動画の録画](#1.1)
   - [動画のプレビューとシェア](#1.2)
   - [コミュニティUI](#1.3)
-- [メタデータの設定](#2)
+- [メタ情報の設定](#2)
   - [動画タイトルの設定](#2.1)
   - [ニックネームの設定](#2.2)
   - [メタタグの設定](#2.3)
+  - [プレイヤーIDの設定](#2.4)
+  - [メタデータの設定](#2.5)
+  - [フィルタリングした動画一覧の表示](#2.6)
 - [イベント](#3)
 - [シェア先の設定](#4)
   - [ニコニコ動画](#4.1)
@@ -158,9 +161,9 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <a name="2"></a>
 
-##メタデータの設定
+##メタ情報の設定
 
-OPENREC SDKでは録画した動画に様々なメタデータを付与することができます。
+OPENREC SDKでは録画した動画に様々なメタ情報を付与することができます。
 
 <a name="2.1"></a>
 
@@ -169,7 +172,7 @@ OPENREC SDKでは録画した動画に様々なメタデータを付与するこ
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|void OPENREC_setMetaInfo(char * _metaInfo)|動画投稿画面のタイトル部分にデフォルト文言として表示されます。|**_metaInfo** - 動画タイトル文字列|なし|
+|void OPENREC_setMetaInfo(const char * _metaInfo)|動画投稿画面のタイトル部分にデフォルト文言として表示されます。|**_metaInfo** - 動画タイトル文字列|なし|
 
 <a name="2.2"></a>
 
@@ -178,7 +181,7 @@ OPENREC SDK内のコミュニティで使用するニックネームを設定し
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|void OPENREC_setNickname(char * _nickname)|ユーザー投稿のニックネームを設定します。|**_nickname** - ニックネーム文字列|なし|
+|void OPENREC_setNickname(const char * _nickname)|ユーザー投稿のニックネームを設定します。|**_nickname** - ニックネーム文字列|なし|
 
 <a name="2.3"></a>
 
@@ -187,7 +190,117 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|void OPENREC_setMetaTags(char *_metaTags)|動画のタグ情報を設定します。動画検索の際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|**_metaTags** - タグ情報文字列|なし|
+|void OPENREC_setMetaTags(const char *_metaTags)|動画のタグ情報を設定します。動画検索の際にキーワード情報として利用されます。半角スペース区切りで何個でも設定可能です。|**_metaTags** - タグ情報文字列|なし|
+
+<a name="2.4"></a>
+
+###プレイヤーIDの設定（version 2.8以降対応）
+
+ゲームのプレイヤーを識別するための一意な文字列を設定します。現状はOPENRECのシステムはこのIDを使用する機能はありませんが、今後のSDKのアップデートで追加される機能を活用するために、設定することを推奨しております。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|void OPENREC_setPlayerId(const char *_playerId)|ゲームのプレイヤーを識別するための一意な文字列を設定します。|**_playerId** - プレイヤー識別文字列|なし|
+
+<a name="2.5"></a>
+
+###メタデータの設定（version 2.8以降対応）
+
+以下のメソッドで、動画に紐づく様々なメタデータを設定することが可能です。メタデータを設定することにより、後述する[フィルタリングによる動画一覧表示](#2.6)で、ユーザーに対して適切な動画を表示することが可能となります。なお、引数に設定できるchar文字列は160文字までとなります。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|void OPENREC_setMetadata(const char * _displayKey, const char * _displayValue)|メタデータを設定します。|1. **_displayKey** - メタデータのキー文字列<br/>2. **_displayValue** - メタデータのキー文字列に紐づく値|なし|
+|void OPENREC_setMetadataWithNumericValue(const char * _displayKey, const char * _displayValue, int _numericValue)|範囲検索が可能なメタデータを設定します。|1. **_displayKey** - メタデータのキー文字列<br/>2. **_displayValue** - メタデータのキー文字列に紐づく値(char)<br/>3. **_numericValue** - メタデータのキー文字列に紐づく値(int)。この値は後述の[フィルタリングによる動画一覧表示](#2.6)で値の範囲検索を行う際に使用されます。|なし|
+
+実装例としては以下となります。
+
+```C++
+
+// プレイヤーはステージ2をプレイした。
+OPENREC_setMetadata("StageLevel", "2");
+
+// プレイヤーはステージをクリアした。
+OPENREC_setMetadata("StageCompleted", "YES");
+
+// プレイヤーはステージでスコア12345を出した。
+OPENREC_setMetadataWithNumericValue("StageScore", "12345", 12345);
+
+```
+
+####[注意]メタデータがリセットされるタイミングについて
+
+これらのメソッドで設定したメタデータと動画との紐付けは、`OPENREC_showVideoView()`メソッドで表示した動画投稿画面でユーザーが動画の投稿ボタンを押した時に行われます。そのため、ユーザーが動画の投稿を行わずに再度動画を録画するケースを考慮し、設定したメタデータのリセットを以下の2箇所のタイミングで行っています。
+
+* `OPENREC_startRecording`メソッドによる録画開始時
+* 動画のアップロード開始時
+
+従って、メタデータを設定するタイミングは、`OPENREC_startRecording`メソッドの実行から`OPENREC_showVideoView`メソッドの実行までに行う必要があります。
+
+<a name="2.6"></a>
+
+###フィルタリングした動画一覧の表示（version 2.8以降対応）
+
+[メタデータの設定](#2.5)メソッドで動画に設定したメタデータに一致する動画を検索し、画面に表示することが可能です。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|void OPENREC_showVideoWithFilter(const char * jsonDictionary)|動画に紐づくメタデータ情報に一致する動画の一覧画面を表示します。|**jsonDictionary** - 表示したい動画のメタデータのキー文字列とそのキー文字列紐づく値を組み合わせたjson文字列|なし|
+
+例えば、[メタデータの設定](#2.5)で動画に対して「ステージ2を攻略した」事を識別するためのメタデータを設定しておき、別のユーザーがステージ2をクリアできなかった時に、「ステージ2を攻略した」動画の一覧を表示することで、ユーザーにヒントを与える事が可能です。
+
+```C++
+
+// Json作成処理
+//	{
+//		"StageLevel" : "2",
+//		"StageCompleted" : "YES",
+//	}
+
+std::string strJson = "{";
+char strTemp[256] = {0};
+
+// ステージ2
+sprintf(strTemp, "\"%s\" : \"%s\",", "StageLevel", "2");
+// ステージをクリアした
+sprintf(strTemp, "\"%s\" : \"%s\",", "StageCompleted", "YES");
+
+strJson.append(strTemp);
+strJson.append("}");
+
+// フィルタ情報を元に動画一覧を表示する。
+controller.showVideoWithFilter(strJson.c_str());
+
+```
+
+また、```OPENREC_setMetadataWithNumericValue```メソッドの3番目の引数で設定した値に対して範囲検索で動画を抽出することが可能です。`min`キーが範囲検索の最小値であり、`max`キーが範囲検索の最大値となります。`min`のみを指定した場合には、指定した値以上の動画を検索します。逆に`max`のみを指定した場合には、指定した値以下の動画を検索します。
+
+```C++
+
+// Json作成処理
+//	{
+//		"StageLevel" : "2",
+//		"StageScore" : {
+//			"min", 10000,
+//			"max", 20000
+//		}
+//	}
+
+std::string strJson = "{";
+char strTemp[256] = {0};
+
+// ステージ2
+sprintf(strTemp, "\"%s\" : \"%s\",", "StageLevel", "2");
+// ステージでスコア10000以上20000以下を出した動画
+sprintf(strTemp, "\"%s\" : { \"min\" : %d, \"max\" : %d },", "StageScore", "10000", "20000");
+
+strJson.append(strTemp);
+strJson.append("}");
+
+// フィルタ情報を元に動画一覧を表示する。
+controller.showVideoWithFilter(strJson.c_str());
+
+```
 
 <a name="3"></a>
 
@@ -208,6 +321,17 @@ OPENREC SDKでは各種のコールバックメソッドを提供しています
 |- (void)recxRecordingStopped|OPENREC UIを閉じた時に通知されます。|
 |- (void)recxFaceCameraSettingShown|カメラ設定UIを開いた時に通知されます。|
 |- (void)recxFaceCameraSettingHidden:(NSNumber*)needRecordFaceCamera|カメラ設定UIを閉じた時に通知されます。**needRecordFaceCamera**の値は、カメラ設定UIで「録画のみ」を選択した場合は`@NO`、「録画+カメラ実況」を選択した場合は`@YES`となります。|
+|- (void)recxVideoWillUpload:(NSString *)videoId uploadType:(RECXUploadType)uploadType|**\<version2.8以降対応\>**<br/>動画のアップロード処理の開始時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。|
+|- (void)recxVideoUploadProgressed:(NSString *)videoID uploadType:(RECXUploadType)uploadType progress:(float)progress|**\<version2.8以降対応\>**<br/>動画のアップロード処理の進捗状況が通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。<br/>**progress** - 動画のアップロードの進捗率を示します。型は```float```であり、値の範囲は0〜1です。|
+|- (void)recxVideoFinishedUploading:(NSString *)videoID uploadType:(RECXUploadType)uploadType success:(BOOL)success|**\<version2.8以降対応\>**<br/>動画のアップロード処理の終了時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。<br/>**success** - 動画のアップロード処理が成功したかどうかを示します。型は```bool```です。|
+
+* ```RECXUploadType```は動画のアップロード対象のサービスを示すenumです。各enum値の説明は以下の通りです。
+
+|RECXUploadType|内容|
+|---|---|
+|RECXUploadTypeOpenRec|OPENREC|
+|RECXUploadTypeYoutube|Youtube|
+|RECXUploadTypeNiconico|ニコニコ動画|
 
 コールバックの活用方法の一つとして、OPENRECのUIを開いた際にゲームのサウンドを停止する処理を```recxShown```コールバックメソッド内で行い、OPENRECのUIを閉じた時にゲームのサウンドを再開する処理を```recxHidden```コールバックメソッド内で行うとよいでしょう。以下が実装例となります。   
 
@@ -223,6 +347,19 @@ OPENREC SDKでは各種のコールバックメソッドを提供しています
     // ゲームのサウンドの再開
     [[MyGameAudioEngine sharedEngine] resumeBGM];
 }
+
+- (void)recxVideoWillUpload:(NSString *)videoId uploadType:(RECXUploadType)uploadType {
+    NSLog(@"OPENREC VideoWillUpload");
+}
+
+- (void)recxVideoUploadProgressed:(NSString *)videoID uploadType:(RECXUploadType)uploadType progress:(float)progress {
+    NSLog(@"OPENREC VideoUploadProgressed");
+}
+
+- (void)recxVideoFinishedUploading:(NSString *)videoID uploadType:(RECXUploadType)uploadType success:(BOOL)success {
+    NSLog(@"OPENREC VideoFinishedUploading");
+}
+
 ```
 
 <a name="4"></a>
