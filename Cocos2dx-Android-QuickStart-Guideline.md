@@ -92,7 +92,7 @@ cocos2d-xのプロジェクトの`Project -> Properties -> Android -> Add`で表
         } else {
             final long now = System.nanoTime();
             final long interval = now - this.mLastTickInNanoSeconds;
-        
+
             if (interval < Cocos2dxRenderer.sAnimationInterval) {
                 try {
                     Thread.sleep((Cocos2dxRenderer.sAnimationInterval - interval) / Cocos2dxRenderer.NANOSECONDSPERMICROSECOND);
@@ -177,24 +177,23 @@ OPENRECのSDKの動作には以下のjarファイルが必要です。
 
 Activity、uses-permission、uses-feature、meta-data、service項目を追加してください。  
 
-また、ゲームアプリのプロジェクトのActivityに、`『android:hardwareAccelerated="true"』`のフラグ設定を行ってください。
+また、ゲームアプリのActivityに、`『android:hardwareAccelerated="true"』`のフラグ設定を行ってください。
 
 追加の内容は以下となります。
 
 ```xml
-
         <!-- meta-data -->
-        <meta-data 
+        <meta-data
         android:name="com.google.android.gms.version"
         android:value="@integer/google_play_services_version" />
 
         <!-- activity -->
         <activity
             android:name="jp.co.cyberz.openrec.ui.OpenrecActivity"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:hardwareAccelerated="true"
             android:screenOrientation="portrait"
-            android:theme="@style/FullscreenTheme" />
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:theme="@style/FullscreenTheme"
+            android:hardwareAccelerated="true" />
         <activity
             android:name="jp.co.cyberz.openrec.ui.SnsAuthActivity"
             android:screenOrientation="portrait"
@@ -206,18 +205,11 @@ Activity、uses-permission、uses-feature、meta-data、service項目を追加�
             android:theme="@style/FullscreenTheme" >
         </activity>
         <activity
-            android:name="jp.co.cyberz.openrec.ui.PlayVideoActivity"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:screenOrientation="portrait"
-            android:theme="@style/OpenrecTheme" >
-        </activity>
-        <activity
             android:name="jp.co.cyberz.openrec.ui.PlayDefaultVideoActivity"
-            android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/OpenrecTheme" >
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:theme="@style/FullscreenTheme">
         </activity>
-
         <service
             android:name="jp.co.cyberz.openrec.service.AmazonS3NetworkService"
             android:exported="false" >
@@ -226,7 +218,6 @@ Activity、uses-permission、uses-feature、meta-data、service項目を追加�
             android:name="jp.co.cyberz.openrec.service.YoutubeUploadService"
             android:exported="false" >
         </service>
-
         <activity
             android:name="jp.co.cyberz.openrec.ui.PostVideoActivity"
             android:screenOrientation="portrait"
@@ -237,14 +228,13 @@ Activity、uses-permission、uses-feature、meta-data、service項目を追加�
             android:screenOrientation="portrait"
             android:theme="@style/FullscreenTheme" >
         </activity>
-
         <service
             android:name="jp.co.cyberz.openrec.service.NiconicoUploadService"
             android:exported="true" >
         </service>
-
         <activity
             android:name="jp.co.cyberz.openrec.ui.widget.AuthWebviewActivity"
+            android:screenOrientation="portrait"
             android:label="@string/title_activity_auth_webview"
             android:theme="@style/FullscreenActionBarTheme" >
         </activity>
@@ -252,6 +242,12 @@ Activity、uses-permission、uses-feature、meta-data、service項目を追加�
             android:name="jp.co.cyberz.openrec.ui.ChangeProfileIconActivity"
             android:screenOrientation="portrait"
             android:theme="@style/TranslucentTheme" >
+        </activity>
+        <activity
+            android:name="jp.co.cyberz.openrec.ui.TabWebViewActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:theme="@style/FullscreenTheme" >
         </activity>
 
     <!-- uses-permission -->
@@ -270,8 +266,29 @@ Activity、uses-permission、uses-feature、meta-data、service項目を追加�
         android:required="false" />
     <uses-feature
         android:name="android.hardware.camera.front"
-        android:required="false" />   
+        android:required="false" />
 
+```
+
+**version 2.8以降**
+
+version 2.8以降のSDKをお使いの場合は追加で以下の設定を追加してください。
+
+```xml
+    <service
+        android:name="jp.co.cyberz.openrec.service.RetryUploadService"
+        android:exported="false" >
+    </service>
+    <service
+        android:name="jp.co.cyberz.openrec.service.RetryUploadServieProc"
+        android:exported="false" >
+    </service>
+
+    <receiver android:name="jp.co.cyberz.openrec.network.NetworkStateChangeReceiver" >
+        <intent-filter>
+            <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+        </intent-filter>
+    </receiver>
 ```
 
 <a name="6"></a>
@@ -299,14 +316,14 @@ import jp.co.cyberz.openrec.Openrec;
 
 ```Java
     protected void onCreate(Bundle savedInstanceState){
-		super.onCreate(savedInstanceState);	
-		
+		super.onCreate(savedInstanceState);
+
 		Log.v("AppActivity", "onCreate");
-		
+
 		//Openrecの初期化
 		Openrec.initActivity(this);
 		Openrec.initKey("取得したSDK Key");	//取得したSDK Keyを設定します
-		
+
 ```
 
 **[注意]** SDK Keyには**公開用**と**非公開用**の2種類があります。動作テスト時には非公開用のSDK Keyを使用してください。市場にリリースする際には公開用のSDK Keyを使用してください。非公開用のSDK Keyを使用してOPENRECサーバーにアップロードされた動画は、公開用のSDK Keyを使用したアプリ上に表示されることはありません。

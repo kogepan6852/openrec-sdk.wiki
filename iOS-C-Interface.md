@@ -2,6 +2,17 @@
 
 OPENREC SDKはCインターフェースも提供しており、`<OPENREC/Openrec-C-Interface.h>`に定義されています。これらのCインターフェースはObjective-C版と同じ機能を有しています。以下、Cインターフェースのメソッド一覧です。対となるObjective-C用のインターフェースも記載しています。Objective-C用は`OpenrecRecorder.h`のスタティックメソッドとして定義しています。
 
+
+## OPENRECの初期化
+
+AppController.mmのアプリの初期化コードで、OPENRECを初期化するために次の行を追加してください。
+
+```C
+void OPENREC_InitInterface(void* glview, void* eaglContext, void* layer);
+void OPENREC_setParentViewController(void* parentViewController);
+```
+
+
 ## 動画の録画
 
 以下のメソッドで録画処理の開始と終了を制御することができます。
@@ -12,6 +23,10 @@ OPENREC SDKはCインターフェースも提供しており、`<OPENREC/Openrec
 // Cocos2d-xゲームの録画には対応していません。C用をご利用ください。
 + (void)startCapturing:(BOOL)needRecordAudio withRecordFaceCamera:(BOOL)needFaceCamera viewPos:(RECXViewPosition)viewPosition withRecordStatus:(BOOL)needRecordStatus statusViewPos:(RECXViewPosition)statusViewPosition
 + (void)endCapturing;
++ (void)startCapture;
++ (void)setVoiceOverlayEnabled:(bool)enabled;
++ (void)setCameraEnabled:(bool)needFaceCamera cameraViewPosition:(RECXViewPosition)position;
++ (void)setRecordStatusEnabled:(bool)needRecordStatus statusViewPosition:(RECXViewPosition)position;
 ```
 
 ##### C
@@ -19,6 +34,10 @@ OPENREC SDKはCインターフェースも提供しており、`<OPENREC/Openrec
 ```C
 void OPENREC_startRecording(bool needRecordAudio,bool needFaceCamera, RECXCameraStatusViewPosition cameraViewPosition,bool needRecordStatus, RECXCameraStatusViewPosition statusViewPosition);
 void OPENREC_stopRecording();
+void OPENREC_startCapture();
+void OPENREC_setVoiceOverlayEnabled(bool eanbled);
+void OPENREC_setCameraEnabled(bool needFaceCamera, RECXCaptureViewPosition cameraViewPosition);
+void OPENREC_setRecordStatusEnabled(bool needRecordStatus,RECXCaptureViewPosition statusViewPosition);
 ```
 
 引数の意味はObjective-C版と同一となります。3番目と5番目の引数の型`RECXViewPosition`および`RECXCameraStatusViewPosition`の定義は以下となります。
@@ -61,6 +80,34 @@ bool OPENREC_IsRecording();
 ```C
 void OPENREC_applicationWillResignActive();
 ```
+
+録画する動画ファイルのフレームレートの設定を行うには以下のメソッドを実行してください。
+##### Objective-C
+
+```Objective-C
++ (void)setFrameRate:(int)frameRate;
+```
+
+##### C
+
+```C
+void OPENREC_setFrameRate(int frameRate);
+```
+
+録画する動画ファイルのビットレートの設定を行うには以下のメソッドを実行してください。
+##### Objective-C
+
+```Objective-C
++ (void)setBitRate:(int)bitRate;
+```
+
+##### C
+
+```C
+void OPENREC_setBitRate(int bitRate);
+```
+
+
 
 ## OPENREC UIの表示
 
@@ -261,5 +308,5 @@ OPENREC SDKが提供しているコールバックをObjective-Cのクラスで�
 OPENREC SDKが提供しているコールバックをC++のクラスで受け取るには、`<OPENREC/Openrec-CPP-Interface.h>`内の`IOPENRECDelegate`純粋仮想クラスにあるすべてのメソッドを実装したC++クラスのインスタンスを、以下のメソッドに設定します。
 
 ```C
-OPENREC_SetDelegate(IOPENRECDelegate * delegate);
+void OPENREC_SetDelegate(IOPENRECDelegate* delegate);
 ```

@@ -2,8 +2,9 @@
 
 - [動画の録画とアップロードの基本](#1)
   - [動画の録画](#1.1)
-  - [動画のプレビューとシェア](#1.2)
-  - [コミュニティUI](#1.3)
+  - [フレームレート、ビットレートの設定](#1.2)
+  - [動画のプレビューとシェア](#1.3)
+  - [コミュニティUI](#1.4)
 - [メタ情報の設定](#2)
   - [動画タイトルの設定](#2.1)
   - [ニックネームの設定](#2.2)
@@ -22,7 +23,7 @@
 
 <a name="1"></a>
 
-##動画の録画とアップロードの基本	
+##動画の録画とアップロードの基本
 
 以下のメソッドで録画処理の開始と終了を制御することができます。  
 
@@ -42,20 +43,41 @@
 以降のマニュアルで説明しているOPENREC SDKのメソッドは`OpenrecRecorder.h`のスタティックメソッドとして定義しています。これらのメソッドを使用するには、`<OPENREC/OpenrecRecorder.h>`をインポートしてください。  
 
 <a name="1.1"></a>
-
 ###動画の録画
-
-ゲームプレイの録画は```[OpenrecRecorder startCapturing:withRecordFaceCamera:viewPos:withRecordStatus:statusViewPos:]```によって開始します。  
+下記のメソッドで設定を行うことで、ボイスのみの実況録画、自画撮り録画を選択して録画できることができます。
+<BR>
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|+ (void)startCapturing:(BOOL)needRecordAudio withRecordFaceCamera:(BOOL)needFaceCamera viewPos:(RECXViewPosition)viewPosition withRecordStatus:(BOOL)needRecordStatus statusViewPos:(RECXViewPosition)statusViewPosition|ゲームの録画処理を開始する。|1. **needRecordAudio** - `YES`: ゲーム画面とゲーム音声を録画する。 `NO`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **needFaceCamera** - `YES`: ゲームプレイ中に自画撮り録画を行う。 `NO`: 自画撮り録画を行わない。<br/>3. **viewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **needRecordStatus** - `YES`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **statusViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
+|+ (void)startCapture|ゲームの録画処理を開始する。|なし|なし|
+|+ (void)setVoiceOverlayEnabled:(bool)enabled|ボイス実況録画の設定をする。|**enabled**　- `YES`: ボイス実況録画の設定をする。 `NO`: ゲーム画面は録画するが、ボイス実況での録画をしない。<br/>|なし|
+|+ (void)setCameraEnabled:(bool)needFaceCamera cameraViewPosition:(RECXViewPosition)position|自画撮り録画の設定と位置の設定をする。|**needFaceCamera** - `YES`: 自画撮り録画の設定をする。 `NO`: ゲーム画面は録画するが、ボイス実況での録画をしない。<br/>**position** - 自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。上記の**RECXViewPosition**から8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。<br/>|なし|
+|+ (void)setRecordStatusEnabled:(bool)needRecordStatus statusViewPosition:(RECXViewPosition)position|録画中を示すアイコンをゲーム画面に表示する設定と位置の設定をする。|**needRecordStatus** - `YES`: 録画中を示すアイコンをゲーム画面に表示する。`NO`: アイコン表示を行わない。<br/> **position** - 録画中を示すアイコンの表示位置を設定する。<br/>上記の**RECXViewPosition**から8種類の位置を設定できます。<br/>|なし|
 
-OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
+実装例としては以下となります。
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man014.png" width="600">
+#####ボイス実況録画
+```Objective-C
+[OpenrecRecorder setVoiceOverlayEnabled:YES];
+[OpenrecRecorder startCapture];
+```
 
-`startCapturing`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
+#####自画撮り録画
+```Objective-C
+[OpenrecRecorder setCameraEnabled:YES cameraViewPosition:RECXViewPositionLeftTop];
+[OpenrecRecorder setRecordStatusEnabled:YES statusViewPosition:RECXViewPositionRightTop];
+[OpenrecRecorder startCapture];
+```
+
+#####startCaptureのみ利用した場合のデフォルト設定
+録画中を示すアイコンが右上に表示され、ゲーム画面の録画のみとなります。<BR>ボイス実況録画、自画撮り録画機能は無効になります。
+
+```Objective-C
+[OpenrecRecorder startCapture];
+```
+
+
+`setCameraEnabled:YES `メソッドの1番目と2番目の引数がこの自画撮り機能を制御するものとなります。  
 2番目の引数を```YES```にすることで自画撮り機能を有効にします。  
 3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。以下の8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
 
@@ -70,9 +92,30 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 |RECXViewPositionLeftCenter|左中央|
 |RECXViewPositionRightCenter|右中央|
 
+`setRecordStatusEnabled `メソッドの1番目と2番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
+の赤く点滅するアイコンを制御するものとなります。4番目の引数を```YES```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXViewPosition```となります。  
+
+
+###動画の録画（version 2.8以前はこちらをご利用ください）
+
+ゲームプレイの録画は```[OpenrecRecorder startCapturing:withRecordFaceCamera:viewPos:withRecordStatus:statusViewPos:]```によって開始します。  
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|+ (void)startCapturing:(BOOL)needRecordAudio withRecordFaceCamera:(BOOL)needFaceCamera viewPos:(RECXViewPosition)viewPosition withRecordStatus:(BOOL)needRecordStatus statusViewPos:(RECXViewPosition)statusViewPosition|ゲームの録画処理を開始する。|1. **needRecordAudio** - `YES`: ゲーム画面とゲーム音声を録画する。 `NO`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **needFaceCamera** - `YES`: ゲームプレイ中に自画撮り録画を行う。 `NO`: 自画撮り録画を行わない。<br/>3. **viewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **needRecordStatus** - `YES`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **statusViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
+
+OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man014.png" width="600">
+
+`startCapturing`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
+2番目の引数を```YES```にすることで自画撮り機能を有効にします。  
+3番目の引数は自画撮り中のユーザー自身の姿を表示しているワイプをゲーム画面上のどこに表示するかを設定します。上記のRECXViewPositionから8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
+
 `startCapturing`メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
 の赤く点滅するアイコンを制御するものとなります。4番目の引数を```YES```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXViewPosition```となります。  
-  
+
+####録画の停止
 録画の停止は```[OpenrecRecorder endCapturing]```メソッドにより行います。
 
 |メソッド|内容|パラメータ|戻り値|
@@ -89,7 +132,28 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 }
 ```
 
+
 <a name="1.2"></a>
+
+###フレームレート、ビットレートの設定
+フレームレートの設定は```[OpenrecRecorder setFrameRate:xxxxx]```メソッドにより行います。<BR>
+設定されたフレームレートを上限の目安に録画を行いますが、実際に録画されるフレームレートは端末やゲームに依存します。<BR>
+デフォルト値は 30 FPS になります。さらに下記のメソッドを使用することによって、より低い フレームレート を指定することができます。(xxxxxは任意の数値)
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|+ (void)setFrameRate:(int)frameRate|任意のフレームレートに設定する。|**frameRate** - 任意の数値|なし|
+<BR>
+ビットレートの設定は```[OpenrecRecorder setBitRate:xxxxx]```メソッドにより行います。<BR>
+録画された動画はデフォルトで2.5Mbpsになります。さらに下記のメソッドを使用することによって、より低い ビットレート を指定することができます。(xxxxxは任意の数値)<BR>
+オーディオのビットレートは64kbpsで固定です。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|+ (void)setBitRate:(int)bitRate|任意のビットレートに設定する。|**bitRate** - 任意の数値|なし|
+
+
+<a name="1.3"></a>
 
 ###動画のプレビューとシェア
 
@@ -133,7 +197,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man013.png" width="600">
 
-<a name="1.3"></a>
+<a name="1.4"></a>
 
 ###コミュニティUI
 
@@ -187,9 +251,11 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 
 <a name="2.4"></a>
 
-###プレイヤーIDの設定（version 2.8以降対応）
+###プレイヤーIDの設定
 
-ゲームのプレイヤーを識別するための一意な文字列を設定します。今後のSDKのアップデートで追加予定であるキャンペーン機能などを活用するために、設定することを推奨しております。
+ゲームのプレイヤーを識別するための一意な文字列を設定します。今後のSDKのアップデートで追加予定のキャンペーン機能などを活用するために、設定することを推奨しております。
+
+**キャンペーン機能について:**動画投稿キャンペーンによってユーザーにインセンティブを付与できるようにする機能です。OPENRECのコールバックAPIからゲームアプリ側のサーバーに対して通知を行う際、設定されたプレイヤーIDと一緒に通知されます。
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
@@ -197,7 +263,7 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 
 <a name="2.5"></a>
 
-###メタデータの設定（version 2.8以降対応）
+###メタデータの設定
 
 以下のメソッドで、動画に紐づく様々なメタデータを設定することが可能です。メタデータを設定することにより、後述する[フィルタリングによる動画一覧表示](#2.6)で、ユーザーに対して適切な動画を表示することが可能となります。なお、引数に設定できるNSString文字列は160文字までとなります。
 
@@ -232,7 +298,7 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 
 <a name="2.6"></a>
 
-###フィルタリングした動画一覧の表示（version 2.8以降対応）
+###フィルタリングした動画一覧の表示
 
 [メタデータの設定](#2.5)メソッドで動画に設定したメタデータに一致する動画を検索し、画面に表示することが可能です。
 
@@ -296,9 +362,9 @@ OPENREC SDKでは各種のコールバックメソッドを提供しています
 |- (void)recxRecordingStopped|OPENREC UIを閉じた時に通知されます。|
 |- (void)recxFaceCameraSettingShown|カメラ設定UIを開いた時に通知されます。|
 |- (void)recxFaceCameraSettingHidden:(NSNumber*)needRecordFaceCamera|カメラ設定UIを閉じた時に通知されます。**needRecordFaceCamera**の値は、カメラ設定UIで「録画のみ」を選択した場合は`@NO`、「録画+カメラ実況」を選択した場合は`@YES`となります。|
-|- (void)recxVideoWillUpload:(NSString *)videoId uploadType:(RECXUploadType)uploadType|**\<version2.8以降対応\>**<br/>動画のアップロード処理の開始時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。|
-|- (void)recxVideoUploadProgressed:(NSString *)videoID uploadType:(RECXUploadType)uploadType progress:(float)progress|**\<version2.8以降対応\>**<br/>動画のアップロード処理の進捗状況が通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。<br/>**progress** - 動画のアップロードの進捗率を示します。型は```float```であり、値の範囲は0〜1です。|
-|- (void)recxVideoFinishedUploading:(NSString *)videoID uploadType:(RECXUploadType)uploadType success:(BOOL)success|**\<version2.8以降対応\>**<br/>動画のアップロード処理の終了時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。<br/>**success** - 動画のアップロード処理が成功したかどうかを示します。型は```bool```です。|
+|- (void)recxVideoWillUpload:(NSString *)videoId uploadType:(RECXUploadType)uploadType|動画のアップロード処理の開始時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。|
+|- (void)recxVideoUploadProgressed:(NSString *)videoID uploadType:(RECXUploadType)uploadType progress:(float)progress|動画のアップロード処理の進捗状況が通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。<br/>**progress** - 動画のアップロードの進捗率を示します。型は```float```であり、値の範囲は0〜1です。|
+|- (void)recxVideoFinishedUploading:(NSString *)videoID uploadType:(RECXUploadType)uploadType success:(BOOL)success|動画のアップロード処理の終了時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。<br/>**success** - 動画のアップロード処理が成功したかどうかを示します。型は```bool```です。|
 
 * ```RECXUploadType```は動画のアップロード対象のサービスを示すenumです。各enum値の説明は以下の通りです。
 
@@ -308,7 +374,7 @@ OPENREC SDKでは各種のコールバックメソッドを提供しています
 |RECXUploadTypeYoutube|Youtube|
 |RECXUploadTypeNiconico|ニコニコ動画|
 
-コールバックの活用方法の一つとして、OPENRECのUIを開いた際にゲームのサウンドを停止する処理を```recxShown```コールバックメソッド内で行い、OPENRECのUIを閉じた時にゲームのサウンドを再開する処理を```recxHidden```コールバックメソッド内で行うとよいでしょう。以下が実装例となります。   
+コールバックの活用方法の一つとして、OPENRECのUIを開いた際にゲームのサウンドを停止する処理を```recxShown```コールバックメソッド内で行い、OPENRECのUIを閉じた時にゲームのサウンドを再開する処理を```recxHidden```コールバックメソッド内で行うとよいでしょう。以下が実装例となります。
 
 ```Objective-C
 - (void)recxShown {
@@ -339,7 +405,7 @@ OPENREC SDKでは各種のコールバックメソッドを提供しています
 
 <a name="4"></a>
 
-##シェア先の設定	
+##シェア先の設定
 
 OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。Facebook、Twitter、Youtube、ニコニコ動画へのシェアに対応しています。一部のSNSについてはシェアの機能を有効にするために、以下に記す設定が必要となります。
 
@@ -357,9 +423,9 @@ OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだ�
 
 <a name="5"></a>
 
-##サポートチェック	
+##サポートチェック
 実行中のデバイス・OSのバージョンが、OPENREC SDKの動作をサポートしている環境かどうかを確認することができます。  
-  
+
 まず、以下のメソッドを実行することで、デバイス・OSのバージョンのサポート範囲を記載してある管理ファイルをダウンロードします。  
 
 ```Objective-C
@@ -381,4 +447,3 @@ OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだ�
 |RECXSupportedStatusNotSupported|OPENREC SDKが動作しない環境となりますので、OPENREC SDKの機能を無効にしてください。|
 |RECXSupportedStatusSupported|OPENREC SDKが動作することが弊社で確認済みの環境となります。|
 |RECXSupportedStatusUnknown|OPENREC SDKが動作するかの検証が弊社で未確認の端末・OSとなります。OPENREC SDKの機能の動作を保証しない旨のアラートメッセージを画面に表示頂くか、OPENREC SDKの機能を無効にしてください。|
-

@@ -114,24 +114,24 @@ OpenGLアプリのプロジェクトのlibsに以下のjarファイルをコピ�
 
 Activity、uses-permission、uses-feature、meta-data、service項目を追加してください。  
 
-OpenGLアプリのプロジェクトのActivityに、`『android:hardwareAccelerated="true"』`のフラグ設定を行ってください。
+OpenGLアプリのActivityに、`『android:hardwareAccelerated="true"』`のフラグ設定を行ってください。
 
 追加の内容は以下となります。
 
 ```xml
 
         <!-- meta-data -->
-        <meta-data 
+        <meta-data
         android:name="com.google.android.gms.version"
         android:value="@integer/google_play_services_version" />
 
         <!-- activity -->
         <activity
             android:name="jp.co.cyberz.openrec.ui.OpenrecActivity"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:hardwareAccelerated="true"
             android:screenOrientation="portrait"
-            android:theme="@style/FullscreenTheme" />
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:theme="@style/FullscreenTheme"
+            android:hardwareAccelerated="true" />
         <activity
             android:name="jp.co.cyberz.openrec.ui.SnsAuthActivity"
             android:screenOrientation="portrait"
@@ -143,18 +143,11 @@ OpenGLアプリのプロジェクトのActivityに、`『android:hardwareAcceler
             android:theme="@style/FullscreenTheme" >
         </activity>
         <activity
-            android:name="jp.co.cyberz.openrec.ui.PlayVideoActivity"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:screenOrientation="portrait"
-            android:theme="@style/OpenrecTheme" >
-        </activity>
-        <activity
             android:name="jp.co.cyberz.openrec.ui.PlayDefaultVideoActivity"
-            android:configChanges="orientation|keyboardHidden|screenSize"
             android:screenOrientation="portrait"
-            android:theme="@style/OpenrecTheme" >
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:theme="@style/FullscreenTheme">
         </activity>
-
         <service
             android:name="jp.co.cyberz.openrec.service.AmazonS3NetworkService"
             android:exported="false" >
@@ -163,7 +156,6 @@ OpenGLアプリのプロジェクトのActivityに、`『android:hardwareAcceler
             android:name="jp.co.cyberz.openrec.service.YoutubeUploadService"
             android:exported="false" >
         </service>
-
         <activity
             android:name="jp.co.cyberz.openrec.ui.PostVideoActivity"
             android:screenOrientation="portrait"
@@ -174,14 +166,13 @@ OpenGLアプリのプロジェクトのActivityに、`『android:hardwareAcceler
             android:screenOrientation="portrait"
             android:theme="@style/FullscreenTheme" >
         </activity>
-
         <service
             android:name="jp.co.cyberz.openrec.service.NiconicoUploadService"
             android:exported="true" >
         </service>
-
         <activity
             android:name="jp.co.cyberz.openrec.ui.widget.AuthWebviewActivity"
+            android:screenOrientation="portrait"
             android:label="@string/title_activity_auth_webview"
             android:theme="@style/FullscreenActionBarTheme" >
         </activity>
@@ -189,6 +180,12 @@ OpenGLアプリのプロジェクトのActivityに、`『android:hardwareAcceler
             android:name="jp.co.cyberz.openrec.ui.ChangeProfileIconActivity"
             android:screenOrientation="portrait"
             android:theme="@style/TranslucentTheme" >
+        </activity>
+        <activity
+            android:name="jp.co.cyberz.openrec.ui.TabWebViewActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:theme="@style/FullscreenTheme" >
         </activity>
 
     <!-- uses-permission -->
@@ -207,8 +204,29 @@ OpenGLアプリのプロジェクトのActivityに、`『android:hardwareAcceler
         android:required="false" />
     <uses-feature
         android:name="android.hardware.camera.front"
-        android:required="false" />   
+        android:required="false" />
 
+```
+
+**version 2.8以降**
+
+version 2.8以降のSDKをお使いの場合は追加で以下の設定を追加してください。
+
+```xml
+    <service
+        android:name="jp.co.cyberz.openrec.service.RetryUploadService"
+        android:exported="false" >
+    </service>
+    <service
+        android:name="jp.co.cyberz.openrec.service.RetryUploadServieProc"
+        android:exported="false" >
+    </service>
+
+    <receiver android:name="jp.co.cyberz.openrec.network.NetworkStateChangeReceiver" >
+        <intent-filter>
+            <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+        </intent-filter>
+    </receiver>
 ```
 
 <a name="5"></a>
@@ -236,14 +254,14 @@ Openrec.initKeyのパラメータには[開発者用アカウントの作成](#1
 
 ```Java
     protected void onCreate(Bundle savedInstanceState){
-		super.onCreate(savedInstanceState);	
-		
+		super.onCreate(savedInstanceState);
+
 		Log.v("AppActivity", "onCreate");
-		
+
 		//Openrecの初期化
 		Openrec.initActivity(this);
 		Openrec.initKey("取得したSDK Key");	//取得したSDK Keyを設定します
-		
+
 ```
 
 * Openrec.startDraw()の追加とOpenrec.stopDraw()の追加
@@ -253,11 +271,11 @@ GLSurfaceView.RendererをインプリメントしたクラスのonDrawFrameメ�
 ```Java
     public void onDrawFrame(GL10 glUnused) {
         	Openrec.startDraw(); //Openrec追加
-        	
+
         	・・・
         	描画処理
         	・・・
-        	
+
         	Openrec.stopDraw(); //Openrec追加
     }
 ```
@@ -270,25 +288,27 @@ GLSurfaceView.RendererをインプリメントしたクラスのonDrawFrameメ�
 
 以下のコードを実装することで、ゲームの録画と動画のアップロードの動作確認を簡単に行うことができます。以下のコードはアプリ起動後に10秒間ゲーム画面の録画を行い、録画終了後に動画のプレビューとアップロードを行うことができるOPENREC UIを表示します。
 
-開始処理
-```
-// 録画の開始
-    Openrec.startRecording(true, false, Openrec.LEFT_TOP, true,     Openrec.RIGHT_TOP);//録画開始
-    new Handler().postDelayed( delayFunc, 1000*10);     //10秒後に終了処理(postDelayed)
-    });
+録画開始処理
+
+```Java
+	// 録画の開始
+	Openrec.startRecording(true, false, Openrec.LEFT_TOP, true, Openrec.RIGHT_TOP);
+	//10秒後に終了処理(postDelayed)
+	new Handler().postDelayed( delayFunc, 1000*10);
 ```
 
-終了処理
-```
-// 録画開始して10秒経過後に、録画を停止し、OPENREC UIを表示する。
-    private final Runnable delayFunc= new Runnable() {
-        @Override
-        public void run() {
-            Log.v(TAG,"delayFunc run");
-            Openrec.stopRecording();
-            Openrec.showVideoView();
-        }
-    };
+録画終了処理
+
+```Java
+	// 録画開始して10秒経過後に、録画を停止し、OPENREC UIを表示する。
+	private final Runnable delayFunc= new Runnable() {
+	    @Override
+	    public void run() {
+	        Log.v(TAG,"delayFunc run");
+    		Openrec.stopRecording();
+    		Openrec.showVideoView();
+	    }
+	};
 ```
 
 実機で動作させると、アプリ起動後に自動的に録画が開始します。

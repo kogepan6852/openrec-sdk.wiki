@@ -2,8 +2,9 @@
 
 - [動画の録画とアップロードの基本](#1)
   - [動画の録画](#1.1)
-  - [動画のプレビューとシェア](#1.2)
-  - [コミュニティUI](#1.3)
+  - [フレームレート、ビットレートの設定](#1.2)
+  - [動画のプレビューとシェア](#1.3)
+  - [コミュニティUI](#1.4)
 - [メタ情報の設定](#2)
   - [動画タイトルの設定](#2.1)
   - [ニックネームの設定](#2.2)
@@ -23,7 +24,7 @@
 
 <a name="1"></a>
 
-##動画の録画とアップロードの基本	
+##動画の録画とアップロードの基本
 
 以下のメソッドで録画処理の開始と終了を制御することができます。  
 
@@ -42,7 +43,76 @@ void showVideoView();
 
 以上が動画を録画してシェアするために最低限必要なメソッドになります。次項でそれぞれのメソッドの使い方について説明していきます。  
 
-###動画の録画
+<a name="1.1"></a>
+### 動画の録画
+
+下記のメソッドで設定を行うことで、ボイスのみの実況録画、自画撮り録画を選択して録画できることができます。
+<BR>
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|void Openrec.startCapture()|ゲームの録画処理を開始する。|なし|なし|
+|void Openrec.setVoiceOverlayEnabled(boolean eanbled)|ボイス実況録画の設定をする。|**enabled**　- `true`: ボイス実況録画の設定をする。 `false`: ゲーム画面は録画するが、ボイス実況での録画をしない。<br/>|なし|
+|void Openrec.setCameraEnabled(boolean needFaceCamera, int cameraViewPosition)|自画撮り録画の設定と位置の設定をする。|**needFaceCamera** - `true`: 自画撮り録画の設定をする。 `false`: ゲーム画面は録画するが、ボイス実況での録画をしない。<br/>**cameraViewPosition** - 自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。上記表の` cameraViewPosition`から8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。<br/>|なし|
+|void Openrec.setRecordStatusEnabled(boolean needRecordStatus, int statusViewPosition)|録画中を示すアイコンをゲーム画面に表示する設定と位置の設定をする。|**needRecordStatus** - `true`: 録画中を示すアイコンをゲーム画面に表示する。`false`: アイコン表示を行わない。<br/> **position** - 録画中を示すアイコンの表示位置を設定する。<br/>上記の**RECXCameraStatusViewPosition**から8種類の位置を設定できます。<br/>|なし|
+
+実装例としては以下となります。
+
+##### ボイス実況録画
+
+```Java
+Openrec.setVoiceOverlayEnabled(true);
+Openrec.startCapture();
+```
+
+##### 自画撮り録画
+
+```Java
+Openrec.setCameraEnabled(true, Openrec.LEFT_TOP);
+Openrec.setRecordStatusEnabled(true, Openrec.RIGHT_TOP);
+Openrec.startCapture();
+```
+
+##### startCaptureのみ利用した場合のデフォルト設定
+
+録画中を示すアイコンが右上に表示され、ゲーム画面の録画のみとなります。<BR>ボイス実況録画、自画撮り録画機能は無効になります。
+
+```Java
+Openrec.startCapture();
+```
+
+OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss009.png" width="300">
+
+`setCameraEnabled`メソッドがこの自画撮り機能を制御するものとなります。  
+1番目の引数を```true```にすることで自画撮り機能を有効にします。  
+2番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。以下の8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
+
+cameraViewPositionとstatusViewPositionの値|表示位置
+---------------------|-------------
+Openrec.LEFT_TOP|左上
+Openrec.RIGHT_TOP|右上
+Openrec.LEFT_BOTTOM|左下
+Openrec.RIGHT_BOTTOM|右下
+Openrec.TOP_CENTER|中央上
+Openrec.BOTTOM_CENTER|中央下
+Openrec.LEFT_CENTER|左中央
+Openrec.RIGHT_CENTER|右中央
+
+
+`setRecordStatusEnabled`メソッドの1番目と2番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるための赤く点滅するアイコンを制御するものとなります。
+1番目の引数を`true`にすることでこのアイコンを表示します。2番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記`statusViewPosition`となります。  
+
+#### 録画の停止
+
+録画の停止は```stopCapture()```メソッドにより行います。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|stopCapture()|ゲームの録画処理を停止する。|なし|なし|
+
+### 動画の録画（version 2.8以前はこちらをご利用ください）
 
 ゲームプレイの録画は
 
@@ -53,30 +123,10 @@ void startRecording(boolean needRecordAudio,　boolean needFaceCamera, int camer
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|startRecording(boolean needRecordAudio,　boolean needFaceCamera, int cameraViewPosition, boolean needRecordStatus, int statusViewPosition)|ゲームの録画処理を開始する。|1. **needRecordAudio** - `true`: ゲーム画面とゲーム音声を録画する。 `false`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **needFaceCamera** - `true`: ゲームプレイ中に自画撮り録画を行う。 `false`: 自画撮り録画を行わない。<br/>3. **cameraViewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **needRecordStatus** - `YES`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **statusViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
+|startRecording(boolean needRecordAudio,　boolean needFaceCamera, int cameraViewPosition, boolean needRecordStatus, int statusViewPosition)|ゲームの録画処理を開始する。|1. **needRecordAudio** - `true`: ゲーム画面とゲーム音声を録画する。 `false`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **needFaceCamera** - `true`: ゲームプレイ中に自画撮り録画を行う。 `false`: 自画撮り録画を行わない。<br/>3. **cameraViewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **needRecordStatus** - `true`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **statusViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
 
-OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
+#### 録画の停止
 
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss005.png" width="300">
-
-`startRecording`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
-2番目の引数を```true```にすることで自画撮り機能を有効にします。  
-3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。以下の8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
-
-cameraViewPositionとstatusViewPositionの値|表示位置|
----------------------|-------------|
-0|左上|
-1|右上|
-2|左下|
-3|右下|
-4|中央上|
-5|中央下|
-6|左中央|
-7|右中央|  
-
-`startRecording`メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
-の赤く点滅するアイコンを制御するものとなります。4番目の引数を```true```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```statusViewPosition```となります。  
-  
 録画の停止は```stopRecording()```メソッドにより行います。
 
 |メソッド|内容|パラメータ|戻り値|
@@ -85,7 +135,28 @@ cameraViewPositionとstatusViewPositionの値|表示位置|
 
 <a name="1.2"></a>
 
-###動画のプレビューとシェア
+### フレームレート、ビットレートの設定
+
+フレームレートの設定は```Openrec.setFrameRate(xxxxx)```メソッドにより行います。<BR>
+設定されたフレームレートを上限の目安に録画を行いますが、実際に録画されるフレームレートは端末やゲームに依存します。<BR>
+デフォルト値は 30 FPS になります。さらに下記のメソッドを使用することによって、より低い フレームレート を指定することができます。(xxxxxは任意の数値)
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|void Openrec.setFrameRate(int frameRate)|任意のフレームレートに設定する。|**frameRate** - 任意の数値|なし|
+<BR>
+ビットレートの設定は```Openrec.setBitRate(xxxxx)```メソッドにより行います。<BR>
+録画された動画はデフォルトで2.5Mbpsになります。さらに下記のメソッドを使用することによって、より低い ビットレート を指定することができます。(xxxxxは任意の数値)<BR>
+オーディオのビットレートは176kbpsで固定です。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+| void Openrec.setBitRate(int bitRate)|任意のビットレートに設定する。|**bitRate** - 任意の数値|なし|
+
+
+<a name="1.3"></a>
+
+### 動画のプレビューとシェア
 
 `showVideoView()`メソッドにより、直近に録画した動画をプレビューしシェアするためのUIを表示します。  
 
@@ -127,9 +198,9 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man013.png" width="600">
 
-<a name="1.3"></a>
+<a name="1.4"></a>
 
-###コミュニティUI
+### コミュニティUI
 
 上述の「動画を投稿する」ボタンを押すと表示されるポップアップ内の「動画を見る」ボタンを押すか、```showHomePage()```メソッドを実行すると、コミュニティUI画面に遷移します。コミュニティUIでは、ユーザーがこれまでに投稿した動画を管理できたり、他のユーザーがシェアした動画を閲覧したりすることができます。
 
@@ -148,13 +219,13 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <a name="2"></a>
 
-##メタ情報の設定
+## メタ情報の設定
 
 OPENREC SDKでは録画した動画に様々なメタ情報を付与することができます。
 
 <a name="2.1"></a>
 
-###動画タイトルの設定
+### 動画タイトルの設定
 
 録画した動画にタイトルを設定します。このメソッドは```showVideoView()```メソッドを実行するまでに設定してください。動画タイトルには、録画時のステージ名や難易度、スコアなどの情報を付与することを推奨しています。なお、この動画タイトルは動画のシェア前にユーザーが編集することが可能です。
 
@@ -164,7 +235,7 @@ OPENREC SDKでは録画した動画に様々なメタ情報を付与すること
 
 <a name="2.2"></a>
 
-###ニックネームの設定
+### ニックネームの設定
 
 OPENREC SDK内のコミュニティで使用するニックネームを設定します。設定したニックネームはシェアした動画の投稿者に表示されたり、動画にコメントした時などに表示されます。このメソッドに設定する文字列は、ゲーム内で表示しているプレイヤーのニックネームを推奨しています。なお、OPENRECサーバーへのニックネームの更新APIのリクエストは、```showVideoView()```メソッドまたは```showHomePage()```メソッドの実行時に送信されますので、これらのメソッドの実行前に以下のメソッドでニックネームを設定してください。
 
@@ -174,7 +245,7 @@ OPENREC SDK内のコミュニティで使用するニックネームを設定し
 
 <a name="2.3"></a>
 
-###メタタグの設定
+### メタタグの設定
 
 OPENRECのコミュニティUIの動画一覧には、動画を検索する機能があります。ユーザーが入力した検索キーワードが、以下のメソッドによって設定されたタグ情報に一致する動画を検索し、画面に表示します。
 
@@ -185,9 +256,11 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 
 <a name="2.4"></a>
 
-###プレイヤーIDの設定（version 2.8以降対応）
+### プレイヤーIDの設定
 
-ゲームのプレイヤーを識別するための一意な文字列を設定します。今後のSDKのアップデートで追加予定であるキャンペーン機能などを活用するために、設定することを推奨しております。
+ゲームのプレイヤーを識別するための一意な文字列を設定します。今後のSDKのアップデートで追加予定のキャンペーン機能などを活用するために、設定することを推奨しております。
+
+**キャンペーン機能について:**動画投稿キャンペーンによってユーザーにインセンティブを付与できるようにする機能です。OPENRECのコールバックAPIからゲームアプリ側のサーバーに対して通知を行う際、設定されたプレイヤーIDと一緒に通知されます。
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
@@ -195,7 +268,7 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 
 <a name="2.5"></a>
 
-###メタデータの設定（version 2.8以降対応）
+### メタデータの設定
 
 以下のメソッドで、動画に紐づく様々なメタデータを設定することが可能です。メタデータを設定することにより、後述する[フィルタリングによる動画一覧表示](#2.6)で、ユーザーに対して適切な動画を表示することが可能となります。なお、引数に設定できるString文字列は160文字までとなります。
 
@@ -219,7 +292,7 @@ Openrec.setMetadata("StageScore", "12345", 12345);
 
 ```
 
-####[注意]メタデータがリセットされるタイミングについて
+#### [注意]メタデータがリセットされるタイミングについて
 
 これらのメソッドで設定したメタデータと動画との紐付けは、`showVideoView()`メソッドで表示した動画投稿画面でユーザーが動画の投稿ボタンを押した時に行われます。そのため、ユーザーが動画の投稿を行わずに再度動画を録画するケースを考慮し、設定したメタデータのリセットを以下の2箇所のタイミングで行っています。
 
@@ -230,7 +303,7 @@ Openrec.setMetadata("StageScore", "12345", 12345);
 
 <a name="2.6"></a>
 
-###フィルタリングした動画一覧の表示（version 2.8以降対応）
+### フィルタリングした動画一覧の表示
 
 [メタデータの設定](#2.5)メソッドで動画に設定したメタデータに一致する動画を検索し、画面に表示することが可能です。
 
@@ -271,7 +344,7 @@ Openrec.showVideoWithFilter(condition);
 
 <a name="3"></a>
 
-##イベント
+## イベント
 
 OPENREC SDKでは以下のリスナーによるコールバックを提供しています。
 
@@ -284,17 +357,17 @@ OPENREC SDKでは以下のリスナーによるコールバックを提供して
 |recxFaceCameraSettingShown|カメラ設定UIを開いた時に通知されます。|
 |recxFaceCameraSettingHidden|カメラ設定UIを閉じた時に通知されます。|
 
-コールバックの活用方法の一つとして、OPENRECのUIを開いた際にゲームのサウンドを停止する処理を```recxShown```コールバックメソッド内で行い、OPENRECのUIを閉じた時にゲームのサウンドを再開する処理を```recxHidden```コールバックメソッド内で行うとよいでしょう。以下が実装例となります。   
+コールバックの活用方法の一つとして、OPENRECのUIを開いた際にゲームのサウンドを停止する処理を```recxShown```コールバックメソッド内で行い、OPENRECのUIを閉じた時にゲームのサウンドを再開する処理を```recxHidden```コールバックメソッド内で行うとよいでしょう。以下が実装例となります。
 
 ```Java
 Openrec.setRecxListener(new RecxListener() {
-	
+
 	@Override
 	public void recxShown() {
 		Log.i("openrec", "------------recxShown--------------");
 		// ゲームのサウンドを停止
 	}
-	
+
 	@Override
 	public void recxHidden() {
 		Log.i("openrec", "-------------recxHidden--------------");
@@ -307,9 +380,9 @@ Openrec.setRecxListener(new RecxListener() {
 
 |コールバックされるメソッド|内容|
 |---|---|
-|onVideoWillUpload(String videoId, VideoType videoType)|**\<version2.8以降対応\>**<br/>動画のアップロード処理の開始時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**videoType** - どのサービスにアップロードしているかを示します。|
-|onVideoUploadProgressed(String videoId, VideoType videoType, float progress)|**\<version2.8以降対応\>**<br/>動画のアップロード処理の進捗状況が通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**videoType** - どのサービスにアップロードしているかを示します。<br/>**progress** - 動画のアップロードの進捗率を示します。型は```float```であり、値の範囲は0〜1です。|
-|onVideoFinishedUploading(String videoId, VideoType videoType, boolean success)|**\<version2.8以降対応\>**<br/>動画のアップロード処理の終了時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**videoType** - どのサービスにアップロードしているかを示します。型は```VideoType```enumです。<br/>**success** - 動画のアップロード処理が成功したかどうかを示します。|
+|onVideoWillUpload(String videoId, VideoType videoType)|動画のアップロード処理の開始時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**videoType** - どのサービスにアップロードしているかを示します。|
+|onVideoUploadProgressed(String videoId, VideoType videoType, float progress)|動画のアップロード処理の進捗状況が通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**videoType** - どのサービスにアップロードしているかを示します。<br/>**progress** - 動画のアップロードの進捗率を示します。型は```float```であり、値の範囲は0〜1です。|
+|onVideoFinishedUploading(String videoId, VideoType videoType, boolean success)|動画のアップロード処理の終了時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**videoType** - どのサービスにアップロードしているかを示します。型は```VideoType```enumです。<br/>**success** - 動画のアップロード処理が成功したかどうかを示します。|
 
 * ```VideoType```は動画のアップロード対象のサービスを示すenumです。各enum値の説明は以下の通りです。
 
@@ -340,13 +413,13 @@ Openrec.setVideoUploadListener(new VideoUploadProgressListener() {
 
 <a name="4"></a>
 
-##シェア先の設定	
+## シェア先の設定
 
 OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。Facebook、Twitter、Youtube、ニコニコ動画へのシェアに対応しています。一部のSNSについてはシェアの機能を有効にするために、以下に記す設定が必要となります。
 
 <a name="4.1"></a>
 
-###Youtube
+### Youtube
 
 Androidアプリで録画した動画をYoutubeにシェアする場合、以下の設定が必要となります。
 
@@ -366,9 +439,18 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 5. 「新しいクライアントIDを作成」ボタンを選択します。
 6. 事前準備1,2を元に、項目を埋めます。
 
+**Google Play Servicesの導入**
+
+すでにゲームアプリでGoogle Play Servicesを導入している場合、手順3のみ実施してください。
+
+1. [Google Play Services](https://s3-ap-northeast-1.amazonaws.com/openrec-sdk/google_play_services/6.5.87/play-services-base-6.5.87.zip)をダウンロードします。
+2. 解凍したファイルの中の`play-services-base`プロジェクトをEclipseでゲームアプリのワークスペースにインポートします。
+3. `OPENREC-UI-Library`プロジェクトの`Project -> Properties -> Android -> Add`で表示される画面から、`play-services-base`プロジェクトを選択し、OKボタンを押してください。  
+すでにGoogle Play Servicesを導入済みの場合は、ゲームアプリで使用しているGoogle Play Servicesプロジェクトを代わりに選択してください。
+
 <a name="4.2"></a>
 
-###ニコニコ動画
+### ニコニコ動画
 
 ニコニコ動画にシェアするためには「ニコニコOAuthシステムのクライアントID」が必要となります。株式会社ドワンゴ様がご提供している[ニコニコスマホSDKのご案内ページ](http://info.nicovideo.jp/sdk/)の「3.ニコニコOAuthシステム クライアントIDの作成」より発行手続きをお願い致します。その際、登録フォーム中の「利用するSDKサービス」に「他社SDK」を、「利用SDK」に「OPENREC SDK」をご選択ください。発行されたクライアントIDとクライアントシークレットを```setNiconicoInfo(string, string, string)```メソッドに設定してください。  
 
@@ -380,7 +462,8 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 
 <a name="5"></a>
 
-##サポートチェック	
+## サポートチェック
+
 実行中のデバイス・OSのバージョンが、OPENREC SDKの動作をサポートしている環境かどうかを確認することができます。  
 以下のメソッドにより、実行中のデバイスとOSのバージョンがOPENREC SDKをサポートしているかを確認できます。戻り値に応じて、OPENREC SDKの機能を有効にするかを判断してください。
 

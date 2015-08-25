@@ -57,10 +57,14 @@ OPENRECデベロッパーサイトにログイン後、左メニューの「対�
 次に、`Scripts/OpenRec/OpenRecTest.cs`の中の以下のメソッドの引数と、[開発者用アカウントの作成](#1)で取得したSDK Keyに書き換えてください。  
 
 ```c#
-controller.setDeveloperKey("xxxxxxxxxxxxxxxxx");
+controller.SetDeveloperKey("xxxxxxxxxxxxxxxxx");
 ```
 
-**[注意]** SDK Keyには**公開用**と**非公開用**の2種類があります。動作テスト時には非公開用のSDK Keyを使用してください。市場にリリースする際には公開用のSDK Keyを使用してください。非公開用のSDK Keyを使用してOPENRECサーバーにアップロードされた動画は、公開用のSDK Keyを使用したアプリ上に表示されることはありません。
+###注意点
+* SDK Keyには**公開用**と**非公開用**の2種類があります。動作テスト時には非公開用のSDK Keyを使用してください。市場にリリースする際には公開用のSDK Keyを使用してください。非公開用のSDK Keyを使用してOPENRECサーバーにアップロードされた動画は、公開用のSDK Keyを使用したアプリ上に表示されることはありません。
+
+* 非公開用のSDK Keyを利用する場合は、App Store申請時に設定するBundle Identiferとは別のものを設定してアプリの動作確認を行うようにしてください。
+
 
 <a name="6"></a>
 
