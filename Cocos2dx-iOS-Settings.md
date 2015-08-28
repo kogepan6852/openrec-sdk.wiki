@@ -52,38 +52,6 @@ void OPENREC_showVideoView();
 <a name="1.1"></a>
 
 ###動画の録画
-
-ゲームプレイの録画は```OPENREC_startRecording```メソッドによって開始します。  
-
-|メソッド|内容|パラメータ|戻り値|
-|---|---|---|---|
-|void OPENREC_startRecording(bool needRecordAudio,bool needFaceCamera, RECXCameraStatusViewPosition cameraViewPosition,bool needRecordStatus, RECXCameraStatusViewPosition statusViewPosition)|ゲームの録画処理を開始する。|1. **needRecordAudio** - `true`: ゲーム画面とゲーム音声を録画する。 `false`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **needFaceCamera** - `true`: ゲームプレイ中に自画撮り録画を行う。 `false`: 自画撮り録画を行わない。<br/>3. **cameraViewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **needRecordStatus** - `YES`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **statusViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
-
-OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
-
-<img src="https://github.com/openrec/openrec-sdk/wiki/images/man014.png" width="600">
-
-`OPENREC_startRecording`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
-2番目の引数を```true```にすることで自画撮り機能を有効にします。  
-3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。以下の8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
-
-|RECXCameraStatusViewPosition|内容|
-|---|---|
-|RECXCameraStatusViewPositionLeftTop|左上|
-|RECXCameraStatusViewPositionRightTop|右上|
-|RECXCameraStatusViewPositionLeftBottom|左下|
-|RECXCameraStatusViewPositionRightBottom|右下|
-|RECXCameraStatusViewPositionTopCenter|中央上|
-|RECXCameraStatusViewPositionBottomCenter|中央下|
-|RECXCameraStatusViewPositionLeftCenter|左中央|
-|RECXCameraStatusViewPositionRightCenter|右中央|
-
-`OPENREC_startRecording()`メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
-の赤く点滅するアイコンを制御するものとなります。4番目の引数を```true```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXCameraStatusViewPosition```となります。  
-
-####動画の録画（version 2.9以降対応）
-version 2.9から下記のメソッドでも録画ができるようになりました。
-<BR>
 下記のメソッドで設定を行うことで、ボイスのみの実況録画、自画撮り録画を選択して録画できることができます。
 <BR>
 
@@ -116,6 +84,63 @@ OPENREC_startCapture();
 OPENREC_startCapture();
 ```
 
+`OPENREC_setCameraEnabled `メソッドの1番目と2番目の引数がこの自画撮り機能を制御するものとなります。  
+2番目の引数を```true```にすることで自画撮り機能を有効にします。  
+3番目の引数は自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。以下の8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
+
+|RECXCameraStatusViewPosition|内容|
+|---|---|
+|RECXCameraStatusViewPositionLeftTop|左上|
+|RECXCameraStatusViewPositionRightTop|右上|
+|RECXCameraStatusViewPositionLeftBottom|左下|
+|RECXCameraStatusViewPositionRightBottom|右下|
+|RECXCameraStatusViewPositionTopCenter|中央上|
+|RECXCameraStatusViewPositionBottomCenter|中央下|
+|RECXCameraStatusViewPositionLeftCenter|左中央|
+|RECXCameraStatusViewPositionRightCenter|右中央|
+
+`OPENREC_setRecordStatusEnabled`メソッドの1番目と2番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
+の赤く点滅するアイコンを制御するものとなります。1番目の引数を```true```にすることでこのアイコンを表示します。2番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXCameraStatusViewPosition```となります。  
+
+
+####録画の停止
+録画の停止は```OPENREC_StopCapture()```メソッドにより行います。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|void OPENREC_StopCapture()|ゲームの録画処理を停止する。|なし|なし|
+
+**バックグラウンド移行時や他アプリケーションの割り込み時に録画を終了する処理の設定**
+
+録画中、アプリがバックグラウンドに移行した時や電話などの割り込み時には録画を終了させる必要があります。これらのタイミングで録画を自動的に終了するために、`AppController.mm`の`applicationWillResignActive:`の中で以下のメソッドを実行してください。このメソッドの機能は録画を停止する```OPENREC_stopRecording()```の動作と同様ですが、アプリがバックグラウンドに移行しても録画停止処理が続行するようにバックグラウンドタスクが起動する点が異なります。
+
+```C++
+- (void)applicationWillResignActive:(UIApplication *)application {
+  OPENREC_applicationWillResignActive();
+}
+```
+
+
+###動画の録画（version 2.8以前はこちらをご利用ください）
+
+ゲームプレイの録画は```OPENREC_startRecording```メソッドによって開始します。  
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|void OPENREC_startRecording(bool needRecordAudio,bool needFaceCamera, RECXCameraStatusViewPosition cameraViewPosition,bool needRecordStatus, RECXCameraStatusViewPosition statusViewPosition)|ゲームの録画処理を開始する。|1. **needRecordAudio** - `true`: ゲーム画面とゲーム音声を録画する。 `false`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **needFaceCamera** - `true`: ゲームプレイ中に自画撮り録画を行う。 `false`: 自画撮り録画を行わない。<br/>3. **cameraViewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **needRecordStatus** - `YES`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **statusViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
+
+OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカメラを利用して自分自身の姿を録画することができます。このドキュメントではこの機能のことを自画撮り機能と呼んでいます。  
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man014.png" width="600">
+
+`OPENREC_startRecording`メソッドの2番目と3番目の引数がこの自画撮り機能を制御するものとなります。  
+2番目の引数を```true```にすることで自画撮り機能を有効にします。  
+3番目の引数は自画撮り中のユーザー自身の姿を表示しているワイプをゲーム画面上のどこに表示するかを設定します。上記のRECXCameraStatusViewPositionから8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。
+
+`OPENREC_startRecording()`メソッドの4番目と5番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
+の赤く点滅するアイコンを制御するものとなります。4番目の引数を```true```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXCameraStatusViewPosition```となります。  
+
+
 ####録画の停止
 録画の停止は```OPENREC_stopRecording()```メソッドにより行います。
 
@@ -135,7 +160,7 @@ OPENREC_startCapture();
 
 <a name="1.2"></a>
 
-###フレームレート、ビットレートの設定(version 2.9以降対応）
+###フレームレート、ビットレートの設定
 フレームレートの設定は```OPENREC_setFrameRate(xxxxx)```メソッドにより行います。<BR>
 設定されたフレームレートを上限の目安に録画を行いますが、実際に録画されるフレームレートは端末やゲームに依存します。<BR>
 デフォルト値は 30 FPS になります。さらに下記のメソッドを使用することによって、より低い フレームレート を指定することができます。(xxxxxは任意の数値)
@@ -251,7 +276,7 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 
 <a name="2.4"></a>
 
-###プレイヤーIDの設定（version 2.8以降対応）
+###プレイヤーIDの設定
 
 ゲームのプレイヤーを識別するための一意な文字列を設定します。今後のSDKのアップデートで追加予定のキャンペーン機能などを活用するために、設定することを推奨しております。
 
@@ -263,7 +288,7 @@ OPENRECのコミュニティUIの動画一覧には、動画を検索する機�
 
 <a name="2.5"></a>
 
-###メタデータの設定（version 2.8以降対応）
+###メタデータの設定
 
 以下のメソッドで、動画に紐づく様々なメタデータを設定することが可能です。メタデータを設定することにより、後述する[フィルタリングによる動画一覧表示](#2.6)で、ユーザーに対して適切な動画を表示することが可能となります。なお、引数に設定できるchar文字列は160文字までとなります。
 
@@ -298,7 +323,7 @@ OPENREC_setMetadataWithNumericValue("StageScore", "12345", 12345);
 
 <a name="2.6"></a>
 
-###フィルタリングした動画一覧の表示（version 2.8以降対応）
+###フィルタリングした動画一覧の表示
 
 [メタデータの設定](#2.5)メソッドで動画に設定したメタデータに一致する動画を検索し、画面に表示することが可能です。
 
@@ -380,9 +405,9 @@ OPENREC SDKでは各種のコールバックメソッドを提供しています
 |- (void)recxRecordingStopped|OPENREC UIを閉じた時に通知されます。|
 |- (void)recxFaceCameraSettingShown|カメラ設定UIを開いた時に通知されます。|
 |- (void)recxFaceCameraSettingHidden:(NSNumber*)needRecordFaceCamera|カメラ設定UIを閉じた時に通知されます。**needRecordFaceCamera**の値は、カメラ設定UIで「録画のみ」を選択した場合は`@NO`、「録画+カメラ実況」を選択した場合は`@YES`となります。|
-|- (void)recxVideoWillUpload:(NSString *)videoId uploadType:(RECXUploadType)uploadType|**\<version2.8以降対応\>**<br/>動画のアップロード処理の開始時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。|
-|- (void)recxVideoUploadProgressed:(NSString *)videoID uploadType:(RECXUploadType)uploadType progress:(float)progress|**\<version2.8以降対応\>**<br/>動画のアップロード処理の進捗状況が通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。<br/>**progress** - 動画のアップロードの進捗率を示します。型は```float```であり、値の範囲は0〜1です。|
-|- (void)recxVideoFinishedUploading:(NSString *)videoID uploadType:(RECXUploadType)uploadType success:(BOOL)success|**\<version2.8以降対応\>**<br/>動画のアップロード処理の終了時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。<br/>**success** - 動画のアップロード処理が成功したかどうかを示します。型は```bool```です。|
+|- (void)recxVideoWillUpload:(NSString *)videoId uploadType:(RECXUploadType)uploadType|動画のアップロード処理の開始時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。|
+|- (void)recxVideoUploadProgressed:(NSString *)videoID uploadType:(RECXUploadType)uploadType progress:(float)progress|動画のアップロード処理の進捗状況が通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。<br/>**progress** - 動画のアップロードの進捗率を示します。型は```float```であり、値の範囲は0〜1です。|
+|- (void)recxVideoFinishedUploading:(NSString *)videoID uploadType:(RECXUploadType)uploadType success:(BOOL)success|動画のアップロード処理の終了時に通知されます。<br/>**videoId** - 動画毎に付与される一意なID<br/>**uploadType** - どのサービスにアップロードしているかを示します。型は```RECXUploadType```enumです。<br/>**success** - 動画のアップロード処理が成功したかどうかを示します。型は```bool```です。|
 
 * ```RECXUploadType```は動画のアップロード対象のサービスを示すenumです。各enum値の説明は以下の通りです。
 

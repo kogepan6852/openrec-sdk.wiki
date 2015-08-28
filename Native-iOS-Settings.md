@@ -93,7 +93,25 @@
 |RECXViewPositionRightCenter|右中央|
 
 `setRecordStatusEnabled `メソッドの1番目と2番目の引数は、ゲームプレイを録画中であることをユーザーに知らせるため
-の赤く点滅するアイコンを制御するものとなります。4番目の引数を```YES```にすることでこのアイコンを表示します。5番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXViewPosition```となります。  
+の赤く点滅するアイコンを制御するものとなります。1番目の引数を```YES```にすることでこのアイコンを表示します。2番目の引数はこのアイコンをゲーム画面上のどこに表示するかを設定します。設定できる値は上記```RECXViewPosition```となります。  
+
+
+####録画の停止
+録画の停止は```[OpenrecRecorder stopCapture]```メソッドにより行います。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|+ (void)stopCapture|ゲームの録画処理を停止する。|なし|なし|
+
+**バックグラウンド移行時や他アプリケーションの割り込み時に録画を終了する処理の設定**
+
+録画中、アプリがバックグラウンドに移行した時や電話などの割り込み時には録画を終了させる必要があります。これらのタイミングで録画を自動的に終了するために、`AppDelegate.m`の`applicationWillResignActive:`の中で以下のメソッドを実行してください。このメソッドの機能は録画を停止する```[OpenrecRecorder endCapturing]```の動作と同様ですが、アプリがバックグラウンドに移行しても録画停止処理が続行するようにバックグラウンドタスクが起動する点が異なります。
+
+```Objective-C
+- (void)applicationWillResignActive:(UIApplication *)application {
+  [OpenrecRecorder applicationWillResignActive];
+}
+```
 
 
 ###動画の録画（version 2.8以前はこちらをご利用ください）
