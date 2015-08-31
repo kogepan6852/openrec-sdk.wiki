@@ -71,23 +71,23 @@ OpenRecCaptureController controller = OpenRecCaptureController.GetInstance();
 #####ボイス実況録画
 
 ```Objective-C
-OPENREC_SetVoiceOverlayEnabled(true);
-OPENREC_StartCapture();
+controller.SetVoiceOverlayEnabled(true);
+controller.StartCapture();
 ```
 
 #####自画撮り録画
 
 ```Objective-C
-OPENREC_SetCameraEnabled(true, RECXCameraStatusViewPositionLeftTop);
-OPENREC_SetRecordStatusEnabled(true,RECXCameraStatusViewPositionRightTop);
-OPENREC_StartCapture();
+controller.SetCameraEnabled(true, RECXCaptureViewPosition.RECXCaptureViewPositionLeftTop);
+controller.SetRecordStatusEnabled(true, RECXCaptureViewPosition.RECXCaptureViewPositionRightTop);
+controller.StartCapture();
 ```
 
 #####StartCaptureのみ利用した場合のデフォルト設定
 録画中を示すアイコンが右上に表示され、ゲーム画面の録画のみとなります。<BR>ボイス実況録画、自画撮り録画機能は無効になります。
 
 ```Objective-C
-OPENREC_StartCapture();
+controller.StartCapture();
 ```
 
 
