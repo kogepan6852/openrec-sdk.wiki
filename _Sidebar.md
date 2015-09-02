@@ -22,6 +22,9 @@
 	   - [クイックスタートガイド](./Native-Android-QuickStart-Guideline)  
 	    - [機能と設定](./Native-Android-Settings)
 	     - [サンプルプロジェクト](./Native-Android-SampleProject)
+     - SDK デザインカスタマイズ
+	   - [iOS デザインカスタマイズ設定](./iOS-Design-Customize-Manual)  
+	    - [Android デザインカスタマイズ設定](./Android-Design-Customize-Manual)
 	- マーケティング ガイドライン
 	 - [組み込みデザインガイド](./Integration-Design-Guideline)
 	- よくあるご質問
