@@ -291,6 +291,23 @@ version 2.8以降のSDKをお使いの場合は追加で以下の設定を追加
     </receiver>
 ```
 
+**version 2.10以降**
+
+version 2.10以降のSDKをお使いの場合は以下の2Activityのみ、設定を変更してください。
+
+```xml
+        <activity
+            android:name="jp.co.cyberz.openrec.ui.SnsAuthActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:theme="@style/FullscreenActionBarTheme" >
+        </activity>
+        <activity
+            android:name="jp.co.cyberz.openrec.ui.ChangeProfileIconActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:theme="@style/TranslucentTheme" >
+        </activity>
+```
+
 <a name="6"></a>
 
 ## 初期化処理の実装
