@@ -37,16 +37,29 @@ void OPENREC_InitInterface_Android();
 ##### Java
 
 ```Java
-void startCapture();
-void stopCapture();
+void startRecording(boolean needRecordAudio, boolean needFaceCamera, int cameraViewPosition, boolean needRecordStatus, int statusViewPosition);
+void stopRecording();
 ```
 
 ##### C
 
 ```C
-void OPENREC_startCapture();
-void OPENREC_stopCapture();
+void OPENREC_startRecording(bool needRecordAudio, bool needFaceCamera, RECXCameraStatusViewPosition cameraViewPosition,bool needRecordStatus, RECXCameraStatusViewPosition statusViewPosition);
+void OPENREC_stopRecording();
 ```
+
+引数の意味はJava版と同一となります。3番目と5番目の引数の型`RECXViewPosition`および`RECXCameraStatusViewPosition`の定義は以下となります。
+
+|RECXViewPosition(Java)|RECXCameraStatusViewPosition(C)|内容|
+|---|---|---|
+|RECXViewPositionLeftTop|RECXCameraStatusViewPositionLeftTop|左上|
+|RECXViewPositionRightTop|RECXCameraStatusViewPositionRightTop|右上|
+|RECXViewPositionLeftBottom|RECXCameraStatusViewPositionLeftBottom|左下|
+|RECXViewPositionRightBottom|RECXCameraStatusViewPositionRightBottom|右下|
+|RECXViewPositionTopCenter|RECXCameraStatusViewPositionTopCenter|中央上|
+|RECXViewPositionBottomCenter|RECXCameraStatusViewPositionBottomCenter|中央下|
+|RECXViewPositionLeftCenter|RECXCameraStatusViewPositionLeftCenter|左中央|
+|RECXViewPositionRightCenter|RECXCameraStatusViewPositionRightCenter|右中央|
 
 OPENRECが録画中かどうかは以下のメソッドで確認できます。
 

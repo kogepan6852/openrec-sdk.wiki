@@ -1,10 +1,12 @@
-#Cocos2d-x iOS 機能と設定
+# Cocos2d-x iOS 機能と設定
 
 - [動画の録画とアップロードの基本](#1)
   - [動画の録画](#1.1)
-  - [フレームレート、ビットレートの設定](#1.2)
-  - [動画のプレビューとシェア](#1.3)
-  - [コミュニティUI](#1.4)
+  - [動画の合成設定](#1.2)
+  - [音量ボリューム設定](#1.3)
+  - [フレームレート、ビットレートの設定](#1.4)
+  - [動画のプレビューとシェア](#1.5)
+  - [コミュニティUI](#1.6)
 - [メタ情報の設定](#2)
   - [動画タイトルの設定](#2.1)
   - [ニックネームの設定](#2.2)
@@ -37,6 +39,7 @@ void OPENREC_stopRecording();
 ```C++
 void OPENREC_showVideoView();
 ```
+[OPENRECから他のSNSサービスへの連携について教えて下さい。](./FAQ#12)
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
 
@@ -61,6 +64,7 @@ void OPENREC_showVideoView();
 |void OPENREC_setVoiceOverlayEnabled(bool eanbled)|ボイス実況録画の設定をする。|**enabled**　- `true`: ボイス実況録画の設定をする。 `false`: ゲーム画面は録画するが、ボイス実況での録画をしない。<br/>|なし|
 |void OPENREC_setCameraEnabled(bool needFaceCamera, RECXCaptureViewPosition cameraViewPosition)|自画撮り録画の設定と位置の設定をする。|**needFaceCamera** - `true`: 自画撮り録画の設定をする。 `false`: ゲーム画面は録画するが、ボイス実況での録画をしない。<br/>**cameraViewPosition** - 自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。上記の** RECXCameraStatusViewPosition**から8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。<br/>|なし|
 |void OPENREC_setRecordStatusEnabled(bool needRecordStatus,RECXCaptureViewPosition statusViewPosition)|録画中を示すアイコンをゲーム画面に表示する設定と位置の設定をする。|**needRecordStatus** - `true`: 録画中を示すアイコンをゲーム画面に表示する。`false`: アイコン表示を行わない。<br/> **position** - 録画中を示すアイコンの表示位置を設定する。<br/>上記の**RECXCameraStatusViewPosition**から8種類の位置を設定できます。<br/>|なし|
+
 
 実装例としては以下となります。
 
@@ -158,7 +162,58 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 }
 ```
 
+
 <a name="1.2"></a>
+#### 動画の合成設定
+下記のインターフェースを利用してゲームの録画と自画撮り録画の合成設定を行えます。<BR>
+ゲームと自画撮りの動画を1つの動画ファイルとして合成する際は[音量ボリューム設定](#1.3)のインターフェースを用いることで、自画撮りとゲーム音量のボリュームを調整することができます。<BR>
+合成した場合、コミュニティページからの動画再生画面にてワイプを任意の位置に動かすことができなくなりますのでご注意ください。
+
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|void OPENREC_SetCompositeMode(RECXCompositeVideoMode compositeVideoMode)|ゲームの録画と自画撮り録画の合成設定をする。|ゲームの録画と自画撮り録画の合成設定をする。|ゲームの録画と自画撮り録画の合成設定を行えます。下記の**RECXCompositeVideoMode**を設定できます。|なし|
+
+**RECXCompositeVideoMode**の内容は下記の通りです。
+
+| RECXCompositeVideoMode |内容|
+|---|---|
+| RECXCompositeVideoModeRecordVideoAndFaceCamera |ゲームと自画撮りの動画が別々の動画ファイルとして生成します。|
+| RECXCompositeVideoModeClientSynthesisVideoAndFaceCamera |ゲームと自画撮りの動画が1つの動画ファイルとして生成します。|
+
+
+実装例としては以下となります。
+
+#####自画撮り録画（録画合成設定あり） 
+```Objective-C
+OPENREC_setCameraEnabled(true, RECXCameraStatusViewPositionLeftTop);
+OPENREC_setRecordStatusEnabled(true,RECXCameraStatusViewPositionRightTop);
+OPENREC_SetCompositeMode(RECXCompositeVideoModeClientSynthesisVideoAndFaceCamera);
+OPENREC_startCapture();
+```
+
+<a name="1.3"></a>
+#### 音量ボリューム設定
+[動画の合成設定](#1.2)でRECXCompositeVideoModeを**RECXCompositeVideoModeClientSynthesisVideoAndFaceCamera**に設定している場合、下記のインターフェースを利用して自画取り、ゲームの音量ボリューム設定を行えます。<BR>
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|void OPENREC_SetFaceCameraVolume(float volume)|自画撮りの音量ボリューム調整設定をする。(デフォルト値:1 最大値:2)|**volume** - 自画撮りのデフォルトの音量に対してボリュームの倍率設定をすることができます。|なし|
+|void OPENREC_SetGameVolume(float volume)|ゲームの音量ボリューム調整設定をする。(デフォルト値:1 最大値:2)|**volume** - ゲームのデフォルトの音量に対してボリュームの倍率設定をすることができます。|なし|
+
+
+実装例としては以下となります。
+
+#####自画撮り録画（ゲームの音量ボリューム設定あり）
+```Objective-C
+OPENREC_setCameraEnabled(true, RECXCameraStatusViewPositionLeftTop);
+OPENREC_setRecordStatusEnabled(true,RECXCameraStatusViewPositionRightTop);
+OPENREC_SetFaceCameraVolume(1.6);
+OPENREC_SetGameVolume(0.8);
+OPENREC_startCapture();
+```
+
+<a name="1.4"></a>
 
 ###フレームレート、ビットレートの設定
 フレームレートの設定は```OPENREC_setFrameRate(xxxxx)```メソッドにより行います。<BR>
@@ -178,7 +233,7 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 | void OPENREC_setBitRate(int bitRate)|任意のビットレートに設定する。|**bitRate** - 任意の数値|なし|
 
 
-<a name="1.3"></a>
+<a name="1.5"></a>
 
 ###動画のプレビューとシェア
 
@@ -222,7 +277,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man013.png" width="600">
 
-<a name="1.4"></a>
+<a name="1.6"></a>
 
 ###コミュニティUI
 
@@ -450,7 +505,14 @@ OPENREC SDKでは各種のコールバックメソッドを提供しています
 
 ##シェア先の設定
 
-OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。Facebook、Twitter、Youtube、ニコニコ動画へのシェアに対応しています。一部のSNSについてはシェアの機能を有効にするために、以下に記す設定が必要となります。
+OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。**OPENREC.tv、Facebook、Twitter、Youtube、ニコニコ動画、LINE、WeChat**へのシェアに対応しています。<BR>
+Youtube、ニコニコ動画をシェア先にした場合は投稿した動画を端末から直接アップロードします。<BR>
+Facebook、Twitter、LINE、WeChatをシェア先にした場合は投稿した動画を再生するURLをシェアすることができます。<BR>
+また、リンクをコピーのボタンからでもリンクのシェアは可能です。<BR>
+
+[OPENRECから他のSNSサービスへの連携について教えて下さい。](./FAQ#12)
+
+一部のSNSについてはシェアの機能を有効にするために、以下に記す設定が必要となります。
 
 <a name="4.1"></a>
 

@@ -25,8 +25,8 @@
      - SDK デザインカスタマイズ
 	   - [iOS デザインカスタマイズ設定](./iOS-Design-Customize-Manual)  
 	    - [Android デザインカスタマイズ設定](./Android-Design-Customize-Manual)
+
      - iOS9
-     
 			- [iOS9の対応に関して](./iOS9)  
 
 	- マーケティング ガイドライン

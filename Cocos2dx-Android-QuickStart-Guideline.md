@@ -157,7 +157,8 @@ OPENRECのSDKの動作には以下のjarファイルが必要です。
     - android-support-v4.jar (revision 21.0.3)
     - apache-mime4j-core-0.7.2.jar
     - aspectjrt-1.8.2.jar
-    - aws-android-sdk-2.1.10.jar
+    - aws-android-sdk-core-2.2.5.jar
+    - aws-android-sdk-s3-2.2.5.jar
     - google-api-client-1.19.0.jar
     - google-api-client-android-1.19.0.jar
     - google-api-services-youtube-v3-rev125-1.19.0.jar
@@ -168,9 +169,8 @@ OPENRECのSDKの動作には以下のjarファイルが必要です。
     - gson-2.3.1.jar
     - httpcore-4.4.jar
     - httpmime-4.3.6.jar
-    - isoparser-1.0.4.2.jar
-    - library-1.0.9.jar
-    - play-services-base.jar
+    - isoparser-1.0.5.4.jar
+    - library-1.0.9.jar (Volley)
 
 
 ### AndroidManifest.xmlの変更
@@ -187,7 +187,7 @@ Activity、uses-permission、uses-feature、meta-data、service項目を追加�
         android:name="com.google.android.gms.version"
         android:value="@integer/google_play_services_version" />
 
-        <!-- activity -->
+        <!-- Applicationタグ内 -->
         <activity
             android:name="jp.co.cyberz.openrec.ui.OpenrecActivity"
             android:screenOrientation="portrait"
@@ -218,6 +218,15 @@ Activity、uses-permission、uses-feature、meta-data、service項目を追加�
             android:name="jp.co.cyberz.openrec.service.YoutubeUploadService"
             android:exported="false" >
         </service>
+        <service
+            android:name="jp.co.cyberz.openrec.service.RetryUploadService"
+            android:exported="false" >
+        </service>
+        <service
+            android:name="jp.co.cyberz.openrec.service.RetryUploadServieProc"
+            android:exported="false" >
+        </service>
+
         <activity
             android:name="jp.co.cyberz.openrec.ui.PostVideoActivity"
             android:screenOrientation="portrait"
@@ -234,7 +243,6 @@ Activity、uses-permission、uses-feature、meta-data、service項目を追加�
         </service>
         <activity
             android:name="jp.co.cyberz.openrec.ui.widget.AuthWebviewActivity"
-            android:screenOrientation="portrait"
             android:label="@string/title_activity_auth_webview"
             android:theme="@style/FullscreenActionBarTheme" >
         </activity>
@@ -249,10 +257,16 @@ Activity、uses-permission、uses-feature、meta-data、service項目を追加�
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:theme="@style/FullscreenTheme" >
         </activity>
+        <receiver android:name="jp.co.cyberz.openrec.network.NetworkStateChangeReceiver" >
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+            </intent-filter>
+        </receiver>
 
     <!-- uses-permission -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.GET_ACCOUNTS" />
@@ -267,28 +281,6 @@ Activity、uses-permission、uses-feature、meta-data、service項目を追加�
     <uses-feature
         android:name="android.hardware.camera.front"
         android:required="false" />
-
-```
-
-**version 2.8以降**
-
-version 2.8以降のSDKをお使いの場合は追加で以下の設定を追加してください。
-
-```xml
-    <service
-        android:name="jp.co.cyberz.openrec.service.RetryUploadService"
-        android:exported="false" >
-    </service>
-    <service
-        android:name="jp.co.cyberz.openrec.service.RetryUploadServieProc"
-        android:exported="false" >
-    </service>
-
-    <receiver android:name="jp.co.cyberz.openrec.network.NetworkStateChangeReceiver" >
-        <intent-filter>
-            <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
-        </intent-filter>
-    </receiver>
 ```
 
 <a name="6"></a>
@@ -311,8 +303,10 @@ import jp.co.cyberz.openrec.Openrec;
 
 * onCreate()の追加
 
-`Openrec.initKey`のパラメータには[開発者用アカウントの作成](#1)で取得したSDK Keyを設定してください。
+SDK Keyには**公開用**と**非公開用**の2種類があります。本マニュアルでは公開用のSDK Keyを**リリースキー**、非公開用のSDK Keyは**デバッグキー**とします。<BR>
 
+`Openrec.setSDKKey`のパラメータには[開発者用アカウントの作成](#1)で取得したSDK Keyを設定してください。<BR>
+第一引数に**リリースキー**、第二引数に**デバッグキー**を設定してください。
 
 ```Java
     protected void onCreate(Bundle savedInstanceState){
@@ -322,11 +316,34 @@ import jp.co.cyberz.openrec.Openrec;
 
 		//Openrecの初期化
 		Openrec.initActivity(this);
-		Openrec.initKey("取得したSDK Key");	//取得したSDK Keyを設定します
-
+		Openrec.setSDKKey("************************","************************");	//取得したSDK Keyを設定します
 ```
 
-**[注意]** SDK Keyには**公開用**と**非公開用**の2種類があります。動作テスト時には非公開用のSDK Keyを使用してください。市場にリリースする際には公開用のSDK Keyを使用してください。非公開用のSDK Keyを使用してOPENRECサーバーにアップロードされた動画は、公開用のSDK Keyを使用したアプリ上に表示されることはありません。
+* 公開、非公開の設定
+
+下記のメソッドを用いることで、SDKの公開、非公開設定を行うことができます。<BR>
+設定しない場合はデフォルトで**公開設定**になります。
+
+**非公開設定時**<BR> SetDebugがtrueの場合は非公開設定になっております。
+この際、Youtubeとニコニコへの投稿は非公開の設定で投稿されます。
+
+```Java
+Openrec.setDebug(true);
+```
+
+**公開設定時**<BR> SetDebugがfalseの場合は公開設定になっております。
+この際、Youtubeとニコニコへの投稿は公開の設定で投稿されます。<BR>
+※アプリ申請時は公開設定にして申請を行ってください。
+
+```Java
+Openrec.setDebug(false);
+```
+
+
+**注意点**<BR>
+
+* アプリをリリースする際は、setDebugを**false**にするか、コード上からsetDebugを**呼び出さない**ようにして公開設定にしてください。
+* デバッグキーを使用してOPENRECサーバーにアップロードされた動画は、リリースキーを使用したアプリ上に表示されることはありません。
 
 <a name="7"></a>
 

@@ -2,9 +2,11 @@
 
 - [動画の録画とアップロードの基本](#1)
   - [動画の録画](#1.1)
-  - [フレームレート、ビットレートの設定](#1.2)
-  - [動画のプレビューとシェア](#1.3)
-  - [コミュニティUI](#1.4)
+  - [動画の合成設定](#1.2)
+  - [音量ボリューム設定](#1.3)
+  - [フレームレート、ビットレートの設定](#1.4)
+  - [動画のプレビューとシェア](#1.5)
+  - [コミュニティUI](#1.6)
 - [メタ情報の設定](#2)
   - [動画タイトルの設定](#2.1)
   - [ニックネームの設定](#2.2)
@@ -29,8 +31,8 @@
 以下のメソッドで録画処理の開始と終了を制御することができます。  
 
 ```Java
-void startRecording(boolean needRecordAudio, boolean needFaceCamera, int cameraViewPosition, boolean needRecordStatus, int statusViewPosition);
-void stopRecording();
+void startCapture();
+void stopCapture();
 ```
 
 以下のメソッドで、直近に録画した動画をプレビューしシェアするためのUIを表示します。「動画を投稿する」ボタンを押すと動画のアップロードが開始します。
@@ -38,6 +40,7 @@ void stopRecording();
 ```Java
 void showVideoView();
 ```
+[OPENRECから他のSNSサービスへの連携について教えて下さい。](./FAQ#12)
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss004.png" width="300">
 
@@ -51,10 +54,11 @@ void showVideoView();
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|void Openrec.startCapture()|ゲームの録画処理を開始する。|なし|なし|
-|void Openrec.setVoiceOverlayEnabled(boolean eanbled)|ボイス実況録画の設定をする。|**enabled**　- `true`: ボイス実況録画の設定をする。 `false`: ゲーム画面は録画するが、ボイス実況での録画をしない。<br/>|なし|
-|void Openrec.setCameraEnabled(boolean needFaceCamera, int cameraViewPosition)|自画撮り録画の設定と位置の設定をする。|**needFaceCamera** - `true`: 自画撮り録画の設定をする。 `false`: ゲーム画面は録画するが、ボイス実況での録画をしない。<br/>**cameraViewPosition** - 自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。上記表の` cameraViewPosition`から8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。<br/>|なし|
-|void Openrec.setRecordStatusEnabled(boolean needRecordStatus, int statusViewPosition)|録画中を示すアイコンをゲーム画面に表示する設定と位置の設定をする。|**needRecordStatus** - `true`: 録画中を示すアイコンをゲーム画面に表示する。`false`: アイコン表示を行わない。<br/> **position** - 録画中を示すアイコンの表示位置を設定する。<br/>上記の**RECXCameraStatusViewPosition**から8種類の位置を設定できます。<br/>|なし|
+|void startCapture()|ゲームの録画処理を開始する。|なし|なし|
+|void setVoiceOverlayEnabled(boolean eanbled)|ボイス実況録画の設定をする。|**enabled**　- `true`: ボイス実況録画の設定をする。 `false`: ゲーム画面は録画するが、ボイス実況での録画をしない。<br/>|なし|
+|void setCameraEnabled(boolean needFaceCamera, int cameraViewPosition)|自画撮り録画の設定と位置の設定をする。|**needFaceCamera** - `true`: 自画撮り録画の設定をする。 `false`: ゲーム画面は録画するが、ボイス実況での録画をしない。<br/>**cameraViewPosition** - 自画撮り中のユーザー自身の姿を表示しているオブジェクト（以後、ワイプと称します）をゲーム画面上のどこに表示するかを設定します。上記表の` cameraViewPosition`から8種類の位置を設定できます。また、自画撮り録画中、ユーザーはワイプをドラッグして位置を調整することができます。<br/>|なし|
+|void setRecordStatusEnabled(boolean needRecordStatus, int statusViewPosition)|録画中を示すアイコンをゲーム画面に表示する設定と位置の設定をする。|**needRecordStatus** - `true`: 録画中を示すアイコンをゲーム画面に表示する。`false`: アイコン表示を行わない。<br/> **position** - 録画中を示すアイコンの表示位置を設定する。<br/>上記の**RECXCameraStatusViewPosition**から8種類の位置を設定できます。<br/>|なし|
+
 
 実装例としては以下となります。
 
@@ -112,28 +116,56 @@ Openrec.RIGHT_CENTER|右中央
 |---|---|---|---|
 |stopCapture()|ゲームの録画処理を停止する。|なし|なし|
 
-### 動画の録画（version 2.8以前はこちらをご利用ください）
-
-ゲームプレイの録画は
-
-```Java
-void startRecording(boolean needRecordAudio,　boolean needFaceCamera, int cameraViewPosition, boolean needRecordStatus, int statusViewPosition);
-```
-によって開始します。  
-
-|メソッド|内容|パラメータ|戻り値|
-|---|---|---|---|
-|startRecording(boolean needRecordAudio,　boolean needFaceCamera, int cameraViewPosition, boolean needRecordStatus, int statusViewPosition)|ゲームの録画処理を開始する。|1. **needRecordAudio** - `true`: ゲーム画面とゲーム音声を録画する。 `false`: ゲーム画面は録画するが、ゲーム音声は録画しない。<br/>2. **needFaceCamera** - `true`: ゲームプレイ中に自画撮り録画を行う。 `false`: 自画撮り録画を行わない。<br/>3. **cameraViewPosition** - プレイ中の自画撮り録画を行う場合の自画撮りワイプの初期表示位置を設定する。<br/>4. **needRecordStatus** - `true`: 録画中を示すアイコンをゲーム画面に表示する。<br/>5. **statusViewPosition** - 録画中を示すアイコンの表示位置を設定する。|なし|
-
-#### 録画の停止
-
-録画の停止は```stopRecording()```メソッドにより行います。
-
-|メソッド|内容|パラメータ|戻り値|
-|---|---|---|---|
-|stopRecording()|ゲームの録画処理を停止する。|なし|なし|
-
 <a name="1.2"></a>
+#### 動画の合成設定
+下記のインターフェースを利用してゲームの録画と自画撮り録画の合成設定を行えます。<BR>
+ゲームと自画撮りの動画を1つの動画ファイルとして合成する際は[音量ボリューム設定](#1.3)のインターフェースを用いることで、自画撮りとゲーム音量のボリュームを調整することができます。<BR>
+合成した場合、コミュニティページからの動画再生画面にてワイプを任意の位置に動かすことができなくなりますのでご注意ください。
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|void setCompositeMode(RECXCompositeVideoMode compositeVideoMode)|ゲームの録画と自画撮り録画の合成設定をする。|ゲームの録画と自画撮り録画の合成設定を行えます。下記の**RECXCompositeVideoMode**を設定できます。|なし|
+
+**RECXCompositeVideoMode**の内容は下記の通りです。
+
+| RECXCompositeVideoMode |内容|
+|---|---|
+| RECXCompositeVideoModeRecordVideoAndFaceCamera |ゲームと自画撮りの動画が別々の動画ファイルとして生成します。|
+| RECXCompositeVideoModeClientSynthesisVideoAndFaceCamera |ゲームと自画撮りの動画が1つの動画ファイルとして生成します。|
+
+実装例としては以下となります。
+
+#####自画撮り録画（録画合成設定あり）
+```Java
+Openrec.setCameraEnabled(true, Openrec.LEFT_TOP);
+Openrec.setRecordStatusEnabled(true, Openrec.RIGHT_TOP);
+Openrec.setCompositeMode(RECXCompositeVideoModeClientSynthesisVideoAndFaceCamera);
+Openrec.startCapture();
+```
+
+
+<a name="1.3"></a>
+#### 音量ボリューム設定
+[動画の合成設定](#1.2)でRECXCompositeVideoModeを**RECXCompositeVideoModeClientSynthesisVideoAndFaceCamera**に設定している場合、下記のインターフェースを利用して自画取り、ゲームの音量ボリューム設定を行えます。<BR>
+
+|メソッド|内容|パラメータ|戻り値|
+|---|---|---|---|
+|void setFaceCameraVolume(float volume)|自画撮りの音量ボリューム調整設定をする。(デフォルト値:1 最大値:2)|**volume** - 自画撮りのデフォルトの音量に対してボリュームの倍率設定をすることができます。|なし|
+|void setGameVolume(float volume)|ゲームの音量ボリューム調整設定をする。(デフォルト値:1 最大値:2)|**volume** - ゲームのデフォルトの音量に対してボリュームの倍率設定をすることができます。|なし|
+
+
+実装例としては以下となります。
+
+#####自画撮り録画（ゲームの音量ボリューム設定あり）
+```Java
+Openrec.setCameraEnabled(true, Openrec.LEFT_TOP);
+Openrec.setRecordStatusEnabled(true, Openrec.RIGHT_TOP);
+Openrec.setFaceCameraVolume(1.6);
+Openrec.setGameVolume(0.8);
+Openrec.startCapture();
+```
+
+<a name="1.4"></a>
 
 ### フレームレート、ビットレートの設定
 
@@ -143,7 +175,7 @@ void startRecording(boolean needRecordAudio,　boolean needFaceCamera, int camer
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|void Openrec.setFrameRate(int frameRate)|任意のフレームレートに設定する。|**frameRate** - 任意の数値|なし|
+|void setFrameRate(int frameRate)|任意のフレームレートに設定する。|**frameRate** - 任意の数値|なし|
 <BR>
 ビットレートの設定は```Openrec.setBitRate(xxxxx)```メソッドにより行います。<BR>
 録画された動画はデフォルトで2.5Mbpsになります。さらに下記のメソッドを使用することによって、より低い ビットレート を指定することができます。(xxxxxは任意の数値)<BR>
@@ -151,10 +183,10 @@ void startRecording(boolean needRecordAudio,　boolean needFaceCamera, int camer
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-| void Openrec.setBitRate(int bitRate)|任意のビットレートに設定する。|**bitRate** - 任意の数値|なし|
+| void setBitRate(int bitRate)|任意のビットレートに設定する。|**bitRate** - 任意の数値|なし|
 
 
-<a name="1.3"></a>
+<a name="1.5"></a>
 
 ### 動画のプレビューとシェア
 
@@ -198,7 +230,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man013.png" width="600">
 
-<a name="1.4"></a>
+<a name="1.6"></a>
 
 ### コミュニティUI
 
@@ -415,7 +447,14 @@ Openrec.setVideoUploadListener(new VideoUploadProgressListener() {
 
 ## シェア先の設定
 
-OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。Facebook、Twitter、Youtube、ニコニコ動画へのシェアに対応しています。一部のSNSについてはシェアの機能を有効にするために、以下に記す設定が必要となります。
+OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。**OPENREC.tv、Facebook、Twitter、Youtube、ニコニコ動画、LINE、WeChat**へのシェアに対応しています。<BR>
+Youtube、ニコニコ動画をシェア先にした場合は投稿した動画を端末から直接アップロードします。<BR>
+Facebook、Twitter、LINE、WeChatをシェア先にした場合は投稿した動画を再生するURLをシェアすることができます。<BR>
+また、リンクをコピーのボタンからでもリンクのシェアは可能です。<BR>
+
+[OPENRECから他のSNSサービスへの連携について教えて下さい。](./FAQ#12)
+
+一部のSNSについてはシェアの機能を有効にするために、以下に記す設定が必要となります。
 
 <a name="4.1"></a>
 
