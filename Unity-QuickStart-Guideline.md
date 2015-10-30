@@ -209,3 +209,10 @@ AndroidManifest.xmlの中に以下の記述がある場合、`Assets -> Plugins 
 * [機能と設定](Unity-Settings): OPENREC SDKに用意された各機能の説明と実装方法について解説しています。
 
 * [組み込みデザインガイド](Integration-Design-Guideline): ゲーム内でユーザーに録画を行いシェアをしてもらうためのベストプラクティスについて解説しています。
+
+<a name="7"></a>
+
+## Unity5ビルド設定
+Unity5 IDE上部のメニューから、`[Edit]-[Project Settings]-[Audio]`を選択し、[System Sample Rate]に**44100**を設定して下さい。
+
+<img src="https://github.com/openrec/openrec-sdk/wiki/images/man052.png" width="300">
