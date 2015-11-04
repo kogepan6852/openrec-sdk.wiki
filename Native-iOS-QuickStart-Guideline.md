@@ -130,31 +130,6 @@ SDK Keyには**公開用**と**非公開用**の2種類があります。本マ�
 
 
 
-**ゲームが横画面のみ対応している場合の実装**
-
-OPENREC SDKの画面の一部は縦画面のため、ゲームが横画面のみ対応している場合、OPENREC SDKの画面を正しく表示できない場合があります。そのため、以下の実装を追加してください。
-
-* AppDelegate.m に以下の実装を追加
-
-```Objective-C
-// 縦画面と横画面にゲームを対応
-- (NSUInteger)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window {
-    return (1 << UIInterfaceOrientationPortrait) | (1 << UIInterfaceOrientationLandscapeRight) | (1 << UIInterfaceOrientationLandscapeLeft);
-}
-```
-
-* ゲーム画面の中で横画面で表示したいControllerに以下の実装を追加
-
-```Objective-C
-- (NSUInteger) supportedInterfaceOrientations{
-    /*
-    ゲームがLandscapeRightのみ対応している場合は、戻り値にUIInterfaceOrientationMaskLandscapeRightを指定し、
-    ゲームがLandscapeLeftのみ対応している場合は、戻り値にUIInterfaceOrientationMaskLandscapeLeftを指定。
-    */
-    return UIInterfaceOrientationMaskLandscape;
-}
-```
-
 <a name="5"></a>
 
 ## 録画処理の実装
