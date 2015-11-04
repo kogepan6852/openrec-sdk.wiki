@@ -1,23 +1,23 @@
 #Unity(iOS + Android) 機能と設定
 
 - [動画の録画とアップロードの基本](#1)
-  - [動画の録画](#1.1)
-  - [動画の合成設定](#1.2)
-  - [音量ボリューム設定](#1.3)
-  - [フレームレート、ビットレートの設定](#1.4)
-  - [動画のプレビューとシェア](#1.5)
-  - [コミュニティUI](#1.6)
+- [動画の録画](#1.1)
+- [動画の合成設定](#1.2)
+- [音量ボリューム設定](#1.3)
+- [フレームレート、ビットレートの設定](#1.4)
+- [動画のプレビューとシェア](#1.5)
+- [コミュニティUI](#1.6)
 - [メタ情報の設定](#2)
-  - [動画タイトルの設定](#2.1)
-  - [ニックネームの設定](#2.2)
-  - [メタタグの設定](#2.3)
-  - [プレイヤーIDの設定](#2.4)
-  - [メタデータの設定](#2.5)
-  - [フィルタリングした動画一覧の表示](#2.6)
+- [動画タイトルの設定](#2.1)
+- [ニックネームの設定](#2.2)
+- [メタタグの設定](#2.3)
+- [プレイヤーIDの設定](#2.4)
+- [メタデータの設定](#2.5)
+- [フィルタリングした動画一覧の表示](#2.6)
 - [イベント](#3)
 - [シェア先の設定](#4)
-  - [Youtube](#4.1)
-  - [ニコニコ動画](#4.2)
+- [YouTube](#4.1)
+- [ニコニコ動画](#4.2)
 - [サポートチェック](#5)
 
 このドキュメントでは、OPENREC SDKの導入に必要な作業について説明しています。  
@@ -153,10 +153,11 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 
 **RECXCompositeVideoMode**の内容は下記の通りです。
 
-| RECXCompositeVideoMode |内容|
-|---|---|
-| RECXCompositeVideoModeRecordVideoAndFaceCamera |ゲームと自画撮りの動画が別々の動画ファイルとして生成します。|
-| RECXCompositeVideoModeClientSynthesisVideoAndFaceCamera |ゲームと自画撮りの動画が1つの動画ファイルとして生成します。|
+| RECXCompositeVideoMode |内容|メリット|デメリット|
+|---|---|---|---|
+| RECXCompositeVideoMode<BR>RecordVideoAndFaceCamera |ゲームと自画撮りの動画が別々の動画ファイルとして生成します。|・動画編集画面でのワイプ/ボイスの撮り直しが可能　| ・音量ボリューム設定ができない<BR>・SNSシェア(Youtube,ニコニコ動画)をした際に、自画撮りが表示されない|
+| RECXCompositeVideoMode<BR>ClientSynthesisVideo<BR>AndFaceCamera |ゲームと自画撮りの動画が1つの動画ファイルとして生成します。|・録画時のワイプの移動が動画再生時に反映する<BR>・音量ボリューム設定が可能(自画撮り/ゲーム)<BR>・SNSシェア(Youtube,ニコニコ動画)をした際に、自画撮りが表示される|・動画編集画面でのワイプ/ボイスの編集ができない<BR>・録画しながら合成するため、低スペック端末ではゲームの処理が遅くなる |
+初期設定では、RECXSynthesisVideoModeRecordVideoAndFaceCamera(ゲームと自画撮りが別々のファイルとして生成する)仕様になっております。また初期設定を実装頂くことを推奨しております。
 
 実装例としては以下となります。
 
@@ -227,8 +228,8 @@ controller.StartCapture();
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
 
 動画をシェアする前にこの画面で動画のタイトルやコメントをユーザーが編集することができます。  
-Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それぞれの認証画面が表示されます。
-画面右下の「動画を投稿する」ボタンを押すことで動画がOPENRECサーバーにアップロードされます。FacebookとTwitterの場合は、アップロード完了後にシェアされます。Youtubeとニコニコ動画の場合は、OPENRECサーバーへのアップロード完了後に逐次アップロードが開始されます。
+Facebook、Twitter、YouTube、ニコニコ動画ボタンを押すと、それぞれの認証画面が表示されます。
+画面右下の「動画を投稿する」ボタンを押すことで動画がOPENRECサーバーにアップロードされます。FacebookとTwitterの場合は、アップロード完了後にシェアされます。YouTubeとニコニコ動画の場合は、OPENRECサーバーへのアップロード完了後に逐次アップロードが開始されます。
 
 以下の画面では、録画した動画をシェアする前にユーザーがプレビューすることができます。上記の画面のサムネイル部分をタップすることでこの画面に遷移することができます。この画面では動画のトリムや、自画撮り録画を撮り直すことが可能です。
 
@@ -243,7 +244,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 |ShowFaceCameraSetting()|ゲームプレイ中に自画撮りワイプ付き録画を行うかどうかを選択できるダイアログを表示する。|なし|なし|
 |ShowVideoView()|直近に録画したゲーム動画のプレビューおよび編集を行い、動画のシェアを行うためのUIをモーダル表示する。|なし|なし|
 
-以下はFacebook、Twitter、Youtube、ニコニコ動画にシェアした時の例となります。  
+以下はFacebook、Twitter、YouTube、ニコニコ動画にシェアした時の例となります。  
 下記スクリーンショット中の「動画コメント」には、ユーザーが動画をシェアする際に入力したコメントが設定されます。「動画タイトル」には、[後述](#2.1)の```SetMetaInfo(string)```で設定した動画タイトルが設定されます。「ゲームタイトル」には、[OPENREC Developerサイト](http://openrec.jp/developer/top)で登録したゲームタイトル名が設定されます。
 
 * Facebook
@@ -254,7 +255,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man011.png" width="600">
 
-* Youtube
+* YouTube
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man012.png" width="600">
 
@@ -398,9 +399,9 @@ Dictionary<string ,System.Object
 filterDic.Add("StageLevel", "2");
 // ステージでスコア10000以上20000以下を出した動画、
 filterDic.Add("StageScore", new Dictionary<string, int>{
-							{OpenRecConstants.OPENREC_MIN, 10000},
-							{OpenRecConstants.OPENREC_MAX, 20000}
-							});
+{OpenRecConstants.OPENREC_MIN, 10000},
+{OpenRecConstants.OPENREC_MAX, 20000}
+});
 
 // フィルタ情報を元に動画一覧を表示する。
 controller.ShowVideoWithFilter(filterDic);
@@ -428,68 +429,68 @@ OPENREC SDKでは以下のイベントを提供しています。
 |RECXVideoType|内容|
 |---|---|
 |RECXVideoTypeOPENREC|OPENREC|
-|RECXVideoTypeYoutube|Youtube|
+|RECXVideoTypeYoutube|YouTube|
 |RECXVideoTypeNiconico|ニコニコ動画|
 
 イベントの活用方法の一つとして、OPENRECのUIを開いた際にゲームのサウンドを停止する処理を```OnRecxUIShown```イベント内で行い、OPENRECのUIを閉じた時にゲームのサウンドを再開する処理を```OnRecxUIHidden```イベント内で行うとよいでしょう。以下が実装例となります。
 
 ```C#
 public class OpenRecTest : MonoBehaviour {
-  OpenRecCaptureController controller;
+OpenRecCaptureController controller;
 
-  void Awake() {
-    if (OpenRecCaptureController.GetInstance () != null) {
-      controller = OpenRecCaptureController.GetInstance();
-      controller.OnRecxUIShown += OnRecxShown;
-      controller.OnRecxUIHidden += OnRecxHidden;
-      controller.OnVideoWillUpload += OnVideoWillUpload;
-      controller.OnVideoUploadProgress += OnVideoUploadProgress;
-      controller.OnVideoFinishedUpload += OnVideoFinishedUpload;
-    }
-  }
+void Awake() {
+if (OpenRecCaptureController.GetInstance () != null) {
+controller = OpenRecCaptureController.GetInstance();
+controller.OnRecxUIShown += OnRecxShown;
+controller.OnRecxUIHidden += OnRecxHidden;
+controller.OnVideoWillUpload += OnVideoWillUpload;
+controller.OnVideoUploadProgress += OnVideoUploadProgress;
+controller.OnVideoFinishedUpload += OnVideoFinishedUpload;
+}
+}
 
-  void OnDestroy() {
-    controller.OnRecxUIShown -= OnRecxShown;
-    controller.OnRecxUIHidden -= OnRecxHidden;
-    controller.OnVideoWillUpload -= OnVideoWillUpload;
-    controller.OnVideoUploadProgress -= OnVideoUploadProgress;
-    controller.OnVideoFinishedUpload -= OnVideoFinishedUpload;
-  }
+void OnDestroy() {
+controller.OnRecxUIShown -= OnRecxShown;
+controller.OnRecxUIHidden -= OnRecxHidden;
+controller.OnVideoWillUpload -= OnVideoWillUpload;
+controller.OnVideoUploadProgress -= OnVideoUploadProgress;
+controller.OnVideoFinishedUpload -= OnVideoFinishedUpload;
+}
 
-  public void OnRecxShown(object sender, EventArgs args) {
-    Debug.Log("OPENREC UI shown");
-    // ゲームのサウンドを停止
-    MyGameEngine.StopBGM();
-  }
+public void OnRecxShown(object sender, EventArgs args) {
+Debug.Log("OPENREC UI shown");
+// ゲームのサウンドを停止
+MyGameEngine.StopBGM();
+}
 
-  public void OnRecxHidden(object sender, EventArgs args) {
-    Debug.Log("OPENREC UI hidden");
-    // ゲームのサウンドを再生
-    MyGameEngine.PlayBGM();
-  }
+public void OnRecxHidden(object sender, EventArgs args) {
+Debug.Log("OPENREC UI hidden");
+// ゲームのサウンドを再生
+MyGameEngine.PlayBGM();
+}
 
-  public void OnVideoWillUpload(object sender, EventArgs e) {
-    VideoWillUploadEventArgs eventArgs = (VideoWillUploadEventArgs)e;
-    string videoID = eventArgs.videoID;
-    RECXVideoType videoType = eventArgs.videoType;
-    Debug.Log("OnVideoWillUpload videoID:" + videoID + " videoType:" + videoType);
-  }
+public void OnVideoWillUpload(object sender, EventArgs e) {
+VideoWillUploadEventArgs eventArgs = (VideoWillUploadEventArgs)e;
+string videoID = eventArgs.videoID;
+RECXVideoType videoType = eventArgs.videoType;
+Debug.Log("OnVideoWillUpload videoID:" + videoID + " videoType:" + videoType);
+}
 
-  public void OnVideoUploadProgress(object sender, EventArgs e) {
-    VideoUploadProgressEventArgs eventArgs = (VideoUploadProgressEventArgs)e;
-    string videoID = eventArgs.videoID;
-    RECXVideoType videoType = eventArgs.videoType;
-    float progress = eventArgs.progress;
-    Debug.Log("OnVideoUploadProgress videoID:" + videoID + " videoType:" + videoType + " progress:" + progress);
-  }
+public void OnVideoUploadProgress(object sender, EventArgs e) {
+VideoUploadProgressEventArgs eventArgs = (VideoUploadProgressEventArgs)e;
+string videoID = eventArgs.videoID;
+RECXVideoType videoType = eventArgs.videoType;
+float progress = eventArgs.progress;
+Debug.Log("OnVideoUploadProgress videoID:" + videoID + " videoType:" + videoType + " progress:" + progress);
+}
 
-  public void OnVideoFinishedUpload(object sender, EventArgs e) {
-    VideoFinishedUploadEventArgs eventArgs = (VideoFinishedUploadEventArgs)e;
-    string videoID = eventArgs.videoID;
-    RECXVideoType videoType = eventArgs.videoType;
-    bool success = eventArgs.success;
-    Debug.Log("OnVideoFinishedUpload videoID:" + videoID + " videoType:" + videoType + " success:" + success);
-  }
+public void OnVideoFinishedUpload(object sender, EventArgs e) {
+VideoFinishedUploadEventArgs eventArgs = (VideoFinishedUploadEventArgs)e;
+string videoID = eventArgs.videoID;
+RECXVideoType videoType = eventArgs.videoType;
+bool success = eventArgs.success;
+Debug.Log("OnVideoFinishedUpload videoID:" + videoID + " videoType:" + videoType + " success:" + success);
+}
 }
 ```
 
@@ -497,8 +498,8 @@ public class OpenRecTest : MonoBehaviour {
 
 ##シェア先の設定
 
-OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。**OPENREC.tv、Facebook、Twitter、Youtube、ニコニコ動画、LINE、WeChat**へのシェアに対応しています。<BR>
-Youtube、ニコニコ動画をシェア先にした場合は投稿した動画を端末から直接アップロードします。<BR>
+OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。**OPENREC.tv、Facebook、Twitter、YouTube、ニコニコ動画、LINE、WeChat**へのシェアに対応しています。<BR>
+YouTube、ニコニコ動画をシェア先にした場合は投稿した動画を端末から直接アップロードします。<BR>
 Facebook、Twitter、LINE、WeChatをシェア先にした場合は投稿した動画を再生するURLをシェアすることができます。<BR>
 また、リンクをコピーのボタンからでもリンクのシェアは可能です。<BR>
 
@@ -508,9 +509,9 @@ Facebook、Twitter、LINE、WeChatをシェア先にした場合は投稿した�
 
 <a name="4.1"></a>
 
-###Youtube
+###YouTube
 
-Androidアプリで録画した動画をYoutubeにシェアする場合、以下の設定が必要となります。
+Androidアプリで録画した動画をYouTubeにシェアする場合、以下の設定が必要となります。
 
 **事前準備**
 
@@ -543,7 +544,7 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|SetNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|1. **string** - ニコニコのクライアントIDを設定します。<br/>2. **string** - ニコニコのクライアントシークレットを設定します。<br/>3. **string** - ニコニコのコールバックURLを https&#58;//www.openrec.tv/api/share/nv/callback に設定してください。|なし|
+|SetNiconicoInfo(string, string, string)|ニコニコ動画投稿のための情報を設定します。|1. **string** - ニコニコ動画のクライアントIDを設定します。<br/>2. **string** - ニコニコ動画のクライアントシークレットを設定します。<br/>3. **string** - ニコニコ動画のコールバックURLを https&#58;//www.openrec.tv/api/share/nv/callback に設定してください。|なし|
 
 **[注意]**「ニコニコOAuthシステムのクライアントID」の発行手続きは**1週間**ほど要しますので、お早めにご申請ください。
 

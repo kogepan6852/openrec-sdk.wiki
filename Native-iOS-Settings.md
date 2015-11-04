@@ -167,11 +167,12 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 
 **RECXSynthesisVideoMode**の内容は下記の通りです。
 
-| RECXSynthesisVideoMode |内容|
-|---|---|
-| RECXSynthesisVideoModeRecordVideoAndFaceCamera |ゲームと自画撮りの動画が別々の動画ファイルとして生成します。|
-| RECXSynthesisVideoModeClientSynthesisVideoAndFaceCamera |ゲームと自画撮りの動画が1つの動画ファイルとして生成します。|
+| RECXSynthesisVideoMode |内容|メリット|デメリット|
+|---|---|---|---|
+| RECXSynthesisVideoMode<BR>RecordVideoAndFaceCamera |ゲームと自画撮りの動画が別々の動画ファイルとして生成します。|・動画編集画面でのワイプ/ボイスの撮り直しが可能　| ・音量ボリューム設定ができない<BR>・SNSシェア(Youtube,ニコニコ動画)をした際に、自画撮りが表示されない|
+| RECXSynthesisVideoMode<BR>ClientSynthesisVideo<BR>AndFaceCamera |ゲームと自画撮りの動画が1つの動画ファイルとして生成します。|・録画時のワイプの移動が動画再生時に反映する<BR>・音量ボリューム設定が可能(自画撮り/ゲーム)<BR>・SNSシェア(Youtube,ニコニコ動画)をした際に、自画撮りが表示される|・動画編集画面でのワイプ/ボイスの編集ができない<BR>・録画しながら合成するため、低スペック端末ではゲームの処理が遅くなる |
 
+初期設定では、RECXSynthesisVideoModeRecordVideoAndFaceCamera(ゲームと自画撮りが別々のファイルとして生成する)仕様になっております。また初期設定を実装頂くことを推奨しております。
 
 実装例としては以下となります。
 
@@ -179,7 +180,7 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 ```Objective-C
 [OpenrecRecorder setCameraEnabled:YES cameraViewPosition:RECXViewPositionLeftTop];
 [OpenrecRecorder setRecordStatusEnabled:YES statusViewPosition:RECXViewPositionRightTop];
-[OpenrecRecorder setCompositeMode: RECXSynthesisVideoModeClientSynthesisVideoAndFaceCamera];
+[OpenrecRecorder setCompositeMode: RECXCompositeVideoModeServerSynthesisVideoAndFaceCamera];
 [OpenrecRecorder startCapture];
 ```
 
@@ -233,8 +234,8 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man005.png" width="600">
 
 動画をシェアする前にこの画面で動画のタイトルやコメントをユーザーが編集することができます。  
-Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それぞれの認証画面が表示されます。
-画面右下の「動画を投稿する」ボタンを押すことで動画がOPENRECサーバーにアップロードされます。FacebookとTwitterの場合は、アップロード完了後にシェアされます。Youtubeとニコニコ動画の場合は、OPENRECサーバーへのアップロード完了後に逐次アップロードが開始されます。
+Facebook、Twitter、YouTube、ニコニコ動画ボタンを押すと、それぞれの認証画面が表示されます。
+画面右下の「動画を投稿する」ボタンを押すことで動画がOPENRECサーバーにアップロードされます。FacebookとTwitterの場合は、アップロード完了後にシェアされます。YouTubeとニコニコ動画の場合は、OPENRECサーバーへのアップロード完了後に逐次アップロードが開始されます。
 
 以下の画面では、録画した動画をシェアする前にユーザーがプレビューすることができます。上記の画面のサムネイル部分をタップすることでこの画面に遷移することができます。この画面では動画のトリムや、自画撮り録画を撮り直すことが可能です。
 
@@ -249,7 +250,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 |+ (void)showFaceCameraSetting|ゲームプレイ中に自画撮りワイプ付き録画を行うかどうかを選択できるダイアログを表示する。|なし|なし|
 |+ (void)showVideoView|直近に録画したゲーム動画のプレビューおよび編集を行い、動画のシェアを行うためのUIをモーダル表示する。|なし|なし|
 
-以下はFacebbok、Twitter、Youtube、ニコニコ動画にシェアした時の例となります。  
+以下はFacebbok、Twitter、YouTube、ニコニコ動画にシェアした時の例となります。  
 下記スクリーンショット中の「動画コメント」には、ユーザーが動画をシェアする際に入力したコメントが設定されます。「動画タイトル」には、[後述](#2.1)の```[OpenrecRecorder setMetaInfo:]```で設定した動画タイトルが設定されます。「ゲームタイトル」には、[OPENREC Developerサイト](http://openrec.jp/developer/top)で登録したゲームタイトル名が設定されます。
 
 * Facebook
@@ -260,7 +261,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man011.png" width="600">
 
-* Youtube
+* YoutTube
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man012.png" width="600">
 
@@ -442,7 +443,7 @@ OPENREC SDKでは各種のコールバックメソッドを提供しています
 |RECXUploadType|内容|
 |---|---|
 |RECXUploadTypeOpenRec|OPENREC|
-|RECXUploadTypeYoutube|Youtube|
+|RECXUploadTypeYoutube|YouTube|
 |RECXUploadTypeNiconico|ニコニコ動画|
 
 コールバックの活用方法の一つとして、OPENRECのUIを開いた際にゲームのサウンドを停止する処理を```recxShown```コールバックメソッド内で行い、OPENRECのUIを閉じた時にゲームのサウンドを再開する処理を```recxHidden```コールバックメソッド内で行うとよいでしょう。以下が実装例となります。
@@ -478,8 +479,8 @@ OPENREC SDKでは各種のコールバックメソッドを提供しています
 
 ##シェア先の設定
 
-OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。**OPENREC.tv、Facebook、Twitter、Youtube、ニコニコ動画、LINE、WeChat**へのシェアに対応しています。<BR>
-Youtube、ニコニコ動画をシェア先にした場合は投稿した動画を端末から直接アップロードします。<BR>
+OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。**OPENREC.tv、Facebook、Twitter、YouTube、ニコニコ動画、LINE、WeChat**へのシェアに対応しています。<BR>
+YouTube、ニコニコ動画をシェア先にした場合は投稿した動画を端末から直接アップロードします。<BR>
 Facebook、Twitter、LINE、WeChatをシェア先にした場合は投稿した動画を再生するURLをシェアすることができます。<BR>
 また、リンクをコピーのボタンからでもリンクのシェアは可能です。<BR>
 
@@ -495,7 +496,7 @@ Facebook、Twitter、LINE、WeChatをシェア先にした場合は投稿した�
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|+ (void)setNiconicoInfo:(NSString *) _clientId userName:(NSString*)_clientSecret niconicoRedirectUrl:(NSString *)_redirectUrl;|ニコニコ動画投稿のための情報を設定します。|1. **_clientId** - ニコニコのクライアントIDを設定します。<br/>2. **_clientSecret** - ニコニコのクライアントシークレットを設定します。<br/>3. **_redirectUrl** - ニコニコのコールバックURLをhttps&#58;//www.openrec.tv/api/share/nv/callbackに設定してください。|なし|
+|+ (void)setNiconicoInfo:(NSString *) _clientId userName:(NSString*)_clientSecret niconicoRedirectUrl:(NSString *)_redirectUrl;|ニコニコ動画投稿のための情報を設定します。|1. **_clientId** - ニコニコ動画のクライアントIDを設定します。<br/>2. **_clientSecret** - ニコニコ動画のクライアントシークレットを設定します。<br/>3. **_redirectUrl** - ニコニコ動画のコールバックURLをhttps&#58;//www.openrec.tv/api/share/nv/callbackに設定してください。|なし|
 
 **[注意]**「ニコニコOAuthシステムのクライアントID」の発行手続きは**1週間**ほど要しますので、お早めにご申請ください。
 

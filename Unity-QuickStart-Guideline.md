@@ -6,8 +6,8 @@
 - [Prefabの追加](#4)
 - [動画の録画とアップロード](#5)
 - [ビルド](#6)
-  - [iOS](#6.1)
-  - [Android](#6.2)
+- [iOS](#6.1)
+- [Android](#6.2)
 - [Unity5ビルド設定](#7)
 
 ----
@@ -140,23 +140,23 @@ Unity IDE上部のメニューから、`File -> Build Settings...`で`Build Sett
 OPENREC SDKは以下の外部ライブラリに依存しています。ゲーム側のEclipseプロジェクトにて既にリスト内のjarファイルを使用していた場合、両者のバージョンを比較し、より新しい方を使用して下さい。
 
 - インストール必須外部ライブラリ
-    - android-support-v4.jar (revision 21.0.3)
-    - apache-mime4j-core-0.7.2.jar
-    - aspectjrt-1.8.2.jar
-    - aws-android-sdk-core-2.2.5.jar
-    - aws-android-sdk-s3-2.2.5.jar
-    - google-api-client-1.19.0.jar
-    - google-api-client-android-1.19.0.jar
-    - google-api-services-youtube-v3-rev125-1.19.0.jar
-    - google-http-client-1.19.0.jar
-    - google-http-client-android-1.19.0.jar
-    - google-http-client-gson-1.19.0.jar
-    - google-oauth-client-1.19.0.jar
-    - gson-2.3.1.jar
-    - httpcore-4.4.jar
-    - httpmime-4.3.6.jar
-    - isoparser-1.0.5.4.jar
-    - library-1.0.9.jar (Volley)
+- android-support-v4.jar (revision 21.0.3)
+- apache-mime4j-core-0.7.2.jar
+- aspectjrt-1.8.2.jar
+- aws-android-sdk-core-2.2.5.jar
+- aws-android-sdk-s3-2.2.5.jar
+- google-api-client-1.19.0.jar
+- google-api-client-android-1.19.0.jar
+- google-api-services-youtube-v3-rev125-1.19.0.jar
+- google-http-client-1.19.0.jar
+- google-http-client-android-1.19.0.jar
+- google-http-client-gson-1.19.0.jar
+- google-oauth-client-1.19.0.jar
+- gson-2.3.1.jar
+- httpcore-4.4.jar
+- httpmime-4.3.6.jar
+- isoparser-1.0.5.4.jar
+- library-1.0.9.jar (Volley)
 
 上記の外部ライブラリの中でゲーム側のEclipseプロジェクトのlibsにある方を使用する場合は、Unityプロジェクトの`Assets -> Plugins -> Android -> OPENRECLibrary -> libs`の中にあるライブラリから該当するものを削除してください。
 
@@ -171,22 +171,22 @@ OPENREC SDKは以下の外部ライブラリに依存しています。ゲーム
 存在しない場合は、下記フォルダよりAndroidManifest.xmlの雛形を配置してください。
 
 - Windows
-  - C://Program Files/Unity/Editor/Data/PlaybackEngines/androidplayer/
+- C://Program Files/Unity/Editor/Data/PlaybackEngines/androidplayer/
 
 
 - Mac
-  - /Application/Unity/Unity.app/Contents/PlaybackEngines/AndroidPlayer/
+- /Application/Unity/Unity.app/Contents/PlaybackEngines/AndroidPlayer/
 
 
- <a name="6.2.3"></a>
+<a name="6.2.3"></a>
 
 #### 3. OPENREC-UI-Library内のAndroidManifest.xmlの設定
 
 AndroidManifest.xmlの中に以下の記述がある場合、`Assets -> Plugins -> Android -> OPENREC-UI-Library -> AndroidManifest.xml`の中の以下の記述を削除してください。
 ```xml
 <meta-data
-    android:name="com.google.android.gms.version"
-    android:value="@integer/google_play_services_version" />
+android:name="com.google.android.gms.version"
+android:value="@integer/google_play_services_version" />
 ```
 
 ゲームのActivity(デフォルトではUnityPlayerNativeActivity)タグの属性に`android:hardwareAccelerated=“true”`を追加してください。
@@ -209,7 +209,6 @@ AndroidManifest.xmlの中に以下の記述がある場合、`Assets -> Plugins 
 * [機能と設定](Unity-Settings): OPENREC SDKに用意された各機能の説明と実装方法について解説しています。
 
 * [組み込みデザインガイド](Integration-Design-Guideline): ゲーム内でユーザーに録画を行いシェアをしてもらうためのベストプラクティスについて解説しています。
-
 <a name="7"></a>
 
 ## Unity5ビルド設定

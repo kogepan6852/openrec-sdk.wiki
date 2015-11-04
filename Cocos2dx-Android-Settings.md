@@ -16,7 +16,7 @@
   - [フィルタリングした動画一覧の表示](#2.6)
 - [コールバック](#3)
 - [シェア先の設定](#4)
-  - [Youtube](#4.1)
+  - [YouTube](#4.1)
   - [ニコニコ動画](#4.2)
 - [サポートチェック](#5)
 
@@ -128,10 +128,11 @@ Openrec.RIGHT_CENTER|右中央
 
 **RECXCompositeVideoMode**の内容は下記の通りです。
 
-| RECXCompositeVideoMode |内容|
-|---|---|
-| RECXCompositeVideoModeRecordVideoAndFaceCamera |ゲームと自画撮りの動画が別々の動画ファイルとして生成します。|
-| RECXCompositeVideoModeClientSynthesisVideoAndFaceCamera |ゲームと自画撮りの動画が1つの動画ファイルとして生成します。|
+| RECXCompositeVideoMode |内容|メリット|デメリット|
+|---|---|---|---|
+| RECXCompositeVideoMode<BR>RecordVideoAndFaceCamera |ゲームと自画撮りの動画が別々の動画ファイルとして生成します。|・動画編集画面でのワイプ/ボイスの撮り直しが可能　| ・音量ボリューム設定ができない<BR>・SNSシェア(Youtube,ニコニコ動画)をした際に、自画撮りが表示されない|
+|RECXCompositeVideoMode<BR>ClientSynthesisVideo<BR>AndFaceCamera |ゲームと自画撮りの動画が1つの動画ファイルとして生成します。|・録画時のワイプの移動が動画再生時に反映する<BR>・音量ボリューム設定が可能(自画撮り/ゲーム)<BR>・SNSシェア(Youtube,ニコニコ動画)をした際に、自画撮りが表示される|・動画編集画面でのワイプ/ボイスの編集ができない<BR>・録画しながら合成するため、低スペック端末ではゲームの処理が遅くなる |
+初期設定では、RECXSynthesisVideoModeRecordVideoAndFaceCamera(ゲームと自画撮りが別々のファイルとして生成する)仕様になっております。また初期設定を実装頂くことを推奨しております。
 
 実装例としては以下となります。
 
@@ -195,8 +196,8 @@ Openrec.startCapture();
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/android/ss004.png" width="300">
 
 動画をシェアする前にこの画面で動画のタイトルやコメントをユーザーが編集することができます。  
-Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それぞれの認証画面が表示されます。
-画面右下の「動画を投稿する」ボタンを押すことで動画がOPENRECサーバーにアップロードされます。FacebookとTwitterの場合は、アップロード完了後にシェアされます。Youtubeとニコニコ動画の場合は、OPENRECサーバーへのアップロード完了後に逐次アップロードが開始されます。
+Facebook、Twitter、YouTube、ニコニコ動画ボタンを押すと、それぞれの認証画面が表示されます。
+画面右下の「動画を投稿する」ボタンを押すことで動画がOPENRECサーバーにアップロードされます。FacebookとTwitterの場合は、アップロード完了後にシェアされます。YouTubeとニコニコ動画の場合は、OPENRECサーバーへのアップロード完了後に逐次アップロードが開始されます。
 
 以下の画面では、録画した動画をシェアする前にユーザーがプレビューすることができます。上記の画面のサムネイル部分をタップすることでこの画面に遷移することができます。この画面では動画のトリムや、自画撮り録画を撮り直すことが可能です。
 
@@ -211,7 +212,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 |showFaceCameraSetting()|ゲームプレイ中に自画撮りワイプ付き録画を行うかどうかを選択できるダイアログを表示する。|なし|なし|
 |showVideoView()|直近に録画したゲーム動画のプレビューおよび編集を行い、動画のシェアを行うためのUIをモーダル表示する。|なし|なし|
 
-以下はFacebook、Twitter、Youtube、ニコニコ動画にシェアした時の例となります。  
+以下はFacebook、Twitter、YouTube、ニコニコ動画にシェアした時の例となります。  
 下記スクリーンショット中の「動画コメント」には、ユーザーが動画をシェアする際に入力したコメントが設定されます。「動画タイトル」には、[後述](#2.1)の```setMetaInfo(string)```で設定した動画タイトルが設定されます。「ゲームタイトル」には、[OPENREC Developerサイト](http://openrec.jp/developer/top)で登録したゲームタイトル名が設定されます。
 
 * Facebook
@@ -222,7 +223,7 @@ Facebook、Twitter、Youtube、ニコニコ動画ボタンを押すと、それ�
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man011.png" width="600">
 
-* Youtube
+* YouTube
 
 <img src="https://github.com/openrec/openrec-sdk/wiki/images/man012.png" width="600">
 
@@ -421,7 +422,7 @@ Openrec.setRecxListener(new RecxListener() {
 |VideoType|内容|
 |---|---|
 |OPENREC|OPENREC|
-|YOUTUBE|Youtube|
+|YOUTUBE|YouTube|
 |NICONICO|ニコニコ動画|
 
 ```Java
@@ -447,8 +448,8 @@ Openrec.setVideoUploadListener(new VideoUploadProgressListener() {
 
 ## シェア先の設定
 
-OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。**OPENREC.tv、Facebook、Twitter、Youtube、ニコニコ動画、LINE、WeChat**へのシェアに対応しています。<BR>
-Youtube、ニコニコ動画をシェア先にした場合は投稿した動画を端末から直接アップロードします。<BR>
+OPENREC SDKでは、録画した動画のシェアをOPENRECのサービスだけでなく、各種SNSに対しても行うことが可能です。**OPENREC.tv、Facebook、Twitter、YouTube、ニコニコ動画、LINE、WeChat**へのシェアに対応しています。<BR>
+YouTube、ニコニコ動画をシェア先にした場合は投稿した動画を端末から直接アップロードします。<BR>
 Facebook、Twitter、LINE、WeChatをシェア先にした場合は投稿した動画を再生するURLをシェアすることができます。<BR>
 また、リンクをコピーのボタンからでもリンクのシェアは可能です。<BR>
 
@@ -458,9 +459,9 @@ Facebook、Twitter、LINE、WeChatをシェア先にした場合は投稿した�
 
 <a name="4.1"></a>
 
-### Youtube
+### YouTube
 
-Androidアプリで録画した動画をYoutubeにシェアする場合、以下の設定が必要となります。
+Androidアプリで録画した動画をYouTubeにシェアする場合、以下の設定が必要となります。
 
 **事前準備**
 
@@ -495,7 +496,7 @@ Androidアプリで録画した動画をYoutubeにシェアする場合、以下
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
-|void setNiconicoInfo(String clientId, String clientSecret, String redirectUrl)|ニコニコ動画投稿のための情報を設定します。|1. **clientId** - ニコニコのクライアントIDを設定します。<br/>2. **clientSecret** - ニコニコのクライアントシークレットを設定します。<br/>3. **redirectUrl** - ニコニコのコールバックURLを https&#58;//www.openrec.tv/api/share/nv/callback に設定してください。|なし|
+|void setNiconicoInfo(String clientId, String clientSecret, String redirectUrl)|ニコニコ動画投稿のための情報を設定します。|1. **clientId** - ニコニコ動画のクライアントIDを設定します。<br/>2. **clientSecret** - ニコニコ動画のクライアントシークレットを設定します。<br/>3. **redirectUrl** - ニコニコ動画のコールバックURLを https&#58;//www.openrec.tv/api/share/nv/callback に設定してください。|なし|
 
 **[注意]**「ニコニコOAuthシステムのクライアントID」の発行手続きは**1週間**ほど要しますので、お早めにご申請ください。
 
