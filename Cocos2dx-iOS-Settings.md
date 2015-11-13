@@ -194,7 +194,7 @@ OPENREC_startCapture();
 
 <a name="1.3"></a>
 #### 音量ボリューム設定
-[動画の合成設定](#1.2)でRECXCompositeVideoModeを**RECXCompositeVideoModeClientSynthesisVideoAndFaceCamera**に設定している場合、下記のインターフェースを利用して自画取り、ゲームの音量ボリューム設定を行えます。<BR>
+[動画の合成設定](#1.2)でRECXCompositeVideoModeを**RECXCompositeVideoModeClientSynthesisVideoAndFaceCamera**に設定している場合、下記のインターフェースを利用して自画撮り、ゲームの音量ボリューム設定を行えます。<BR>
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
