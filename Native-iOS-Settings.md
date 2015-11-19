@@ -169,10 +169,12 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 
 | RECXSynthesisVideoMode |内容|メリット|デメリット|
 |---|---|---|---|
-| RECXSynthesisVideoMode<BR>RecordVideoAndFaceCamera |ゲームと自画撮りの動画が別々の動画ファイルとして生成します。|・動画編集画面でのワイプ/ボイスの撮り直しが可能　| ・音量ボリューム設定ができない<BR>・SNSシェア(Youtube,ニコニコ動画)をした際に、自画撮りが表示されない|
-| RECXSynthesisVideoMode<BR>ClientSynthesisVideo<BR>AndFaceCamera |ゲームと自画撮りの動画が1つの動画ファイルとして生成します。|・録画時のワイプの移動が動画再生時に反映する<BR>・音量ボリューム設定が可能(自画撮り/ゲーム)<BR>・SNSシェア(Youtube,ニコニコ動画)をした際に、自画撮りが表示される|・動画編集画面でのワイプ/ボイスの編集ができない<BR>・録画しながら合成するため、低スペック端末ではゲームの処理が遅くなる |
 
-初期設定では、RECXSynthesisVideoModeRecordVideoAndFaceCamera(ゲームと自画撮りが別々のファイルとして生成する)仕様になっております。また初期設定を実装頂くことを推奨しております。
+| RECXCompositeVideoModeRecord<BR>VideoAndFaceCamera |ゲームと自画撮りの動画が別々の動画ファイルとして生成します。|・動画編集画面でのワイプ/ボイスの撮り直しが可能　| ・音量ボリューム設定ができない<BR>・SNSシェア(Youtube,ニコニコ動画)をした際に、自画撮りが表示されない|
+| RECXCompositeVideoModeClient<BR>SynthesisVideoAndFaceCamera |ゲームと自画撮りの動画が1つの動画ファイルとして生成します。|・録画時のワイプの移動が動画再生時に反映する<BR>・音量ボリューム設定が可能(自画撮り/ゲーム)<BR>・SNSシェア(Youtube,ニコニコ動画)をした際に、自画撮りが表示される|・動画編集画面でのワイプ/ボイスの編集ができない<BR>・録画しながら合成するため、低スペック端末ではゲームの処理が遅くなる |
+
+初期設定では、RECXCompositeVideoModeRecordVideoAndFaceCamera(ゲームと自画撮りが別々のファイルとして生成する)仕様になっております。また初期設定を実装頂くことを推奨しております。
+
 
 実装例としては以下となります。
 
@@ -180,14 +182,14 @@ OPENREC SDKではゲームプレイ中、ユーザーが端末のフロントカ
 ```Objective-C
 [OpenrecRecorder setCameraEnabled:YES cameraViewPosition:RECXViewPositionLeftTop];
 [OpenrecRecorder setRecordStatusEnabled:YES statusViewPosition:RECXViewPositionRightTop];
-[OpenrecRecorder setCompositeMode: RECXCompositeVideoModeServerSynthesisVideoAndFaceCamera];
+[OpenrecRecorder setCompositeMode: RECXCompositeVideoModeClientSynthesisVideoAndFaceCamera];
 [OpenrecRecorder startCapture];
 ```
 
 
 <a name="1.3"></a>
 #### 音量ボリューム設定
-[動画の合成設定](#1.2)でRECXSynthesisVideoModeを**RECXSynthesisVideoModeClientSynthesisVideoAndFaceCamera**に設定している場合、下記のインターフェースを利用して自画取り、ゲームの音量ボリューム設定を行えます。<BR>
+[動画の合成設定](#1.2)でRECXSynthesisVideoModeを**RECXSynthesisVideoModeClientSynthesisVideoAndFaceCamera**に設定している場合、下記のインターフェースを利用して自画撮る、ゲームの音量ボリューム設定を行えます。<BR>
 
 |メソッド|内容|パラメータ|戻り値|
 |---|---|---|---|
